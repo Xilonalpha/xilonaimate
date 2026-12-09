@@ -19,6 +19,25 @@ From the repository root:
 
 ```sh
 (cd artifacts && sha256sum -c SHA256SUMS)
+unzip -o artifacts/XILONAI_153_excluderi_lot_trinom_inchis.zip
+A=artifacts/XILONAI_clasificare_doua_adunari_mixte.zip
+B=artifacts/XILONAI_134_excluderi_transport_si_normalizare.zip
+python3 xilon_exactcarry/scan.py "$A" "$B" /tmp/xilon-exact-results.json
+python3 xilon_exactcarry/verify.py "$A" "$B" /tmp/xilon-exact-results.json /tmp/xilon-exact-verification.json
+python3 xilon_exactcarry/regression.py /tmp/xilon-exact-regression.json
+```
+
+Expected: 153 new exclusions, zero left in the 393-graph target class,
+20,322 open overall. The separate verifier uses exact rational arithmetic
+and reconstructs the local trinomial independently. The regression checks
+2,057 exact binary rollovers and includes shifts beyond 100.
+
+### Previous joint carry/normalization checkpoint
+
+From the repository root:
+
+```sh
+(cd artifacts && sha256sum -c SHA256SUMS)
 unzip -o artifacts/XILONAI_134_excluderi_transport_si_normalizare.zip
 A=artifacts/XILONAI_clasificare_doua_adunari_mixte.zip
 B=artifacts/XILONAI_328_excluderi_revenire_la_radacina.zip
@@ -125,7 +144,7 @@ from scratch. To run the scanner on all 21,396 previous survivors, use
 
 ## 3. Follow the evidence back to the inputs
 
-The current ledger and CSV are in the joint carry/normalization archive. For the
+The current ledger and CSV are in the exact carry archive. For the
 preceding rounds, start with the following snapshots, each with its own
 instructions and certificates when applicable:
 
@@ -142,7 +161,8 @@ instructions and certificates when applicable:
 | `XILONAI_34_excluderi_transport_local.zip` | Previous checkpoint: trimmed ancestors and mandatory local carries. |
 | `XILONAI_clasificare_doua_adunari_mixte.zip` | Previous normalized-value cuts and factor signatures of then-surviving two-mixed graphs. |
 | `XILONAI_328_excluderi_revenire_la_radacina.zip` | Previous ledger and the bound linking a short carry to binomial exponents. |
-| `XILONAI_134_excluderi_transport_si_normalizare.zip` | Current ledger and the cut testing weight and scale against one carry gap. |
+| `XILONAI_134_excluderi_transport_si_normalizare.zip` | Previous ledger and the cut testing weight and scale against one carry gap. |
+| `XILONAI_153_excluderi_lot_trinom_inchis.zip` | Current ledger, exact carry support, and closure of the 393-graph target class. |
 | Other ZIPs | Earlier checkpoint runs, filters, and an independent arithmetic control. |
 
 Older instructions may refer to a broad recovered archive. For the
