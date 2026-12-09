@@ -17,7 +17,10 @@ def mass(p,limits,n):
         v.append(v[-1]+value)
     return v[-1]
 
-def verify(row,confirmed):
+def forced_pair_lower(duplicates):
+    return (duplicates+1)//2
+
+def verify(row,confirmed,packet_api=None):
     p=tuple(row['parents']);n=len(p)
     require(2<=n<=10 and all(type(q) is int and 0<=q<=i for i,q in enumerate(p)),'bad parents')
     transfer=row['transfer']
@@ -42,8 +45,10 @@ def verify(row,confirmed):
                 swap={frozenset(k if x==i else i if x==k else x for x in s) for s in poly}
                 require(swap==poly,'bad swap polynomial')
     receipt=Counter()
+    factor_decomposition=None
 
     def visit(node,lo,hi):
+        nonlocal factor_decomposition
         log,body=node
         for reason,i,k in log:
             require(type(i) is int and 0<=i<n and type(k) is int,'invalid cut')
@@ -84,6 +89,47 @@ def verify(row,confirmed):
         elif body=='weight':
             fixed={i for i in range(n) if lo[i]==hi[i]}
             require(base.weight_bound(p,lo,fixed)<=1<<(n-1),'invalid weight')
+        elif body=='product':
+            require(packet_api is not None,'missing replay of project binomial theorem')
+            if factor_decomposition is None:
+                factor_decomposition=packet_api.verified_packets(polynomials[-1],p)
+            require(packet_api.bound(factor_decomposition,lo,hi)<=1<<(n-1),'invalid packet bound')
+        elif body=='occupancy':
+            fixed={i for i in range(n) if lo[i]==hi[i]}
+            levels=[{frozenset():Fraction(1)}]
+            for i,q in enumerate(p):
+                total=dict(levels[-1])
+                for variables,c in levels[q].items():
+                    if i in fixed: c /= 1<<lo[i]
+                    else: variables=variables|{i}
+                    total[variables]=total.get(variables,Fraction(0))+c
+                levels.append(total)
+            atoms=0; intervals=[]
+            for variables,c in levels[-1].items():
+                num=c.numerator
+                atoms+=num.bit_count()
+                if any(hi[i] is None for i in variables):continue
+                earliest=sum(hi[i] for i in variables)
+                latest=sum(lo[i] for i in variables)
+                d=c.denominator.bit_length()-1
+                while num:
+                    b=num&-num;num-=b
+                    e=b.bit_length()-1-d
+                    intervals.append((e-earliest,e-latest))
+            # Independent maximum bipartite matching on token-position
+            # edges (the producer uses an earliest-deadline greedy).
+            assigned={}
+            def extend(i,seen):
+                left,right=intervals[i]
+                for x in range(left,right+1):
+                    if x in seen:continue
+                    seen.add(x)
+                    if x not in assigned or extend(assigned[x],seen):
+                        assigned[x]=i
+                        return True
+                return False
+            matches=sum(extend(i,set()) for i in range(len(intervals)))
+            require(atoms-forced_pair_lower(len(intervals)-matches)<=1<<(n-1),'invalid occupancy loss')
         elif body=='transport':
             # Reconstruct dyadic coefficients without mask lists from the
             # generator. Extract actual bits, then shift each free variable
@@ -136,7 +182,15 @@ def main():
     p.add_argument('--base',required=True,type=Path)
     p.add_argument('boxed',type=Path)
     p.add_argument('--pending',type=Path)
+    p.add_argument('--prior-boxed',type=Path,action='append',default=[])
+    p.add_argument('--packets',action='store_true')
     args=p.parse_args()
+    packet_api=None
+    if args.packets:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'xilon_factor_packets'))
+        from binomial import replay, path_default
+        import replay as packet_api
+        replay(path_default())
     proven={}
     for row in rows(args.base):
         if row['status']=='closed':
@@ -144,10 +198,13 @@ def main():
             require(prefix not in proven,'duplicate base certificate')
             proven[prefix]=stats
     initial=set(proven)
-    for row in rows(args.boxed):
-        if row['status']=='closed':
-            k=verify(row,proven)
-            if k not in proven: proven[k]=True
+    prior_boxed=set(proven)
+    for path in [*args.prior_boxed,args.boxed]:
+        for row in rows(path):
+            if row['status']=='closed':
+                k=verify(row,proven,packet_api)
+                if k not in proven: proven[k]=True
+        if path!=args.boxed:prior_boxed=set(proven)
     g=list(base.generate_forward(10))
     candidates=[tuple(q for p,q in graph[:k]) for graph,w in g for k in range(2,11)]
     require(proven.keys()<=set(candidates),'prefix outside scope')
@@ -159,6 +216,7 @@ def main():
         args.pending.write_text(json.dumps(detail,sort_keys=True,separators=(',',':'))+'\n')
     print(json.dumps(dict(prefixes=len(proven),boxed_prefixes=len(set(proven)-initial),
                           newly_covered=sum(counts[k] for k in set(proven)-initial),
+                          newly_covered_over_prior=sum(counts[k] for k in set(proven)-prior_boxed),
                           coloured_covered=sum(counts[k] for k in proven),
                           coloured_total=len(candidates),
                           fully_closed_topologies=sum(all(tuple(q for p,q in graph[:k]) in proven

@@ -1,7 +1,7 @@
 import copy
 from fractions import Fraction
 import unittest
-from check import verify, mass
+from check import verify, mass, forced_pair_lower
 from produce import certificate, floor_log2_ratio
 
 class Domains(unittest.TestCase):
@@ -33,6 +33,13 @@ class Domains(unittest.TestCase):
         row['proof']=[[],'transport']
         with self.assertRaises(ValueError):
             verify(row,{})
+
+    def test_three_coincident_tokens_only_force_one_pair(self):
+        self.assertEqual(forced_pair_lower(2),1)
+        self.assertEqual((3).bit_count(),2)
+        for a in range(1,8):
+            for b in range(1,8):
+                self.assertLessEqual(forced_pair_lower(a+b-2),a//2+b//2)
 
     def test_infinite_bound(self):
         self.assertEqual(mass((0,1,2),[None,1,None],3),Fraction(3,2))

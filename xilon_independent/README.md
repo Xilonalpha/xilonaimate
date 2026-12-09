@@ -32,3 +32,8 @@ The [boxed-gap and compulsory-carry replay](../xilon_gap_domains/)
 raises the checked ten-operation scope to 810 of 990 coloured cases,
 closing all colours for six topologies. The original archive is retained;
 the eleven-operation register remains at 2,448.
+
+The [factor-packet and placement extension](../xilon_factor_packets/)
+verified 842 of 990 ten-operation cases and closed all colours for
+35 topologies. The 148 residual colours are separate from the
+unchanged eleven-operation ledger.

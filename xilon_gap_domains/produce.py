@@ -37,7 +37,7 @@ def affine(p,bounds,n,i):
     d=bounds[i]
     return v[-1]-(s>>d if d is not None else 0),s,base
 
-def certificate(p,budget,transfer):
+def certificate(p,budget,transfer,packet_bound=None,collision_first=False):
     j=len(p); masks=poly(p)[-1]; lower=minima(p); rules=constraints(p)
     g=symmetry(poly(p),lower,rules,transfer)
     group={i:r for r in g for i in r}
@@ -100,6 +100,8 @@ def certificate(p,budget,transfer):
                         k=floor_log2_ratio(b,2*z-a)+1
                         changed|=update(i,k,'lo','early-lo')
             if changed: continue
+            if packet_bound is not None and packet_bound(lo,hi)<=1<<(j-1):
+                body=leaf('product');break
             fixed=sum((1<<i) for i in range(j) if lo[i]==hi[i])
             scale=sum(lo[i] for i in range(j) if lo[i]==hi[i])
             part={0:0}; coeff=defaultdict(int)
@@ -132,11 +134,47 @@ def certificate(p,budget,transfer):
                 if best>=ceiling or remaining==0:break
             if best<ceiling:
                 body=leaf('transport');break
+            if collision_first:
+                # Match all bounded token-position intervals to distinct
+                # exponents. A failed match forces at least one initial
+                # duplicate; at least half the total can be disjointly paired.
+                intervals=[]
+                for m,c in coeff.items():
+                    variables=[i for i in range(j) if m>>i&1]
+                    if any(hi[i] is None for i in variables): continue
+                    a=sum(hi[i] for i in variables)
+                    b=sum(lo[i] for i in variables)
+                    while c:
+                        bit=c&-c;c-=bit
+                        e=bit.bit_length()-1
+                        intervals.append((e-b,e-a))
+                if len(intervals)>=needed:
+                    used=set();lost=0
+                    for right,left in sorted(intervals):
+                        while left in used:left+=1
+                        if left>right:
+                            lost+=1
+                            if lost>=2*needed-1:break
+                        else:used.add(left)
+                    if lost>=2*needed-1:
+                        body=leaf('occupancy');break
             unset=[i for i in range(j) if hi[i]!=lo[i]]
             if not unset:
                 raise TimeoutError('unresolved-relaxation-point')
-            i=min(unset,key=lambda i:(hi[i]-lo[i] if hi[i] is not None else 1000, lo[i], i))
-            pivot=lo[i] if hi[i] is None else (lo[i]+hi[i])//2
+            def priority(i):
+                width=hi[i]-lo[i] if hi[i] is not None else 1000
+                if not collision_first:
+                    return (width,lo[i],i)
+                bit=1<<i
+                lost=0
+                for m,b in coeff.items():
+                    if not m&bit: continue
+                    a=coeff.get(m^bit,0)
+                    if a:
+                        lost+=a.bit_count()+b.bit_count()-((a<<lo[i])+b).bit_count()
+                return (-lost,width,lo[i],i)
+            i=min(unset,key=priority)
+            pivot=lo[i] if (hi[i] is None or collision_first) else (lo[i]+hi[i])//2
             hi1=hi[:];hi1[i]=pivot
             lo2=lo[:];lo2[i]=pivot+1
             body=['split',i,pivot,visit(lo[:],hi1),visit(lo2,hi[:])]
@@ -159,11 +197,19 @@ if __name__=='__main__':
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument('--base',required=True,type=Path)
     a.add_argument('--budget',type=int,default=3000)
+    a.add_argument('--packets',action='store_true')
+    a.add_argument('--collision-first',action='store_true')
+    a.add_argument('--only',type=Path)
     args=a.parse_args()
+    if args.packets:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'xilon_factor_packets'))
+        from packets import packets, weight_upper
+    only=set(tuple(row['parents']) for row in json.loads(args.only.read_text())) if args.only else None
     prior=load_prior(args.base)
     for p in all_prefixes():
-        if p in prior: continue
+        if p in prior or (only is not None and p not in only): continue
         transfer=all(p[:k] in prior for k in range(2,len(p)))
-        r=certificate(p,args.budget,transfer)
+        pp=packets(p) if args.packets else None
+        r=certificate(p,args.budget,transfer,(lambda lo,hi:weight_upper(pp,lo,hi)) if pp is not None else None,args.collision_first)
         if r['status']=='closed': prior.add(p)
         print(json.dumps(r,separators=(',',':')),flush=True)
