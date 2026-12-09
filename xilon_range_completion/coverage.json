@@ -1,0 +1,21 @@
+{
+  "latest_operand_scan": 14527,
+  "first_checker": {
+    "(0, 0)": 3145,
+    "(0, 1)": 82,
+    "(1, 0)": 11300
+  },
+  "second_checker": {
+    "(0, 1)": 48,
+    "(1, 0)": 11252
+  },
+  "excluded_in_two_batches": 11252,
+  "remaining_latest_operand": 3275,
+  "remaining_other": 1695,
+  "remaining_by_mixed": {
+    "2": 450,
+    "3": 3381,
+    "4": 1138,
+    "5": 1
+  }
+}

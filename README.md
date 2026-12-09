@@ -19,9 +19,9 @@ Expected: `total_nodes = 1272`, `m11_nodes = 79`, and a positive control with 52
 
 ## Graph search: a separate result
 
-Within an inventory of 30,639 reduced configurations with **11 operations after deleting consecutive doublings**, the checkpoint records **19,595 exclusions without assuming Clift's reported check through eight**, leaving **11,044**. Under that separate premise, another 440 are excluded, leaving 10,604. The input inventory comes from a historical filter pipeline; the tally is not a census of all nine-small-step chains. A feasible relaxed instance is not a counterexample; a timed-out run is not an exclusion.
+Within an inventory of 30,639 reduced configurations with **11 operations after deleting consecutive doublings**, the checkpoint records **25,669 exclusions without assuming Clift's reported check through eight**, leaving **4,970**. Under that separate premise, another 440 are excluded, leaving 4,530. The input inventory comes from a historical filter pipeline; the tally is not a census of all nine-small-step chains. A feasible relaxed instance is not a counterexample; a timed-out run is not an exclusion.
 
-The tracked class with a three-power factor and a return to the root is closed (**393/393**). The latest checkpoint certifies **5,178** further latest-operand graphs with both chronological symbolic verifiers, covering formal weights 560–864 in the verified manifest. The registry still includes **693** graphs with exactly two mixed additions. See [the certificate manifest and replay](xilon_range/README.md).
+The tracked class with a three-power factor and a return to the root is closed (**393/393**). The latest checkpoint certifies **6,074** additional graphs by completing the two-checker queue. The two range checkpoints cover **11,252** distinct exclusions; the 4,970 survivors comprise 3,275 latest-operand and 1,695 other graphs, including 450 graphs with exactly two mixed additions. See [the certificate manifest and replay](xilon_range_completion/README.md).
 
 ## Prior work and attribution
 
