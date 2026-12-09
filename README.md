@@ -19,9 +19,9 @@ Expected: `total_nodes = 1272`, `m11_nodes = 79`, and a positive control with 52
 
 ## Graph search: a separate result
 
-Within an inventory of 30,639 reduced configurations with **11 operations after deleting consecutive doublings**, the checkpoint records **28,061 exclusions without assuming Clift's reported check through eight**, leaving **2,578**. Under that separate premise, another 9 are excluded, leaving 2,569. The input inventory comes from a historical filter pipeline; the tally is not a census of all nine-small-step chains. A feasible relaxed instance is not a counterexample; a timed-out run is not an exclusion.
+Within an inventory of 30,639 reduced configurations with **11 operations after deleting consecutive doublings**, the checkpoint records **28,181 exclusions without assuming Clift's reported check through eight**, leaving **2,458**. Under that separate premise, another 9 are excluded, leaving 2,449. The input inventory comes from a historical filter pipeline; the tally is not a census of all nine-small-step chains. A feasible relaxed instance is not a counterexample; a timed-out run is not an exclusion.
 
-The tracked class with a three-power factor and a return to the root is closed (**393/393**). The latest checkpoint verifies **17** further configurations, 12 through bidirectional interval contraction and five from additional adaptive-tail replays. The 2,578 survivors comprise 2,406 latest-operand and 172 other graphs, including 324 with exactly two mixed additions. See [the certificate manifest and replay](xilon_contract/README.md).
+The tracked class with a three-power factor and a return to the root is closed (**393/393**). The latest checkpoint verifies **120** further configurations with joint leading-prefix states and backward weight requirements. The 2,458 survivors comprise 2,297 latest-operand and 161 other graphs, including 316 with exactly two mixed additions. See [the certificate manifest and replay](xilon_joint_prefix/README.md).
 
 ## Prior work and attribution
 

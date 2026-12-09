@@ -13,7 +13,21 @@ This checks all certificate branches for effective small-step counts 0–9.
 To regenerate the data, run `python3 binomial.py` first. The proof and both
 implementations are in `proof/`. They use the standard library only.
 
-## 2. Verify the latest graph checkpoint (bidirectional interval contraction)
+## 2. Verify the latest graph checkpoint (joint leading-prefix replay)
+
+Rebuild the preceding xilon_contract registry below. Then from the
+repository root:
+
+    for b in joint weighted_joint rejoint; do
+      c++ -O3 -std=c++17 "xilon_joint_prefix/$b.cpp" -o "xilon_joint_prefix/$b"
+    done
+    python3 xilon_joint_prefix/replay_ledger.py xilon_contract
+
+Expected: 120 further unconditional exclusions, 2,458 remaining.
+See xilon_joint_prefix/README.md for the common prefix state, carry
+and weight constraints.
+
+### Previous bidirectional interval contraction checkpoint
 
 Rebuild the preceding xilon_endgame registry and retain the compiled
 adaptive checkers. From the repository root:
