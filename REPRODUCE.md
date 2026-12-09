@@ -19,6 +19,25 @@ From the repository root:
 
 ```sh
 (cd artifacts && sha256sum -c SHA256SUMS)
+unzip -o artifacts/XILONAI_90_excluderi_ramura_locala.zip
+python3 xilon_armcut/verify.py \
+  artifacts/XILONAI_183_excluderi_stramos_comun.zip \
+  xilon_armcut/new.json /tmp/xilon-local-arm-verification.json
+python3 xilon_armcut/regression.py \
+  xilon_armcut/serial_control.json /tmp/xilon-local-arm-regression.json
+```
+
+Expected: 90 new exclusions (10 with two mixed nodes, 71 with three,
+and 9 with four); 21,123 remain. The ledger in this archive is canonical.
+The verifier checks this increment against the previous snapshot, not
+every historical exclusion from scratch.
+
+### Previous shared-ancestor checkpoint
+
+From the repository root:
+
+```sh
+(cd artifacts && sha256sum -c SHA256SUMS)
 unzip -o artifacts/XILONAI_183_excluderi_stramos_comun.zip
 python3 xilon_dominator/verify.py \
   artifacts/XILONAI_serie_3_4_noduri_mixte.zip \
@@ -35,7 +54,7 @@ from scratch. To run the scanner on all 21,396 previous survivors, use
 
 ## 3. Follow the evidence back to the inputs
 
-The current ledger and CSV are in the latest dominator archive. For the
+The current ledger and CSV are in the latest local-arm archive. For the
 preceding rounds, start with the following snapshots, each with its own
 instructions and certificates when applicable:
 
@@ -47,7 +66,8 @@ instructions and certificates when applicable:
 | `XILONAI_un_nod_mixt.zip`, `XILONAI_530_un_nod_mixt_inchise.zip` | Single sparse-factor certificates and closure of the one-mixed-node subfamily. |
 | `XILONAI_5430_excluderi_noi.zip` | Two-mixed serial analysis and common-divisor cuts for other graphs. |
 | `XILONAI_serie_3_4_noduri_mixte.zip` | Serial subfamilies with three or four mixed nodes. |
-| `XILONAI_183_excluderi_stramos_comun.zip` | Latest verified cut based on a shared ancestor; canonical ledger. |
+| `XILONAI_183_excluderi_stramos_comun.zip` | Previous verified cut based on a shared ancestor. |
+| `XILONAI_90_excluderi_ramura_locala.zip` | Latest local arm cut with two separate verifiers and the canonical ledger. |
 | Other ZIPs | Earlier checkpoint runs, filters, and an independent arithmetic control. |
 
 Older instructions may refer to a broad recovered archive. For the
@@ -60,7 +80,7 @@ SMT replay requires Z3; different tactics in Z3 are not independent solvers.
 
 The initial 39,198 configurations and the 30,639 used in the published
 ledger are different denominators. An exclusion is counted once by its
-canonical ID. The 485 exclusions that still depend on Clift's reported
+canonical ID. The 480 exclusions that still depend on Clift's reported
 check through eight small steps are tracked separately. The inventory
 covers only the considered 11-operation reduced representation, not
 every chain with nine small steps.
