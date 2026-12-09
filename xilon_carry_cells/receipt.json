@@ -1,0 +1,11 @@
+{
+  "frontier_cases": 87,
+  "maximum_coins": 897,
+  "maximum_sample_constraint_count": 262,
+  "maximum_sample_representative_gap": 5269,
+  "proved_gap_box_upper_bound": 12100000,
+  "replayed_cells": 174,
+  "representatives_sha256": "ef2030765eb32c8fdb513e9697e95c4b756e25bdb3c63f0a3517874f76b87af2",
+  "separation_threshold": 10,
+  "universal_weight_exclusions": 0
+}
