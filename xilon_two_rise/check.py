@@ -1,0 +1,251 @@
+"""Independent exact replay for two-rise certificates from the open ledger."""
+import argparse,csv,hashlib,json,sys
+from pathlib import Path
+from fractions import Fraction
+from collections import Counter,defaultdict
+from math import prod
+from importlib.util import spec_from_file_location,module_from_spec
+ROOT=Path(__file__).resolve().parents[1]
+def module(name,relative):
+    s=spec_from_file_location(name,ROOT/relative)
+    m=module_from_spec(s);s.loader.exec_module(m);return m
+family=module('family_check','xilon_family_transfer/check.py')
+base=family.boxed
+require=base.require
+sys.path.insert(0,str(ROOT/'xilon_factor_packets'))
+from replay import verified_packets
+from binomial import replay,path_default
+
+def support(p):
+    terms=[{frozenset()}]
+    for i,q in enumerate(p):
+        terms.append(terms[-1]|{s|{i} for s in terms[q]})
+    return terms
+
+def group_mass(p,lo,hi):
+    levels=[{frozenset():Fraction(1)}]
+    for i,q in enumerate(p):
+        current=defaultdict(Fraction,levels[-1])
+        for variables,c in levels[q].items():
+            if lo[i]==hi[i]:c/=1<<lo[i]
+            else:variables=variables|{i}
+            current[variables]+=c
+        levels.append(current)
+    return levels
+
+def pow2(e):
+    return Fraction(1<<e) if e>=0 else Fraction(1,1<<-e)
+
+def first_catalog(args):
+    known,packet=family.load(args.base,args.boxed)
+    graphs=list(base.base.generate_forward(10))
+    require(len(graphs)==110 and all(p==i for g,w in graphs for i,(p,q) in enumerate(g)),
+            'unexpected ten-operation scope')
+    universe={tuple(q for p,q in graph[:k]) for graph,w in graphs for k in range(2,11)}
+    for row in base.rows(args.ten):
+        if row['kind']=='transfer':family.transfer(row['certificate'],known,universe)
+        else:
+            require(row['kind']=='boxed','invalid ten-operation stage')
+            p=base.verify(row['certificate'],known,packet)
+            require(p in universe and p not in known,'unexpected ten-operation box')
+            known[p]=True
+    require(set(known)==universe and len(universe)==378,'unproved first-rise catalog')
+    return known
+
+def verify(data,ident,known):
+    edge,b=ident.rsplit(':',1)
+    g=json.loads(edge)
+    n=len(g);j=int(b)+1
+    require(n==11 and 2<=j<=10 and all(a==i and 0<=z<=i for i,(a,z) in enumerate(g)),
+            'not an admissible latest-parent graph')
+    p=tuple(z for a,z in g)
+    require(tuple(data['parents'])==p and data['rise']==j,'graph/colour mismatch')
+    W=[1]
+    for q in p[:j]:W.append(W[-1]+W[q])
+    require(W[-1]<=1<<(j-1) or p[:j] in known,'missing first-rise proof')
+    lo0=list(base.base.profiles(p))
+    rules={i:{k for k in range(q+1,i) if p[k]==k} for i,q in enumerate(p) if q<i}
+    rules={i:r for i,r in rules.items() if r}
+    checkpoints={(j-1,2,0),(j,2,1),(10,4,0),(11,4,1)}
+    states=support(p)
+    def check_factor(i,k,kind):
+        require(type(i) is int and type(k) is int and 0<=i<n and 0<=k<n and i!=k,
+                'bad factor variables')
+        t={i,k}
+        core={s for s in states[-1] if not s&t}
+        f=[frozenset(),frozenset({i}),frozenset({k})]
+        if kind=='product':f.append(frozenset(t))
+        else:require(kind=='ternary','bad guard kind')
+        cap=3 if kind=='product' else 2
+        require(cap*len(core)<=512 and {a|b for a in core for b in f}==states[-1],
+                'factor guard not proved')
+    for i,k in data.get('zero',[]):
+        require(lo0[i]==0,'zero already absent')
+        check_factor(i,k,'ternary')
+        lo0[i]=1
+    before={};after={}
+    groups=data['groups']
+    require(sorted(v for r in groups for v in r)==list(range(n)) and
+            all(r and list(r)==sorted(set(r)) for r in groups),'bad ordering partition')
+    for group in groups:
+        for i,k in zip(group,group[1:]):
+            require(lo0[i]==lo0[k] and all(i!=a and k!=a and (i in deps)==(k in deps)
+                                         for a,deps in rules.items()),'unsound swap domain')
+            for size,_,_ in checkpoints:
+                swap={frozenset(k if z==i else i if z==k else z for z in s) for s in states[size]}
+                require(swap==states[size],'unsound swap at a phase boundary')
+            before[k]=i;after[i]=k
+    separation=set()
+    for i,k,kind in data.get('strict',[]):
+        check_factor(i,k,kind)
+        require(before.get(k)==i and (i,k) not in separation,'strict gap lacks checked order')
+        separation.add((i,k))
+    packet_layout=verified_packets(states[-1],p)
+    stats=Counter()
+    def prior_caps(lo,hi):
+        w=[1]
+        for i,q in enumerate(p[:-1]):
+            z=w[-1]+w[q]
+            if i+1==j:z=min(z-lo[i]-1,1<<(j-1))
+            elif hi[i]==lo[i] and lo[i]+int(i>=j)-int(q>=j)==0:z-=1
+            w.append(z)
+        return w
+    def visit(tree,lo,hi):
+        log,node=tree
+        for reason,i,k in log:
+            require(type(i) is int and 0<=i<n and type(k) is int,'invalid coordinate cut')
+            if isinstance(reason,list):
+                tag,size,bnd,want=reason
+                require(tag=='phase-cut' and (size,bnd,want) in checkpoints and
+                        i<size and k>=0,'invalid phase domain')
+                side='hi' if want else 'lo'
+                tested=(lo if want else hi)[:]
+                tested[i]=k+1 if want else k-1
+                require(all(g is None or g>=0 for g in tested),'bad test point')
+                v=base.mass(p,tested,size)
+                require(v<bnd if want else v>=bnd,'inaccurate phase cut')
+            elif reason=='last-carry-hi':
+                w=prior_caps(lo,hi)
+                require(i==10 and w[-1]+w[p[-1]]-(k+2+int(p[-1]<j))<=512,
+                        'omitted terminal-gap tail is not certified')
+                side='hi'
+            else:
+                require(reason in ('sort-lo','sort-hi','dio-lo','dio-hi'),'unknown coordinate cut')
+                side=reason[-2:]
+                if reason=='sort-lo':
+                    require(i in before and k<=lo[before[i]]+int((before[i],i) in separation),'bad ordering lower bound')
+                elif reason=='sort-hi':
+                    require(i in after and hi[after[i]] is not None and
+                            k>=hi[after[i]]-int((i,after[i]) in separation),'bad ordering upper bound')
+                elif reason=='dio-lo':
+                    require(i in rules and k<=sum(lo[a] for a in rules[i]),'bad mixed lower bound')
+                elif reason=='dio-hi':
+                    require(any(i in deps and hi[a] is not None and
+                                k>=hi[a]-sum(lo[z] for z in deps if z!=i)
+                                for a,deps in rules.items()),'bad mixed upper bound')
+            if side=='lo':
+                require(k>lo[i],'nonprogressing lower bound');lo[i]=k
+            else:
+                require(hi[i] is None or k<hi[i],'nonprogressing upper bound');hi[i]=k
+        if isinstance(node,list) and node[0]=='split':
+            _,i,k,left,right=node
+            require(type(i) is int and type(k) is int and 0<=i<n and lo[i]<=k and
+                    (hi[i] is None or k<hi[i]),'invalid complete split')
+            h=hi[:];h[i]=k
+            l=lo[:];l[i]=k+1
+            stats['split']+=1
+            visit(left,lo[:],h);visit(right,l,hi[:])
+            return
+        if isinstance(node,list) and node[0]=='phase':
+            _,size,bnd,want=node
+            require((size,bnd,want) in checkpoints,'wrong sign bound')
+            v=base.mass(p,lo if want else hi,size)
+            require(v<bnd if want else v>=bnd,'phase not contradicted')
+            stats['phase']+=1;return
+        if node=='empty':
+            require(any(a is not None and b>a for a,b in zip(hi,lo)),'nonempty interval')
+        elif node=='prefix-empty':
+            require(min(prior_caps(lo,hi))<=0,'positive prefix not contradicted')
+        elif node=='packet':
+            cap=0
+            for factors in packet_layout:
+                fixed=[lo[i] for i in factors if lo[i]==hi[i]]
+                bound=prod(1+(1<<d) for d in fixed).bit_count()<<(len(factors)-len(fixed))
+                minimum=prod(1+pow2(-hi[i]) if hi[i] is not None else Fraction(1) for i in factors)
+                for b in range(1,len(factors)+1):
+                    small=len(factors)-b
+                    if small<=9 and minimum>=1<<b:bound=min(bound,1<<small)
+                cap+=bound
+            require(cap<=512,'packet capacity too large')
+        elif node in ('weight','transport','first-rise-carry'):
+            state=group_mass(p,lo,hi)
+            per_step=[sum(c.numerator.bit_count() for c in m.values()) for m in state]
+            if node=='weight':
+                require(per_step[-1]<=512,'too many token weights')
+            elif node=='transport':
+                a=[]
+                for variables,c in state[-1].items():
+                    exponent=sum(lo[i] for i in variables)
+                    for i in range(c.numerator.bit_length()):
+                        if c.numerator>>i&1:a.append(Fraction(1<<i,c.denominator<<exponent))
+                k=len(a)-512
+                require(k>0 and sum(sorted(a,reverse=True)[:k])<4,'not enough guaranteed carries')
+            else:
+                cap=[1];empty=False
+                for i,q in enumerate(p):
+                    gap=lo[i]+int(i>=j)-int(q>=j)
+                    z=cap[-1]+cap[q]
+                    if i+1 in (j,n):z-=gap+1
+                    elif hi[i]==lo[i] and gap==0:z-=1
+                    if i+1==j:z=min(z,1<<(j-1))
+                    if i+1<n:z=min(z,per_step[i+1])
+                    if z<=0:
+                        empty=True;break
+                    cap.append(z)
+                require(empty or cap[-1]<=512,'first-rise weight transfer insufficient')
+        else:raise ValueError('unknown leaf')
+        stats[node]+=1
+    visit(data['proof'],lo0,[None]*n)
+    require(sum(stats.values())==data['nodes'] and dict(stats)==data['types'],'bad receipt')
+    return stats
+
+if __name__=='__main__':
+    a=argparse.ArgumentParser(description=__doc__)
+    a.add_argument('--base',required=True,type=Path)
+    a.add_argument('--boxed',required=True,action='append',type=Path)
+    a.add_argument('--ten',required=True,type=Path)
+    a.add_argument('--ledger',required=True,type=Path)
+    a.add_argument('--out-ledger',type=Path)
+    a.add_argument('certificates',type=Path)
+    args=a.parse_args()
+    known=first_catalog(args)
+    replay(path_default(),11)
+    with args.ledger.open(newline='') as f:
+        reader=csv.DictReader(f)
+        original=list(reader)
+        columns=reader.fieldnames
+    remaining={r['id'] for r in original if r['statut']!='EXCLUS'}
+    previous_conditional={r['id'] for r in original if r['statut']=='EXCLUS_CU_CLIFT'}
+    require(len(remaining)==2448,'unexpected ledger checkpoint')
+    checked=set();stats=Counter()
+    for row in base.rows(args.certificates):
+        if row['status']!='closed':continue
+        ident=row['id']
+        require(ident in remaining and ident not in checked,'not a unique open case')
+        stats.update(verify(row,ident,known))
+        checked.add(ident)
+    if args.out_ledger:
+        require(args.out_ledger.resolve()!=args.ledger.resolve(),'refusing to alter original ledger')
+        with args.out_ledger.open('x',newline='') as f:
+            writer=csv.DictWriter(f,fieldnames=columns)
+            writer.writeheader()
+            for row in original:
+                if row['id'] in checked:
+                    row=dict(row)
+                    row['statut']='EXCLUS'
+                    row['surse']=';'.join(x for x in (row['surse'],'two_rise_box_v1') if x)
+                writer.writerow(row)
+    print(json.dumps(dict(preceding_open=len(remaining),new_exclusions=len(checked),
+                          remaining=len(remaining-checked),nodes=dict(stats),ids=sorted(checked),
+                          source_ledger_sha256=hashlib.sha256(args.ledger.read_bytes()).hexdigest(),
+                          former_conditional_reproved=len(checked&previous_conditional)),sort_keys=True))

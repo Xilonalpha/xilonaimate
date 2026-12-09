@@ -9,10 +9,10 @@ def require(test, detail):
 
 def replay(path,max_factors=10):
     book=json.loads(Path(path).read_text())
-    require(1<=max_factors<=10,'unsupported number of factors')
+    require(1<=max_factors<=11,'unsupported number of factors')
     all_passed=set()
     for m in range(1,max_factors+1):
-        for s in range(m):
+        for s in range(min(m,10)):
             # For m-s so large that even all gaps 1 cannot reach the
             # required lower binade, no table is needed.
             h=1<<(m-s)

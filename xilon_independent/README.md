@@ -42,3 +42,8 @@ unchanged eleven-operation ledger.
 covers all 990 cases, with a weight-512 sharpness control. This closes only
 chains with nine small steps and at most ten retained operations.
 The 2,448-case eleven-operation ledger remains unchanged.
+
+**Latest eleven-operation ledger:** the [two-rise replay](../xilon_two_rise/)
+independently excludes 18 baseline IDs, leaving **2,430** open within the
+filtered register. Historical references to 2,448 above are the preserved
+input checkpoint. The full eleven-operation scope is not closed.

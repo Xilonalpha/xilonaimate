@@ -358,3 +358,10 @@ canonical ID. The 463 exclusions that still depend on Clift's reported
 check through eight small steps are tracked separately. The inventory
 covers only the considered 11-operation reduced representation, not
 every chain with nine small steps.
+
+## Latest two-rise ledger delta
+
+The [two-rise certificates](xilon_two_rise/README.md) independently close
+18 IDs from the 2,448-open checkpoint, leaving 2,430 in the filtered ledger.
+Replay the compressed proofs and generate a new CSV; the input and historical
+artifacts remain intact.
