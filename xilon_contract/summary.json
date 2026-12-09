@@ -1,0 +1,21 @@
+{
+  "inventory": 30639,
+  "new_excluded": 17,
+  "total_excluded": 28061,
+  "remaining": 2578,
+  "conditional_only": 9,
+  "by_mixed": {
+    "2": 3,
+    "3": 6,
+    "4": 8
+  },
+  "formal_weight_min": 656,
+  "formal_weight_max": 800,
+  "latest_operand_excluded": 8,
+  "other_excluded": 9,
+  "by_mode": {
+    "adaptive7": 5,
+    "contract7": 8,
+    "gap_contract8": 4
+  }
+}

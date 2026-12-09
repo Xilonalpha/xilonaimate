@@ -13,7 +13,20 @@ This checks all certificate branches for effective small-step counts 0–9.
 To regenerate the data, run `python3 binomial.py` first. The proof and both
 implementations are in `proof/`. They use the standard library only.
 
-## 2. Verify the latest graph checkpoint (continued windows and adaptive tails)
+## 2. Verify the latest graph checkpoint (bidirectional interval contraction)
+
+Rebuild the preceding xilon_endgame registry and retain the compiled
+adaptive checkers. From the repository root:
+
+    for b in contract gap_contract recontract; do
+      c++ -O3 -std=c++17 "xilon_contract/$b.cpp" -o "xilon_contract/$b"
+    done
+    python3 xilon_contract/replay_ledger.py xilon_endgame
+
+Expected: 17 further unconditional exclusions, 2,578 remaining.
+See xilon_contract/README.md for the contractor and infinite tails.
+
+### Previous continued windows and adaptive tails checkpoint
 
 Rebuild the preceding xilon_range_refined registry below. Then build the
 four new checkers as in xilon_endgame/README.md (GMP required for the
