@@ -52,21 +52,22 @@ def first_catalog(args):
     require(set(known)==universe and len(universe)==378,'unproved first-rise catalog')
     return known
 
-def verify(data,ident,known):
+def verify(data,ident,known,universal=False):
     edge,b=ident.rsplit(':',1)
     g=json.loads(edge)
     n=len(g);j=int(b)+1
     require(n==11 and 2<=j<=10 and all(a==i and 0<=z<=i for i,(a,z) in enumerate(g)),
             'not an admissible latest-parent graph')
     p=tuple(z for a,z in g)
-    require(tuple(data['parents'])==p and data['rise']==j,'graph/colour mismatch')
-    W=[1]
-    for q in p[:j]:W.append(W[-1]+W[q])
-    require(W[-1]<=1<<(j-1) or p[:j] in known,'missing first-rise proof')
+    require(tuple(data['parents'])==p and data['rise']==(0 if universal else j),'graph/colour mismatch')
+    if not universal:
+        W=[1]
+        for q in p[:j]:W.append(W[-1]+W[q])
+        require(W[-1]<=1<<(j-1) or p[:j] in known,'missing first-rise proof')
     lo0=list(base.base.profiles(p))
     rules={i:{k for k in range(q+1,i) if p[k]==k} for i,q in enumerate(p) if q<i}
     rules={i:r for i,r in rules.items() if r}
-    checkpoints={(j-1,2,0),(j,2,1),(10,4,0),(11,4,1)}
+    checkpoints={(11,4,1)} if universal else {(j-1,2,0),(j,2,1),(10,4,0),(11,4,1)}
     states=support(p)
     def check_factor(i,k,kind):
         require(type(i) is int and type(k) is int and 0<=i<n and 0<=k<n and i!=k,
@@ -101,6 +102,18 @@ def verify(data,ident,known):
         require(before.get(k)==i and (i,k) not in separation,'strict gap lacks checked order')
         separation.add((i,k))
     packet_layout=verified_packets(states[-1],p)
+    components=data.get('components',[])
+    components_poly=[]
+    if components:
+        require(sorted(i for row in components for i in row)==list(range(n)) and
+                all(row and len(set(row))==len(row) for row in components),'bad factor partition')
+        combined={frozenset()}
+        for comp in components:
+            bits=frozenset(comp);subset={m&bits for m in states[-1]}
+            combined={a|b for a in combined for b in subset}
+            components_poly.append((comp,subset,len(subset)==1<<len(comp)))
+        require(combined==states[-1],'not a multiplicative factorization')
+    packet_budget=None
     stats=Counter()
     def prior_caps(lo,hi):
         w=[1]
@@ -111,6 +124,7 @@ def verify(data,ident,known):
             w.append(z)
         return w
     def visit(tree,lo,hi):
+        nonlocal packet_budget
         log,node=tree
         for reason,i,k in log:
             require(type(i) is int and 0<=i<n and type(k) is int,'invalid coordinate cut')
@@ -125,6 +139,7 @@ def verify(data,ident,known):
                 v=base.mass(p,tested,size)
                 require(v<bnd if want else v>=bnd,'inaccurate phase cut')
             elif reason=='last-carry-hi':
+                require(not universal,'phase-specific carry in universal tree')
                 w=prior_caps(lo,hi)
                 require(i==10 and w[-1]+w[p[-1]]-(k+2+int(p[-1]<j))<=512,
                         'omitted terminal-gap tail is not certified')
@@ -165,7 +180,26 @@ def verify(data,ident,known):
         if node=='empty':
             require(any(a is not None and b>a for a,b in zip(hi,lo)),'nonempty interval')
         elif node=='prefix-empty':
-            require(min(prior_caps(lo,hi))<=0,'positive prefix not contradicted')
+            require(not universal and min(prior_caps(lo,hi))<=0,'positive prefix not contradicted')
+        elif node=='component-product':
+            require(bool(components_poly),'missing factorization')
+            total=1
+            for variables,poly,pure in components_poly:
+                fixed={i for i in variables if lo[i]==hi[i]}
+                grouped=defaultdict(Fraction)
+                for m in poly:grouped[m-fixed]+=pow2(-sum(lo[i] for i in m&fixed))
+                cap=sum(c.numerator.bit_count() for c in grouped.values())
+                if pure:
+                    a=prod(1+(pow2(-hi[i]) if hi[i] is not None else Fraction(0)) for i in variables)
+                    for size in range(1,len(variables)):
+                        k=len(variables)-size
+                        if 1<=k<=9 and a>=1<<size:cap=min(cap,1<<k)
+                total*=cap
+            require(total<=512,'component product cap not proved')
+        elif node=='packet-budget':
+            if packet_budget is None:
+                packet_budget=module('packet_budget_check','xilon_packet_budget/replay.py').replay
+            require(packet_budget(p,states[-1],lo,hi),'packet binades admit the target')
         elif node=='packet':
             cap=0
             for factors in packet_layout:
@@ -191,6 +225,7 @@ def verify(data,ident,known):
                 k=len(a)-512
                 require(k>0 and sum(sorted(a,reverse=True)[:k])<4,'not enough guaranteed carries')
             else:
+                require(not universal,'phase-specific transport in universal tree')
                 cap=[1];empty=False
                 for i,q in enumerate(p):
                     gap=lo[i]+int(i>=j)-int(q>=j)

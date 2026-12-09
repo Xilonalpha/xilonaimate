@@ -91,3 +91,11 @@ filtered eleven-operation register from 2,448 to **2,430**. The first rise is
 bounded by XILONAI's ten-operation result; the second is checked with exact
 binary carries. The unrestricted nine-small-step assertion remains open
 within this project.
+
+## Larger independent register sweep
+
+The [latest replay](xilon_mass_sweep/README.md) verifies **23 further
+exclusions**, reducing the filtered eleven-operation register from 2,430 to
+**2,407**. The separate algebraic audit identifies 108 terminal polynomial
+families but does not close them by grouping alone. The sharp ten-operation
+theorem and the scope of the general assertion are unchanged.

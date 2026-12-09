@@ -47,3 +47,8 @@ The 2,448-case eleven-operation ledger remains unchanged.
 independently excludes 18 baseline IDs, leaving **2,430** open within the
 filtered register. Historical references to 2,448 above are the preserved
 input checkpoint. The full eleven-operation scope is not closed.
+
+**Current eleven-operation register:** the [larger independent sweep](../xilon_mass_sweep/)
+verified 23 further exclusions, leaving **2,407**. The pre-sweep inventory
+contains 108 latest-parent polynomial families; these do not substitute
+for proofs preserving the relevant rise conditions.

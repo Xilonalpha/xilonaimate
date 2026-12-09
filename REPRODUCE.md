@@ -365,3 +365,10 @@ The [two-rise certificates](xilon_two_rise/README.md) independently close
 18 IDs from the 2,448-open checkpoint, leaving 2,430 in the filtered ledger.
 Replay the compressed proofs and generate a new CSV; the input and historical
 artifacts remain intact.
+
+## Larger current two-rise delta
+
+The [larger sweep](xilon_mass_sweep/README.md) contains the cumulative exact proof
+archive for 41 new exclusions from the 2,448-open checkpoint: 18 previously
+reported and 23 new, leaving **2,407**. Follow its single replay on the preserved
+input CSV, not by resumming overlapping batches.
