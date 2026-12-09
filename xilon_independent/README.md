@@ -27,3 +27,8 @@ method, not a numerically empty register or a priority claim.
 The [one-rise audit](../xilon_one_rise/) proves the target bound for
 651 of 990 topology/first-rise cases in a separate ten-operation class,
 via 104 checked prefixes. It does not change the eleven-operation register.
+
+The [boxed-gap and compulsory-carry replay](../xilon_gap_domains/)
+raises the checked ten-operation scope to 810 of 990 coloured cases,
+closing all colours for six topologies. The original archive is retained;
+the eleven-operation register remains at 2,448.
