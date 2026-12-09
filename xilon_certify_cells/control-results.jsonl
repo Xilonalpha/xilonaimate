@@ -1,0 +1,3 @@
+{"deepest": 0, "id": "one_pure_rise", "receipt": {"leaves": 1, "nodes": 1, "reduced_steps": 1, "sign-envelope": 1, "small_steps": 0, "target": 1, "verified": true}, "status": "verified", "target": 1, "visited": 1}
+{"deepest": 2, "id": "two_pure_one_rise", "receipt": {"block-score": 1, "leaves": 3, "nodes": 5, "reduced_steps": 2, "sign-envelope": 2, "small_steps": 1, "target": 3, "verified": true}, "status": "verified", "target": 3, "visited": 5}
+{"deepest": 0, "id": "three_pure_two_rises", "receipt": {"leaves": 1, "nodes": 1, "reduced_steps": 3, "sign-envelope": 1, "small_steps": 1, "target": 3, "verified": true}, "status": "verified", "target": 3, "visited": 1}

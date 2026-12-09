@@ -65,3 +65,13 @@ adds rigorous reusable constraints, but does not add exclusions.
 
 This is a research note with computational certificates, not a peer-reviewed publication or a confirmed priority claim.
 
+## Independent checkpoint: separate historical audit
+
+The [independent register](xilon_independent/README.md) remains at **2,448**.
+The [historical provenance replay](xilon_history_audit/README.md) independently
+recertifies 2,249 of 8,559 earlier removals without prefix assumptions. The
+[independent topology audit](xilon_inventory_audit/README.md) supplies a
+reproducible superseding census for its stated abstract model and concrete
+witnesses absent from the raw seed. The [certificate generator pilot](xilon_certify_cells/README.md)
+produces exactly checked control trees, not new live-register exclusions.
+Clift's results remain separate and are not premises of this project.

@@ -21,3 +21,12 @@
   graphs and 158 other graphs among 2,448 open unconditional IDs.
   This confirms class membership, **not an exclusion**, while the
   external replay on this machine is incomplete.
+
+## Separation from the XILONAI register
+
+The sequential build checked `Scalar`, then terminated in `Layouts` with
+exit code 137. A local diagnostic attempt to split that module's finite
+computation was stopped at the project owner's direction. Neither star nor
+general replay finished. This record remains external-only even if the
+external proof is subsequently confirmed; no ID is removed from the
+independent register on that basis.

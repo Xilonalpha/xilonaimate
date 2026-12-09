@@ -1,0 +1,25 @@
+# XILONAI independent research ledger
+
+The frozen checkpoint is [cb3e49c](https://github.com/Xilonalpha/xilonaimate/tree/cb3e49c23809c038187023bbad56e64ba5b4a80c).
+Its 30,639 post-historical entries consist of 28,191 recorded unconditional
+exclusions and 2,448 open **for the independent project**. The eight
+conditional-only entries are included in those 2,448. Neither the 8,559
+historical removals nor any additional certificate generated for them changes
+that count. The imported inventory is not a census of nine-small-step chains.
+
+Original reports, working code and certificates are preserved in place.
+New audits are additive. Externally derived results are recorded under
+[xilon_external_replay](../xilon_external_replay/), not credited to the
+independent ledger. In particular neither the 2,290 star-scope matches nor
+Clift's general theorem is an independent certificate. Chronology and status
+of an external publication are matters of attribution, not proof premises.
+
+- [Historical arithmetic audit](../xilon_history_audit/): independent
+  recertification and machine-readable provenance.
+- [Certificate generator pilot](../xilon_certify_cells/): exactly replayed
+  pilot trees; no exclusion of any live ID inferred from a search limit.
+- [Independent inventory census](../xilon_inventory_audit/) and [scope notes](../xilon_proof_kernel/COVERAGE.md): separate generation
+  and normalization obligations before drawing a conclusion about all chains.
+
+The scientific goal is an independently reproducible XILONAI proof and its
+method, not a numerically empty register or a priority claim.

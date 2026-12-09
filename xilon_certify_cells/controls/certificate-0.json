@@ -1,0 +1,1 @@
+{"parents":[[0,0]],"rises":[1],"schema":"xilon.relative-exponent-tree.v1","target":1,"tree":{"kind":"sign-envelope","terms":[{"bound":-2,"exponent":[0,-1,0,-1],"proof":{"sum":[["1:not_removed_double",1]]}},{"bound":-1,"exponent":[0,0,0,-1],"proof":{"sum":[]}},{"bound":0,"exponent":[0,0,0,0],"proof":{"sum":[]}}],"test":"1:lower"}}

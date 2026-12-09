@@ -1,0 +1,10 @@
+{
+  "certificates": {},
+  "checked_by_status": {
+    "EXCLUS_CU_CLIFT": 8,
+    "NEELIMINAT": 2440
+  },
+  "excluded": 0,
+  "ledger_sha256": "2f9d053f656d208294adcc444463eb5c4210e49a68522bf7ebfeb01f562f8740",
+  "schema": "xilon-current-mantissa-audit-v1"
+}
