@@ -380,3 +380,11 @@ proves 1,049 new registered configurations relative to the 2,407-open
 checkpoint, leaving 1,358. Preserve the original CSV and pass the published
 prior receipt plus the concatenated proof archive. All eight families are
 proved by the independent XILONAI checker, not by an external theorem.
+
+## Latest-parent register closure
+
+The [new continuation archive](xilon_universal_families/continuation/README.md)
+proves 1,200 new IDs relative to the 1,358-open checkpoint, leaving 158.
+Use the frozen initial CSV, the preceding tail receipt, and the numbered
+archive parts. Its scope audit also credits 15 terminal topologies outside
+the raw SQLite seed, without adding them to the register count.

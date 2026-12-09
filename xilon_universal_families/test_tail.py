@@ -1,4 +1,5 @@
 import copy, random, unittest
+from fractions import Fraction
 from replay_tail import checker,source_id
 from tail import cases,certificate,components,capped
 from produce import all_affine,old
@@ -26,5 +27,12 @@ class TailProof(unittest.TestCase):
             for i,a,b,c in all_affine(p,g,n):
                 self.assertEqual((a,b,c),old.affine(p,g,n,i))
             self.assertEqual(checker.integer_mass(p,g,n),checker.base.mass(p,g,n))
+            lo=[r.randrange(7) for _ in p]
+            hi=[v if r.randrange(2) else None for v in lo]
+            tables,scale,_=checker.scaled_group_mass(p,lo,hi)
+            frac=checker.group_mass(p,lo,hi)
+            for x,y in zip(tables,frac):
+                self.assertEqual({frozenset(i for i in range(n) if mask>>i&1):Fraction(c,1<<scale)
+                                  for mask,c in x.items()},dict(y))
 
 if __name__=='__main__':unittest.main()

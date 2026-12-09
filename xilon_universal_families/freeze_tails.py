@@ -14,14 +14,14 @@ for f in opts.inputs:
             raise
         if a['status']!='closed':continue
         k=tuple(a['parents'])
-        if k not in known or a['nodes']<known[k]['nodes']:known[k]=a
+        if k not in known or a['nodes']<known[k][0]:known[k]=(a['nodes'],a.get('tail',False),line)
 keep=set()
 def select(k):
     if k in keep:return
     data=known[k]
-    if data.get('tail'):select(k[:-1])
+    if data[1]:select(k[:-1])
     keep.add(k)
 for k in known:
     if len(k)==11:select(k)
 for k in sorted(keep,key=lambda x:(len(x),x)):
-    print(json.dumps(known[k],sort_keys=True,separators=(',',':')))
+    print(known[k][2])

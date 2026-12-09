@@ -18,11 +18,14 @@ def run(args):
     with args.ledger.open(newline='') as f:
         r=csv.DictReader(f);columns=r.fieldnames;original=list(r)
     prior_doc=json.loads(args.prior.read_text())
-    prior=set(prior_doc['ids'])
+    current=set(prior_doc['ids'])
+    preceding=set(prior_doc.get('previous_ids',[]))
+    require(not (current&preceding),'prior replay contains duplicate IDs')
+    prior=current|preceding
     ledger_hash=hashlib.sha256(args.ledger.read_bytes()).hexdigest()
     require(ledger_hash==prior_doc['source_ledger_sha256'],'ledger digest mismatch')
     idpool={r['id']:r for r in original if r['statut']!='EXCLUS'}
-    require(prior<=idpool.keys() and len(idpool)==2448 and len(prior)==41,
+    require(prior<=idpool.keys() and len(idpool)==2448 and len(prior)==2448-prior_doc['remaining'],
             'unexpected opening ledger')
     checker.replay(checker.path_default(),11)
     proven=set();endpoints={};counts=Counter()

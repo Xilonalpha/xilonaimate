@@ -57,3 +57,8 @@ for proofs preserving the relevant rise conditions.
 verified 1,049 further configurations in eight terminal families. The
 largest family (364 IDs) is closed. **1,358 IDs remain** in the independent
 filtered register; the general conjecture is not claimed.
+
+**Latest eleven-operation register:** the [second pure-tail proof](../xilon_universal_families/continuation/)
+verified 1,200 further IDs in 100 families and closes the latest-parent
+subregister. All **158** remaining IDs omit the preceding reduced vertex
+at exactly one operation. This is not exhaustive for every chain.

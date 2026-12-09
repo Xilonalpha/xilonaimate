@@ -16,7 +16,8 @@ if __name__=='__main__':
     a.add_argument('--budget',type=int,default=80000)
     a.add_argument('--from-n',type=int,default=0)
     args=a.parse_args()
-    prior=set(json.loads(args.prior.read_text())['ids'])
+    doc=json.loads(args.prior.read_text())
+    prior=set(doc['ids'])|set(doc.get('previous_ids',[]))
     clusters=defaultdict(list)
     for ident,p,j in candidates(args.ledger):
         if ident not in prior:

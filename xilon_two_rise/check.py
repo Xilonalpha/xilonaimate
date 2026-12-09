@@ -68,6 +68,26 @@ def integer_mass(p,limits,n):
             values.append(values[-1]+q)
     return Fraction(values[-1],root)
 
+def scaled_group_mass(p,lo,hi):
+    # Independent circuit recurrence in a common power-of-two scale.
+    # A shift is divided exactly, even if the corresponding coefficient
+    # would reduce its denominator when represented as a Fraction.
+    fixed=sum(1<<i for i in range(len(p)) if lo[i]==hi[i])
+    scale=sum(lo[i] for i in range(len(p)) if fixed>>i&1)
+    levels=[{0:1<<scale}]
+    for i,older in enumerate(p):
+        current=defaultdict(int,levels[-1])
+        for variables,c in levels[older].items():
+            if fixed>>i&1:
+                t=c>>lo[i]
+                require(t<<lo[i]==c,'inexact coefficient scale')
+            else:
+                variables|=1<<i
+                t=c
+            current[variables]+=t
+        levels.append(current)
+    return levels,scale,fixed
+
 def verify(data,ident,known,universal=False,proven_tails=(),integer_endpoints=False):
     edge,b=ident.rsplit(':',1)
     g=json.loads(edge)
@@ -234,6 +254,24 @@ def verify(data,ident,known,universal=False,proven_tails=(),integer_endpoints=Fa
                     if small<=9 and minimum>=1<<b:bound=min(bound,1<<small)
                 cap+=bound
             require(cap<=goal,'packet capacity too large')
+        elif integer_endpoints and node in ('weight','transport'):
+            table,scale,fixed=scaled_group_mass(p,lo,hi)
+            end=table[-1]
+            raw=sum(c.bit_count() for c in end.values())
+            if node=='weight':
+                require(raw<=goal,'too many token weights')
+            else:
+                k=raw-goal
+                require(k>0,'unnecessary leading transport')
+                offset=sum(lo[i] for i in range(n) if not fixed>>i&1)
+                atoms=[]
+                for variables,c in end.items():
+                    shift=offset-sum(lo[i] for i in range(n) if variables>>i&1)
+                    while c:
+                        v=c&-c;c-=v
+                        atoms.append(v<<shift)
+                require(sum(sorted(atoms,reverse=True)[:k])<4<<(scale+offset),
+                        'not enough guaranteed carries')
         elif node in ('weight','transport','first-rise-carry'):
             state=group_mass(p,lo,hi)
             per_step=[sum(c.numerator.bit_count() for c in m.values()) for m in state]

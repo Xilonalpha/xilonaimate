@@ -107,3 +107,12 @@ including the largest family of 364 IDs. The new proofs exclude **1,049**
 previously open configurations and leave **1,358** in the filtered
 eleven-operation register. This does not certify inventory exhaustivity
 or prove the unrestricted nine-small-step assertion.
+
+## All registered latest-parent cases closed
+
+The [second universal-family replay](xilon_universal_families/continuation/README.md)
+certifies **1,200** further configurations in 100 terminal families.
+The filtered eleven-operation register now contains **158** unresolved IDs;
+each has exactly one retained addition that does not read the latest
+reduced vertex. This does not close the whole eleven-operation class or
+the unrestricted nine-small-step assertion.
