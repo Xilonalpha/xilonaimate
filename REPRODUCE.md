@@ -13,7 +13,24 @@ This checks all certificate branches for effective small-step counts 0–9.
 To regenerate the data, run `python3 binomial.py` first. The proof and both
 implementations are in `proof/`. They use the standard library only.
 
-## 2. Verify the latest graph checkpoint (completion of the larger-range replay)
+## 2. Verify the latest graph checkpoint (geometric levels and leading windows)
+
+Rebuild the preceding xilon_range_completion registry below and keep
+the compiled xilon_chronological checkers. From the repository root:
+
+    cd xilon_range_refined
+    for name in geometry tail_geometry wide_geometry regeometry wide_regeometry window_geometry window_regeometry; do
+      c++ -O3 -std=c++17 "$name.cpp" -o "$name"
+    done
+    cd ..
+    python3 xilon_range_refined/replay_ledger.py xilon_range_completion
+
+Expected: 2,043 further unconditional exclusions, 2,927 remaining.
+Each graph in the manifest is replayed with two distinct implementations.
+See xilon_range_refined/README.md for the difference constraints and the
+window carry bound.
+
+### Previous completion of the larger-range replay
 
 Rebuild the preceding xilon_range registry below; leave its C++17
 checkers compiled in xilon_chronological. From the repository root:

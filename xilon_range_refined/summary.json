@@ -1,0 +1,27 @@
+{
+  "inventory": 30639,
+  "new_excluded": 2043,
+  "total_excluded": 27712,
+  "remaining": 2927,
+  "conditional_only": 16,
+  "by_mixed": {
+    "2": 71,
+    "3": 1650,
+    "4": 321,
+    "5": 1
+  },
+  "formal_weight_min": 522,
+  "formal_weight_max": 1152,
+  "latest_operand_excluded": 544,
+  "other_excluded": 1499,
+  "by_mode": {
+    "geometry7": 1676,
+    "geometry8": 72,
+    "geometry8wide": 15,
+    "plain8": 15,
+    "tail9": 4,
+    "tail9wide": 1,
+    "wide11": 21,
+    "window8": 239
+  }
+}
