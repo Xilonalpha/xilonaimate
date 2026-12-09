@@ -37,3 +37,8 @@ The [factor-packet and placement extension](../xilon_factor_packets/)
 verified 842 of 990 ten-operation cases and closed all colours for
 35 topologies. The 148 residual colours are separate from the
 unchanged eleven-operation ledger.
+
+**Ten-operation class closed:** the [checked family-transfer proof](../xilon_family_transfer/)
+covers all 990 cases, with a weight-512 sharpness control. This closes only
+chains with nine small steps and at most ten retained operations.
+The 2,448-case eleven-operation ledger remains unchanged.

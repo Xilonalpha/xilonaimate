@@ -37,9 +37,14 @@ def affine(p,bounds,n,i):
     d=bounds[i]
     return v[-1]-(s>>d if d is not None else 0),s,base
 
-def certificate(p,budget,transfer,packet_bound=None,collision_first=False):
+def certificate(p,budget,transfer,packet_bound=None,collision_first=False,band_finder=None,guards=None):
     j=len(p); masks=poly(p)[-1]; lower=minima(p); rules=constraints(p)
-    g=symmetry(poly(p),lower,rules,transfer)
+    zero=[];strict=[]
+    if guards is None:
+        g=symmetry(poly(p),lower,rules,transfer)
+    else:
+        lower,rules,g,zero,strict=guards(poly(p),lower,rules,transfer,symmetry)
+    separation={(a,b) for a,b,_ in strict}
     group={i:r for r in g for i in r}
     calls=0
     types=Counter()
@@ -83,9 +88,10 @@ def certificate(p,budget,transfer,packet_bound=None,collision_first=False):
                         changed|=update(k,b,'hi','dio-hi')
             for r in g:
                 for a,b in zip(r,r[1:]):
-                    changed|=update(b,lo[a],'lo','sort-lo')
+                    delta=int((a,b) in separation)
+                    changed|=update(b,lo[a]+delta,'lo','sort-lo')
                     if hi[b] is not None:
-                        changed|=update(a,hi[b],'hi','sort-hi')
+                        changed|=update(a,hi[b]-delta,'hi','sort-hi')
             if changed:
                 continue
             for i in range(j):
@@ -134,6 +140,12 @@ def certificate(p,budget,transfer,packet_bound=None,collision_first=False):
                 if best>=ceiling or remaining==0:break
             if best<ceiling:
                 body=leaf('transport');break
+            if band_finder is not None:
+                bands=band_finder(coeff,lo,hi,scale,needed)
+                if bands is not None:
+                    kind,partition=bands
+                    types[kind]+=1
+                    body=[kind,partition];break
             if collision_first:
                 # Match all bounded token-position intervals to distinct
                 # exponents. A failed match forces at least one initial
@@ -185,7 +197,7 @@ def certificate(p,budget,transfer,packet_bound=None,collision_first=False):
     try:
         proof=visit(list(lower),[None]*j)
         return dict(parents=p,status='closed',nodes=calls,types=dict(types),
-                    groups=g,transfer=transfer,proof=proof)
+                    groups=g,transfer=transfer,proof=proof,zero=zero,strict=strict,guards=guards is not None)
     except (TimeoutError,RecursionError) as err:
         return dict(parents=p,status=str(err),nodes=calls)
 
@@ -199,17 +211,27 @@ if __name__=='__main__':
     a.add_argument('--budget',type=int,default=3000)
     a.add_argument('--packets',action='store_true')
     a.add_argument('--collision-first',action='store_true')
+    a.add_argument('--bands',action='store_true')
+    a.add_argument('--factor-guards',action='store_true')
     a.add_argument('--only',type=Path)
     args=a.parse_args()
     if args.packets:
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'xilon_factor_packets'))
         from packets import packets, weight_upper
+    band_finder=None
+    if args.bands:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'xilon_token_bands'))
+        from search import band_witness as band_finder
+    guards=None
+    if args.factor_guards:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'xilon_family_transfer'))
+        from guards import make_guards as guards
     only=set(tuple(row['parents']) for row in json.loads(args.only.read_text())) if args.only else None
     prior=load_prior(args.base)
     for p in all_prefixes():
         if p in prior or (only is not None and p not in only): continue
         transfer=all(p[:k] in prior for k in range(2,len(p)))
         pp=packets(p) if args.packets else None
-        r=certificate(p,args.budget,transfer,(lambda lo,hi:weight_upper(pp,lo,hi)) if pp is not None else None,args.collision_first)
+        r=certificate(p,args.budget,transfer,(lambda lo,hi:weight_upper(pp,lo,hi)) if pp is not None else None,args.collision_first,band_finder,guards)
         if r['status']=='closed': prior.add(p)
         print(json.dumps(r,separators=(',',':')),flush=True)

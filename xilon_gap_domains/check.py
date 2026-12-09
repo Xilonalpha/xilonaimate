@@ -34,6 +34,28 @@ def verify(row,confirmed,packet_api=None):
         polynomials.append(polynomials[-1]|{s|{i} for s in polynomials[q]})
     rules={i:{k for k,r in enumerate(p) if q<k<i and r==k}
            for i,q in enumerate(p) if q<i}
+    guarded=row.get('guards',False)
+    require(type(guarded) is bool,'bad guard mode')
+    zero=row.get('zero',[]);strict=row.get('strict',[])
+    require(guarded or (not zero and not strict),'unexpected factor guards')
+    if guarded: rules={i:deps for i,deps in rules.items() if deps}
+    def factor(i,k,kind):
+        require(type(i) is int and type(k) is int and 0<=i<n and 0<=k<n and i!=k,
+                'bad factor variables')
+        ik=frozenset({i,k})
+        reduced={s for s in polynomials[-1] if not (s&ik)}
+        choices={frozenset(),frozenset({i}),frozenset({k})}
+        if kind=='product':choices.add(ik)
+        else:require(kind=='ternary','unknown factor type')
+        require({a|b for a in reduced for b in choices}==polynomials[-1],
+                'factor not in terminal polynomial')
+        cap=3 if kind=='product' else 2
+        require(cap*len(reduced)<=1<<(n-1),'factor does not close')
+    lower=list(lower)
+    for i,k in zero:
+        factor(i,k,'ternary')
+        require(lower[i]==0,'zero already absent')
+        lower[i]=1
     before={};after={}
     for g in groups:
         for i,k in zip(g,g[1:]):
@@ -44,6 +66,11 @@ def verify(row,confirmed,packet_api=None):
             for poly in polynomials[-(1 if transfer else 2):]:
                 swap={frozenset(k if x==i else i if x==k else x for x in s) for s in poly}
                 require(swap==poly,'bad swap polynomial')
+    separation=set()
+    for i,k,kind in strict:
+        factor(i,k,kind)
+        require(before.get(k)==i and (i,k) not in separation,'strict gap lacks checked order')
+        separation.add((i,k))
     receipt=Counter()
     factor_decomposition=None
 
@@ -59,9 +86,9 @@ def verify(row,confirmed,packet_api=None):
                             k>=hi[j]-sum(lo[t] for t in dependencies if t!=i)
                             for j,dependencies in rules.items()),'invalid dio upper bound')
             elif reason=='sort-lo':
-                require(i in before and k<=lo[before[i]],'invalid sort lower bound')
+                require(i in before and k<=lo[before[i]]+int((before[i],i) in separation),'invalid sort lower bound')
             elif reason=='sort-hi':
-                require(i in after and hi[after[i]] is not None and k>=hi[after[i]],'invalid sort upper bound')
+                require(i in after and hi[after[i]] is not None and k>=hi[after[i]]-int((i,after[i]) in separation),'invalid sort upper bound')
             elif reason=='end-hi':
                 require(k>=-1,'invalid exponent')
                 tested=lo[:];tested[i]=k+1
@@ -155,6 +182,58 @@ def verify(row,confirmed,packet_api=None):
             requirement=len(atoms)-(1<<(n-1))
             require(requirement>0 and sum(sorted(atoms,reverse=True)[:requirement])<2,
                     'invalid guaranteed carry count')
+        elif isinstance(body,list) and len(body)==2 and body[0] in ('bands','band-transport'):
+            kind,blocks=body
+            fixed={i for i in range(n) if lo[i]==hi[i]}
+            levels=[{frozenset():Fraction(1)}]
+            for i,q in enumerate(p):
+                total=dict(levels[-1])
+                for variables,c in levels[q].items():
+                    if i in fixed:c/=1<<lo[i]
+                    else:variables=variables|{i}
+                    total[variables]=total.get(variables,Fraction(0))+c
+                levels.append(total)
+            atoms={}
+            for variables,c in levels[-1].items():
+                tail=sum(1<<i for i in variables if hi[i] is None)
+                finite=[i for i in variables if hi[i] is not None]
+                low=sum(hi[i] for i in finite)
+                high=sum(lo[i] for i in finite)
+                denom=c.denominator.bit_length()-1
+                bits=[k for k in range(c.numerator.bit_length()) if (c.numerator>>k)&1]
+                atoms.setdefault(tail,[]).extend((k-denom-low,k-denom-high) for k in bits)
+            allowed=set(atoms)
+            previous={}
+            upper=[]
+            for tail,left,right in sorted(blocks):
+                require(type(tail) is int and tail in allowed and
+                        type(left) is int and type(right) is int and left<=right,
+                        'bad band')
+                require(tail not in previous or previous[tail]<left,'overlapping bands')
+                previous[tail]=right
+                take=[b for a,b in atoms[tail] if left<=a and b<=right]
+                require(bool(take),'empty band')
+                atoms[tail]=[(a,b) for a,b in atoms[tail] if not (left<=a and b<=right)]
+                z=sum(1<<(b-left) for b in take)
+                cap=(z+1).bit_length()-1
+                shift=sum(lo[i] for i in range(n) if (tail>>i)&1)
+                high=left+z.bit_length()-1-shift
+                upper.extend(high-k for k in range(cap))
+            for tail,rest in atoms.items():
+                shift=sum(lo[i] for i in range(n) if (tail>>i)&1)
+                upper.extend(b-shift for a,b in rest)
+            limit=1<<(n-1)
+            if kind=='bands':
+                require(len(upper)<=limit,'invalid band weight')
+            else:
+                extra=len(upper)-limit
+                require(extra>0,'unnecessary band transport')
+                def bit(a):
+                    return Fraction(1<<a) if a>=0 else Fraction(1,1<<-a)
+                require(sum(bit(a) for a in sorted(upper,reverse=True)[:extra])<2,
+                        'invalid post-band transport')
+            receipt[kind]+=1
+            return
         elif isinstance(body,list) and len(body)==5 and body[0]=='split':
             _,i,k,left,right=body
             require(type(i) is int and type(k) is int and 0<=i<n and

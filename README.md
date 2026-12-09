@@ -75,3 +75,11 @@ reproducible superseding census for its stated abstract model and concrete
 witnesses absent from the raw seed. The [certificate generator pilot](xilon_certify_cells/README.md)
 produces exactly checked control trees, not new live-register exclusions.
 Clift's results remain separate and are not premises of this project.
+
+## Certified ten-operation class
+
+The [family-transfer proof](xilon_family_transfer/README.md) independently
+establishes the sharp bound of **512 binary ones** for increasing chains
+with nine small steps and at most ten nonconsecutive-doubling operations.
+All 990 required coloured cases replay. This does not settle the unrestricted
+nine-small-step case and does not change the separate eleven-operation ledger.
