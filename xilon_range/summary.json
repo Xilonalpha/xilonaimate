@@ -1,0 +1,15 @@
+{
+  "inventory": 30639,
+  "new_excluded": 5178,
+  "total_excluded": 19595,
+  "remaining": 11044,
+  "conditional_only": 440,
+  "by_mixed": {
+    "2": 238,
+    "3": 2616,
+    "4": 2149,
+    "5": 175
+  },
+  "formal_weight_min": 560,
+  "formal_weight_max": 864
+}
