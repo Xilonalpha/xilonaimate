@@ -19,9 +19,9 @@ Expected: `total_nodes = 1272`, `m11_nodes = 79`, and a positive control with 52
 
 ## Graph search: a separate result
 
-Within an inventory of 30,639 reduced configurations with **11 operations after deleting consecutive doublings**, the checkpoint records **9,550 exclusions without assuming Clift's reported check through eight**, leaving **21,089**. Under that separate premise, another 478 are excluded, leaving 20,611. The input inventory comes from a historical filter pipeline; the tally is not a census of all nine-small-step chains. A feasible relaxed instance is not a counterexample; a timed-out run is not an exclusion.
+Within an inventory of 30,639 reduced configurations with **11 operations after deleting consecutive doublings**, the checkpoint records **9,702 exclusions without assuming Clift's reported check through eight**, leaving **20,937**. Under that separate premise, another 463 are excluded, leaving 20,474. The input inventory comes from a historical filter pipeline; the tally is not a census of all nine-small-step chains. A feasible relaxed instance is not a counterexample; a timed-out run is not an exclusion.
 
-The latest checkpoint excludes 34 graphs with three mixed additions. The preceding local-arm cut excluded 90, including 10 with exactly two non-serial mixed additions. That subfamily still has 2,029 candidates left.
+The latest checkpoint excludes 152 graphs, including 64 with two non-serial mixed additions. The 1,965 remaining graphs with two mixed additions admit 150 factor signatures; 393 share a particularly simple three-power form. This classification is separate from the exclusions.
 
 ## Prior work and attribution
 
