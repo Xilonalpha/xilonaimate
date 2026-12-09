@@ -19,6 +19,23 @@ From the repository root:
 
 ```sh
 (cd artifacts && sha256sum -c SHA256SUMS)
+unzip -o artifacts/XILONAI_328_excluderi_revenire_la_radacina.zip
+python3 xilon_bypass/verify.py artifacts/XILONAI_clasificare_doua_adunari_mixte.zip \
+  xilon_bypass/results.json /tmp/xilon-bypass-verification.json
+python3 xilon_bypass/regression.py /tmp/xilon-bypass-regression.json
+```
+
+Expected: 328 newly verified exclusions, 152 from the 393-graph target
+class. The overall inventory now has 20,609 open graphs, 1,637 with two
+mixed additions. For the ablation run, call the scanner with
+`--no-short-gap` to reproduce the 173 baseline exclusions.
+
+### Previous normalized-value and shape checkpoint
+
+From the repository root:
+
+```sh
+(cd artifacts && sha256sum -c SHA256SUMS)
 unzip -o artifacts/XILONAI_clasificare_doua_adunari_mixte.zip
 python3 xilon_norm/verify.py artifacts/XILONAI_34_excluderi_transport_local.zip \
   xilon_norm/sparse.json /tmp/xilon-norm-verification.json
@@ -90,7 +107,7 @@ from scratch. To run the scanner on all 21,396 previous survivors, use
 
 ## 3. Follow the evidence back to the inputs
 
-The current ledger and CSV are in the factor-classification archive. For the
+The current ledger and CSV are in the return-to-root archive. For the
 preceding rounds, start with the following snapshots, each with its own
 instructions and certificates when applicable:
 
@@ -105,7 +122,8 @@ instructions and certificates when applicable:
 | `XILONAI_183_excluderi_stramos_comun.zip` | Previous verified cut based on a shared ancestor. |
 | `XILONAI_90_excluderi_ramura_locala.zip` | Previous local-arm cut with scanner and independent verifier. |
 | `XILONAI_34_excluderi_transport_local.zip` | Previous checkpoint: trimmed ancestors and mandatory local carries. |
-| `XILONAI_clasificare_doua_adunari_mixte.zip` | Current ledger, normalized-value cuts, and the factor signatures of two-mixed survivors. |
+| `XILONAI_clasificare_doua_adunari_mixte.zip` | Previous normalized-value cuts and factor signatures of then-surviving two-mixed graphs. |
+| `XILONAI_328_excluderi_revenire_la_radacina.zip` | Current ledger and the bound linking a short carry to binomial exponents. |
 | Other ZIPs | Earlier checkpoint runs, filters, and an independent arithmetic control. |
 
 Older instructions may refer to a broad recovered archive. For the
