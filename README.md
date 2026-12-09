@@ -19,9 +19,9 @@ Expected: `total_nodes = 1272`, `m11_nodes = 79`, and a positive control with 52
 
 ## Graph search: a separate result
 
-Within an inventory of 30,639 reduced configurations with **11 operations after deleting consecutive doublings**, the checkpoint records **27,712 exclusions without assuming Clift's reported check through eight**, leaving **2,927**. Under that separate premise, another 16 are excluded, leaving 2,911. The input inventory comes from a historical filter pipeline; the tally is not a census of all nine-small-step chains. A feasible relaxed instance is not a counterexample; a timed-out run is not an exclusion.
+Within an inventory of 30,639 reduced configurations with **11 operations after deleting consecutive doublings**, the checkpoint records **28,044 exclusions without assuming Clift's reported check through eight**, leaving **2,595**. Under that separate premise, another 10 are excluded, leaving 2,585. The input inventory comes from a historical filter pipeline; the tally is not a census of all nine-small-step chains. A feasible relaxed instance is not a counterexample; a timed-out run is not an exclusion.
 
-The tracked class with a three-power factor and a return to the root is closed (**393/393**). The latest checkpoint certifies **2,043** more configurations by coupling the gaps between operands and using exact leading-window bounds. The 2,927 survivors comprise 2,731 latest-operand and 196 other graphs, including 379 graphs with exactly two mixed additions. See [the certificate manifest and replay](xilon_range_refined/README.md).
+The tracked class with a three-power factor and a return to the root is closed (**393/393**). The latest checkpoint certifies **332** more configurations by completing the leading-window replay, recalculating leading intervals using current geometric constraints, and splitting long gaps adaptively. The 2,595 survivors comprise 2,414 latest-operand and 181 other graphs, including 327 graphs with exactly two mixed additions. See [the certificate manifest and replay](xilon_endgame/README.md).
 
 ## Prior work and attribution
 
