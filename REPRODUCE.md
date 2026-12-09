@@ -340,6 +340,16 @@ the one extracted from `XILONAI_intrari_reproducere.zip`; the public
 input bundle contains the database and reports needed by those stages.
 SMT replay requires Z3; different tactics in Z3 are not independent solvers.
 
+## Independent proof-kernel and coverage checks
+
+    python3 xilon_proof_kernel/check.py xilon_proof_kernel/pilot_certificate.json
+    (cd xilon_proof_kernel && python3 -m unittest -v test_kernel)
+
+This is the small exact pilot, not a certificate for the inventory.
+See xilon_proof_kernel/COVERAGE.md for the historical seed audit and
+xilon_proof_kernel/SYMMETRIES.md for proven transformations and safe
+sharing of prefix proofs.
+
 ## Interpretation
 
 The initial 39,198 configurations and the 30,639 used in the published

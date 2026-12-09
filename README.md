@@ -23,6 +23,32 @@ Within an inventory of 30,639 reduced configurations with **11 operations after 
 
 The tracked class with a three-power factor and a return to the root is closed (**393/393**). The latest checkpoint verifies **2** more configurations by commuting pure small steps. The 2,448 survivors comprise 2,290 latest-operand and 158 other graphs, including 309 with exactly two mixed additions. See [the certificate manifest and affine-cell pilot](xilon_commute/README.md).
 
+## Scope audit and external proof status
+
+The 30,639 IDs are the remainder of an imported 39,198-row seed after
+8,559 historical removals. The latest audit reconciles those ID sets,
+but does not certify the seed generator or all historical removals.
+The conditional-only count above refers exclusively to the working
+30,639-entry ledger. It does not account for dependencies in the
+historical filtering. An explicit nine-small-step control with 29
+reduced operations is outside the 11-operation seed. See the [coverage
+audit](xilon_proof_kernel/COVERAGE.md).
+
+The new [relative-exponent proof kernel](xilon_proof_kernel/README.md)
+checks integer branch coverage and exact binary block arithmetic, with
+a fully checked small pilot; it adds no exclusions to the current
+ledger. [Structural symmetries](xilon_proof_kernel/SYMMETRIES.md) documents
+1,271 chronological parent skeletons, a root-copy symmetry, guarded
+commutation, and the precise conditions for sharing prefix proofs.
+
+In a separate development on 9 December 2026, [Neill Clift announced
+a proof of the general conjecture](https://additionchains.com/#knuth-stolarsky-conjecture).
+There is a [public Lean submission](https://github.com/lefttosolve2/open-math-agents/pull/240045)
+and a [pinned theorem source](https://github.com/NeillClift/open-math-agents/blob/554e0aca60b41334032a737a14f9c8daa82a2a4f/research/knuth-stolarsky/lean/KnuthStolarsky.lean).
+The authors report toolchain and kernel checks; XILONAI has not
+independently replayed the general proof. The announcement and proof
+are not attributed to XILONAI.
+
 ## Prior work and attribution
 
 * Neill Clift, [Addition Chains](https://additionchains.com/): background and reported computational check through eight small steps.

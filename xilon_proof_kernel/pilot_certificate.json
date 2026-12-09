@@ -1,0 +1,353 @@
+{
+  "schema": "xilon.relative-exponent-tree.v1",
+  "parents": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "rises": [
+    0,
+    1
+  ],
+  "target": 3,
+  "tree": {
+    "kind": "split",
+    "label": "cut-g1",
+    "form": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      -2
+    ],
+    "yes": {
+      "kind": "sign-envelope",
+      "test": "2:lower",
+      "terms": [
+        {
+          "exponent": [
+            0,
+            0,
+            -1,
+            -1,
+            0,
+            0,
+            -1
+          ],
+          "bound": -4,
+          "proof": {
+            "sum": [
+              [
+                "cut-g1",
+                1
+              ],
+              [
+                "2:not_removed_double",
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "exponent": [
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            -1
+          ],
+          "bound": -3,
+          "proof": {
+            "sum": [
+              [
+                "cut-g1",
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "exponent": [
+            0,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            -1
+          ],
+          "bound": -2,
+          "proof": {
+            "sum": [
+              [
+                "2:not_removed_double",
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "exponent": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -1
+          ],
+          "bound": -1,
+          "proof": {
+            "sum": []
+          }
+        },
+        {
+          "exponent": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "bound": 0,
+          "proof": {
+            "sum": []
+          }
+        }
+      ]
+    },
+    "no": {
+      "kind": "split",
+      "label": "cut-g2",
+      "form": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -2
+      ],
+      "yes": {
+        "kind": "sign-envelope",
+        "test": "2:lower",
+        "terms": [
+          {
+            "exponent": [
+              0,
+              0,
+              -1,
+              -1,
+              0,
+              0,
+              -1
+            ],
+            "bound": -4,
+            "proof": {
+              "sum": [
+                [
+                  "1:not_removed_double",
+                  1
+                ],
+                [
+                  "cut-g2",
+                  1
+                ]
+              ]
+            }
+          },
+          {
+            "exponent": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              -1
+            ],
+            "bound": -2,
+            "proof": {
+              "sum": [
+                [
+                  "1:not_removed_double",
+                  1
+                ]
+              ]
+            }
+          },
+          {
+            "exponent": [
+              0,
+              0,
+              0,
+              -1,
+              0,
+              0,
+              -1
+            ],
+            "bound": -3,
+            "proof": {
+              "sum": [
+                [
+                  "cut-g2",
+                  1
+                ]
+              ]
+            }
+          },
+          {
+            "exponent": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1
+            ],
+            "bound": -1,
+            "proof": {
+              "sum": []
+            }
+          },
+          {
+            "exponent": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bound": 0,
+            "proof": {
+              "sum": []
+            }
+          }
+        ]
+      },
+      "no": {
+        "kind": "block-score",
+        "test": "target",
+        "order": [
+          [
+            0,
+            0,
+            -1,
+            -1,
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -1
+          ]
+        ],
+        "gaps": [
+          {
+            "value": 1,
+            "lower": {
+              "sum": [
+                [
+                  "2:not_removed_double",
+                  1
+                ]
+              ]
+            },
+            "upper": {
+              "sum": [
+                [
+                  "cut-g2",
+                  1
+                ]
+              ]
+            }
+          },
+          {
+            "value": 0,
+            "lower": {
+              "sum": [
+                [
+                  "1:not_removed_double",
+                  1
+                ],
+                [
+                  "cut-g2",
+                  1
+                ]
+              ]
+            },
+            "upper": {
+              "sum": [
+                [
+                  "cut-g1",
+                  1
+                ],
+                [
+                  "2:not_removed_double",
+                  1
+                ]
+              ]
+            }
+          },
+          {
+            "value": 1,
+            "lower": {
+              "sum": [
+                [
+                  "2:not_removed_double",
+                  1
+                ]
+              ]
+            },
+            "upper": {
+              "sum": [
+                [
+                  "cut-g2",
+                  1
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}
