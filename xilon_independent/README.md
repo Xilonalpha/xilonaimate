@@ -23,3 +23,7 @@ of an external publication are matters of attribution, not proof premises.
 
 The scientific goal is an independently reproducible XILONAI proof and its
 method, not a numerically empty register or a priority claim.
+
+The [one-rise audit](../xilon_one_rise/) proves the target bound for
+651 of 990 topology/first-rise cases in a separate ten-operation class,
+via 104 checked prefixes. It does not change the eleven-operation register.
