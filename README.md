@@ -49,6 +49,14 @@ The authors report toolchain and kernel checks; XILONAI has not
 independently replayed the general proof. The announcement and proof
 are not attributed to XILONAI.
 
+The [external replay workspace](xilon_external_replay/README.md)
+contains the formal specializations and two independent classifiers:
+2,290 of the 2,448 open configurations are covered by the star-chain
+transfer argument, **conditional on replay of the external theorem**.
+See [replay status](xilon_external_replay/STATUS.md) for what has actually
+been checked. The [shared pure prefix profile pilot](xilon_prefix_profiles/README.md)
+adds rigorous reusable constraints, but does not add exclusions.
+
 ## Prior work and attribution
 
 * Neill Clift, [Addition Chains](https://additionchains.com/): background and reported computational check through eight small steps.
