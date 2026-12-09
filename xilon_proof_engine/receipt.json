@@ -1,0 +1,139 @@
+{
+  "archive_sha256": "4b336202657c992c47c1f38a9a80a6cfc17efb11bbe339f299321db20fb9dbac",
+  "certified_above_threshold": 0,
+  "exact_maxima_proved": 0,
+  "family_maximum_brackets": [
+    {
+      "configurations": 14,
+      "lower": 448,
+      "shape": [
+        1,
+        0,
+        0
+      ],
+      "upper": 893
+    },
+    {
+      "configurations": 7,
+      "lower": 320,
+      "shape": [
+        1,
+        0,
+        1
+      ],
+      "upper": 701
+    },
+    {
+      "configurations": 9,
+      "lower": 320,
+      "shape": [
+        1,
+        1,
+        0
+      ],
+      "upper": 701
+    },
+    {
+      "configurations": 12,
+      "lower": 400,
+      "shape": [
+        2,
+        0,
+        0
+      ],
+      "upper": 829
+    },
+    {
+      "configurations": 6,
+      "lower": 288,
+      "shape": [
+        2,
+        0,
+        1
+      ],
+      "upper": 669
+    },
+    {
+      "configurations": 6,
+      "lower": 288,
+      "shape": [
+        2,
+        1,
+        0
+      ],
+      "upper": 669
+    },
+    {
+      "configurations": 10,
+      "lower": 288,
+      "shape": [
+        3,
+        0,
+        0
+      ],
+      "upper": 797
+    },
+    {
+      "configurations": 5,
+      "lower": 272,
+      "shape": [
+        3,
+        0,
+        1
+      ],
+      "upper": 653
+    },
+    {
+      "configurations": 5,
+      "lower": 272,
+      "shape": [
+        3,
+        1,
+        0
+      ],
+      "upper": 653
+    },
+    {
+      "configurations": 8,
+      "lower": 272,
+      "shape": [
+        4,
+        0,
+        0
+      ],
+      "upper": 781
+    },
+    {
+      "configurations": 4,
+      "lower": 264,
+      "shape": [
+        5,
+        0,
+        0
+      ],
+      "upper": 773
+    },
+    {
+      "configurations": 1,
+      "lower": 260,
+      "shape": [
+        6,
+        0,
+        0
+      ],
+      "upper": 769
+    }
+  ],
+  "fully_proved_at_threshold": 0,
+  "processed": 87,
+  "proof_stats": {
+    "bounds": 612,
+    "farkas": 825,
+    "pending": 3339,
+    "phase": 991,
+    "split": 6411,
+    "weight": 731
+  },
+  "registered": 87,
+  "threshold": 512
+}

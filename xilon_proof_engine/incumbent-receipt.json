@@ -1,0 +1,11 @@
+{
+  "heaviest_ids": [
+    "[[0,0],[1,1],[2,2],[3,3],[4,3],[4,4],[6,5],[7,7],[8,8],[9,9],[10,10]]:5"
+  ],
+  "maximum_observed_weight": 448,
+  "more_than_512": 0,
+  "no_witness_in_archive": 0,
+  "registered_cases": 87,
+  "verified_realizations": 87,
+  "witness_sha256": "005afc716d040f88c092d4f8ef411c18d18688c897a7442ac36f5c70147043ec"
+}
