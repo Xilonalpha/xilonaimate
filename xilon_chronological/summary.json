@@ -1,0 +1,12 @@
+{
+  "inventory": 30639,
+  "new_excluded": 2829,
+  "total_excluded": 14417,
+  "remaining": 16222,
+  "conditional_only": 440,
+  "by_mixed": {
+    "3": 780,
+    "4": 1463,
+    "5": 586
+  }
+}

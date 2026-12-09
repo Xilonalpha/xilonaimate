@@ -13,7 +13,20 @@ This checks all certificate branches for effective small-step counts 0–9.
 To regenerate the data, run `python3 binomial.py` first. The proof and both
 implementations are in `proof/`. They use the standard library only.
 
-## 2. Verify the latest graph checkpoint (binary-factor collisions)
+## 2. Verify the latest graph checkpoint (chronological symbolic gaps)
+
+Rebuild the preceding xilon_distinct ledger below and then run:
+
+    cd xilon_chronological
+    c++ -O3 -std=c++17 verify.cpp -o verify
+    c++ -O3 -std=c++17 recheck.cpp -o recheck
+    python3 ledger.py ../xilon_distinct
+
+Expected: 2,829 new unconditional exclusions, 16,222 remaining. The two
+checkers replay the same manifest by different implementations; no cutoff
+removes the infinite gap tail. See xilon_chronological/README.md.
+
+### Previous binary-factor collision checkpoint
 
 Rebuild the dyadic baseline in the next section, then run in xilon_distinct:
 
