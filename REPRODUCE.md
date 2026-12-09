@@ -19,6 +19,23 @@ From the repository root:
 
 ```sh
 (cd artifacts && sha256sum -c SHA256SUMS)
+unzip -o artifacts/XILONAI_34_excluderi_transport_local.zip
+python3 xilon_trim_local/verify.py \
+  artifacts/XILONAI_90_excluderi_ramura_locala.zip \
+  xilon_trim_local/extended.json /tmp/xilon-local-carry-verification.json
+```
+
+Expected: 34 new exclusions, all with three mixed additions, and 21,089
+remaining. The independent checker repeats the upper-bound deductions.
+The test without the extra operand-level carry rule finds 32. Both
+results and the canonical ledger are included in this archive.
+
+### Previous local-arm checkpoint
+
+From the repository root:
+
+```sh
+(cd artifacts && sha256sum -c SHA256SUMS)
 unzip -o artifacts/XILONAI_90_excluderi_ramura_locala.zip
 python3 xilon_armcut/verify.py \
   artifacts/XILONAI_183_excluderi_stramos_comun.zip \
@@ -28,7 +45,7 @@ python3 xilon_armcut/regression.py \
 ```
 
 Expected: 90 new exclusions (10 with two mixed nodes, 71 with three,
-and 9 with four); 21,123 remain. The ledger in this archive is canonical.
+and 9 with four); 21,123 remained at that earlier checkpoint.
 The verifier checks this increment against the previous snapshot, not
 every historical exclusion from scratch.
 
@@ -54,7 +71,7 @@ from scratch. To run the scanner on all 21,396 previous survivors, use
 
 ## 3. Follow the evidence back to the inputs
 
-The current ledger and CSV are in the latest local-arm archive. For the
+The current ledger and CSV are in the local-carry archive. For the
 preceding rounds, start with the following snapshots, each with its own
 instructions and certificates when applicable:
 
@@ -67,7 +84,8 @@ instructions and certificates when applicable:
 | `XILONAI_5430_excluderi_noi.zip` | Two-mixed serial analysis and common-divisor cuts for other graphs. |
 | `XILONAI_serie_3_4_noduri_mixte.zip` | Serial subfamilies with three or four mixed nodes. |
 | `XILONAI_183_excluderi_stramos_comun.zip` | Previous verified cut based on a shared ancestor. |
-| `XILONAI_90_excluderi_ramura_locala.zip` | Latest local arm cut with two separate verifiers and the canonical ledger. |
+| `XILONAI_90_excluderi_ramura_locala.zip` | Previous local-arm cut with scanner and independent verifier. |
+| `XILONAI_34_excluderi_transport_local.zip` | Latest checkpoint, trimmed ancestors and mandatory local carries; canonical ledger. |
 | Other ZIPs | Earlier checkpoint runs, filters, and an independent arithmetic control. |
 
 Older instructions may refer to a broad recovered archive. For the
@@ -80,7 +98,7 @@ SMT replay requires Z3; different tactics in Z3 are not independent solvers.
 
 The initial 39,198 configurations and the 30,639 used in the published
 ledger are different denominators. An exclusion is counted once by its
-canonical ID. The 480 exclusions that still depend on Clift's reported
+canonical ID. The 478 exclusions that still depend on Clift's reported
 check through eight small steps are tracked separately. The inventory
 covers only the considered 11-operation reduced representation, not
 every chain with nine small steps.
