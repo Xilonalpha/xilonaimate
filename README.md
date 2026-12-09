@@ -116,3 +116,10 @@ The filtered eleven-operation register now contains **158** unresolved IDs;
 each has exactly one retained addition that does not read the latest
 reduced vertex. This does not close the whole eleven-operation class or
 the unrestricted nine-small-step assertion.
+
+## First non-latest family exclusions
+
+A [local ordering lemma](xilon_one_skip/README.md) rules out **71**
+previously open one-omission IDs independently, leaving **87** in the
+filtered eleven-operation register. This does not close the unrestricted
+class or the general conjecture.

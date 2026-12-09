@@ -62,3 +62,7 @@ filtered register; the general conjecture is not claimed.
 verified 1,200 further IDs in 100 families and closes the latest-parent
 subregister. All **158** remaining IDs omit the preceding reduced vertex
 at exactly one operation. This is not exhaustive for every chain.
+
+**Latest eleven-operation register:** the [one-omission ordering lemma](../xilon_one_skip/)
+independently rejects 71 IDs with matching cycle and short replays.
+**87 IDs remain** in the filtered 11-operation register.

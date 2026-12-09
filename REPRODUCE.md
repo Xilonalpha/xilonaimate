@@ -388,3 +388,9 @@ proves 1,200 new IDs relative to the 1,358-open checkpoint, leaving 158.
 Use the frozen initial CSV, the preceding tail receipt, and the numbered
 archive parts. Its scope audit also credits 15 terminal topologies outside
 the raw SQLite seed, without adding them to the register count.
+
+## First non-latest ordering proof
+
+[The one-omission proof](xilon_one_skip/README.md) independently excludes
+71 of the 158 remaining IDs by a two-sum order contradiction. The short
+replay needs no other proof archive: only the frozen CSV and prior receipt.
