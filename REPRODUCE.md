@@ -13,7 +13,21 @@ This checks all certificate branches for effective small-step counts 0–9.
 To regenerate the data, run `python3 binomial.py` first. The proof and both
 implementations are in `proof/`. They use the standard library only.
 
-## 2. Verify the latest graph checkpoint (dyadic windows)
+## 2. Verify the latest graph checkpoint (binary-factor collisions)
+
+Rebuild the dyadic baseline in the next section, then run in xilon_distinct:
+
+    c++ -O3 -std=c++17 replay.cpp -o replay
+    c++ -O3 -std=c++17 replay_extra.cpp -lgmpxx -lgmp -o replay_extra
+    python3 ledger.py ../xilon_dyadic
+
+Expected: 1,218 new unconditional exclusions, 19,051 remaining. The
+manifest specifies the verification mode and cutoff for each graph;
+each cutoff has an explicit, unbounded tail. The full replay
+regenerates exact rational prefix bounds before using the independent
+branch checker. See xilon_distinct/README.md.
+
+### Previous dyadic window checkpoint
 
 From the repository root, with Python 3.10+ and C++17:
 

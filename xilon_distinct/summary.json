@@ -1,0 +1,19 @@
+{
+  "inventory": 30639,
+  "new_excluded": 1218,
+  "cumulative_excluded": 11588,
+  "remaining": 19051,
+  "conditional_extra": 440,
+  "remaining_if_clift_eight": 18611,
+  "two_mixed_remaining": 931,
+  "by_mixed": {
+    "3": 755,
+    "2": 368,
+    "5": 1,
+    "4": 94
+  },
+  "by_mode": {
+    "basic": 521,
+    "dynamic": 697
+  }
+}

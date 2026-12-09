@@ -19,9 +19,9 @@ Expected: `total_nodes = 1272`, `m11_nodes = 79`, and a positive control with 52
 
 ## Graph search: a separate result
 
-Within an inventory of 30,639 reduced configurations with **11 operations after deleting consecutive doublings**, the checkpoint records **10,370 exclusions without assuming Clift's reported check through eight**, leaving **20,269**. Under that separate premise, another 463 are excluded, leaving 19,806. The input inventory comes from a historical filter pipeline; the tally is not a census of all nine-small-step chains. A feasible relaxed instance is not a counterexample; a timed-out run is not an exclusion.
+Within an inventory of 30,639 reduced configurations with **11 operations after deleting consecutive doublings**, the checkpoint records **11,588 exclusions without assuming Clift's reported check through eight**, leaving **19,051**. Under that separate premise, another 440 are excluded, leaving 18,611. The input inventory comes from a historical filter pipeline; the tally is not a census of all nine-small-step chains. A feasible relaxed instance is not a counterexample; a timed-out run is not an exclusion.
 
-The tracked class with a three-power factor and a return to the root is closed (**393/393**). The latest checkpoint certifies **16** additional graphs by bounding the discarded dyadic fractions in a ten-bit leading window. **1,299** graphs with exactly two mixed additions remain. The previous checkpoint left three in the broader return-to-root topology.
+The tracked class with a three-power factor and a return to the root is closed (**393/393**). The latest checkpoint certifies **1,218** additional graphs by combining binary-factor collisions, chronological normalization and lower bounds on the lengths of intervening doubling blocks. **931** graphs with exactly two mixed additions remain. See [the certificate manifest and verifier](xilon_distinct/README.md).
 
 ## Prior work and attribution
 
