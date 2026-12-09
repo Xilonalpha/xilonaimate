@@ -13,7 +13,22 @@ This checks all certificate branches for effective small-step counts 0–9.
 To regenerate the data, run `python3 binomial.py` first. The proof and both
 implementations are in `proof/`. They use the standard library only.
 
-## 2. Verify the latest graph checkpoint (joint leading-prefix replay)
+## 2. Verify the latest graph checkpoint (joint prefix fractions)
+
+Rebuild the preceding xilon_joint_prefix registry below. Then from the
+repository root:
+
+    for b in fraction refraction wide_prefix rewide_prefix; do
+      c++ -O3 -std=c++17 "xilon_fraction_state/$b.cpp" -o "xilon_fraction_state/$b"
+    done
+    python3 xilon_fraction_state/replay_ledger.py xilon_joint_prefix
+    (cd xilon_fraction_state && python3 -m unittest -v test_separation)
+
+Expected: 8 further unconditional exclusions, 2,450 remaining.
+The unit tests for the separate exponent-block primitive are not part of
+these exclusions. See xilon_fraction_state/README.md.
+
+### Previous joint leading-prefix checkpoint
 
 Rebuild the preceding xilon_contract registry below. Then from the
 repository root:
