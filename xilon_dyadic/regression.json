@@ -1,0 +1,5 @@
+{
+  "concrete_chains": 64,
+  "control_weight": 512,
+  "integer_pair_checks": 92640
+}

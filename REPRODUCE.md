@@ -13,7 +13,23 @@ This checks all certificate branches for effective small-step counts 0–9.
 To regenerate the data, run `python3 binomial.py` first. The proof and both
 implementations are in `proof/`. They use the standard library only.
 
-## 2. Verify the latest graph checkpoint
+## 2. Verify the latest graph checkpoint (dyadic windows)
+
+From the repository root, with Python 3.10+ and C++17:
+
+```sh
+cd xilon_dyadic
+c++ -O3 -std=c++17 scan.cpp -o scan
+c++ -O3 -std=c++17 verify.cpp -o verify
+python3 ledger.py ../artifacts/XILONAI_37_excluderi_bloc_pur_lung.zip
+```
+
+Expected: 16 new unconditional exclusions, 20,269 remaining. This rebuilds
+the full ledger from the pinned baseline archive and checks the published
+IDs in both implementations. The verifier regenerates the pre-window
+weight caps with exact rational arithmetic.
+
+### Previous extended carry checkpoint
 
 From the repository root:
 
