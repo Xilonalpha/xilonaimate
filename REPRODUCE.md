@@ -19,6 +19,24 @@ From the repository root:
 
 ```sh
 (cd artifacts && sha256sum -c SHA256SUMS)
+unzip -o artifacts/XILONAI_37_excluderi_bloc_pur_lung.zip
+A=artifacts/XILONAI_clasificare_doua_adunari_mixte.zip
+B=artifacts/XILONAI_134_excluderi_transport_si_normalizare.zip
+C=artifacts/XILONAI_153_excluderi_lot_trinom_inchis.zip
+python3 xilon_extendcarry/scan.py "$A" "$B" "$C" /tmp/xilon-extended-results.json
+python3 xilon_extendcarry/verify.py "$A" "$B" "$C" /tmp/xilon-extended-results.json /tmp/xilon-extended-verification.json
+```
+
+Expected: 37 new exclusions from 40 candidates in the return-to-root
+topology; 20,285 open overall. The separate verifier uses exact rational
+arithmetic and a separate enumeration of the longer factor block.
+
+### Previous exact carry checkpoint
+
+From the repository root:
+
+```sh
+(cd artifacts && sha256sum -c SHA256SUMS)
 unzip -o artifacts/XILONAI_153_excluderi_lot_trinom_inchis.zip
 A=artifacts/XILONAI_clasificare_doua_adunari_mixte.zip
 B=artifacts/XILONAI_134_excluderi_transport_si_normalizare.zip
@@ -144,7 +162,7 @@ from scratch. To run the scanner on all 21,396 previous survivors, use
 
 ## 3. Follow the evidence back to the inputs
 
-The current ledger and CSV are in the exact carry archive. For the
+The current ledger and CSV are in the longer pure block archive. For the
 preceding rounds, start with the following snapshots, each with its own
 instructions and certificates when applicable:
 
@@ -162,7 +180,8 @@ instructions and certificates when applicable:
 | `XILONAI_clasificare_doua_adunari_mixte.zip` | Previous normalized-value cuts and factor signatures of then-surviving two-mixed graphs. |
 | `XILONAI_328_excluderi_revenire_la_radacina.zip` | Previous ledger and the bound linking a short carry to binomial exponents. |
 | `XILONAI_134_excluderi_transport_si_normalizare.zip` | Previous ledger and the cut testing weight and scale against one carry gap. |
-| `XILONAI_153_excluderi_lot_trinom_inchis.zip` | Current ledger, exact carry support, and closure of the 393-graph target class. |
+| `XILONAI_153_excluderi_lot_trinom_inchis.zip` | Previous ledger, exact carry support, and closure of the 393-graph target class. |
+| `XILONAI_37_excluderi_bloc_pur_lung.zip` | Current ledger and exact carry extension to longer pure blocks. |
 | Other ZIPs | Earlier checkpoint runs, filters, and an independent arithmetic control. |
 
 Older instructions may refer to a broad recovered archive. For the

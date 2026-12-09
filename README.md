@@ -19,9 +19,9 @@ Expected: `total_nodes = 1272`, `m11_nodes = 79`, and a positive control with 52
 
 ## Graph search: a separate result
 
-Within an inventory of 30,639 reduced configurations with **11 operations after deleting consecutive doublings**, the checkpoint records **10,317 exclusions without assuming Clift's reported check through eight**, leaving **20,322**. Under that separate premise, another 463 are excluded, leaving 19,859. The input inventory comes from a historical filter pipeline; the tally is not a census of all nine-small-step chains. A feasible relaxed instance is not a counterexample; a timed-out run is not an exclusion.
+Within an inventory of 30,639 reduced configurations with **11 operations after deleting consecutive doublings**, the checkpoint records **10,354 exclusions without assuming Clift's reported check through eight**, leaving **20,285**. Under that separate premise, another 463 are excluded, leaving 19,822. The input inventory comes from a historical filter pipeline; the tally is not a census of all nine-small-step chains. A feasible relaxed instance is not a counterexample; a timed-out run is not an exclusion.
 
-The latest checkpoint excludes **153 additional graphs**, closing **all 393 graphs** in the tracked class with a three-power factor and a return to the root. The proof uses the exact bits left by the carry and covers an unbounded shift by separating two binary blocks. Across the wider inventory, **1,350** graphs with exactly two mixed additions remain.
+The tracked class with a three-power factor and a return to the root is closed (**393/393**). The latest checkpoint extends exact carry analysis to longer pure blocks and excludes **37** more graphs from the broader return-to-root topology, leaving three there and **1,313** with exactly two mixed additions across the wider inventory.
 
 ## Prior work and attribution
 
