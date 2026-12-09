@@ -372,3 +372,11 @@ The [larger sweep](xilon_mass_sweep/README.md) contains the cumulative exact pro
 archive for 41 new exclusions from the 2,448-open checkpoint: 18 previously
 reported and 23 new, leaving **2,407**. Follow its single replay on the preserved
 input CSV, not by resumming overlapping batches.
+
+## Universal pure-tail proof: current register delta
+
+The [universal pure-tail replay](xilon_universal_families/README.md)
+proves 1,049 new registered configurations relative to the 2,407-open
+checkpoint, leaving 1,358. Preserve the original CSV and pass the published
+prior receipt plus the concatenated proof archive. All eight families are
+proved by the independent XILONAI checker, not by an external theorem.

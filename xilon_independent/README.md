@@ -52,3 +52,8 @@ input checkpoint. The full eleven-operation scope is not closed.
 verified 23 further exclusions, leaving **2,407**. The pre-sweep inventory
 contains 108 latest-parent polynomial families; these do not substitute
 for proofs preserving the relevant rise conditions.
+
+**Latest eleven-operation register:** the [pure-tail proof](../xilon_universal_families/)
+verified 1,049 further configurations in eight terminal families. The
+largest family (364 IDs) is closed. **1,358 IDs remain** in the independent
+filtered register; the general conjecture is not claimed.

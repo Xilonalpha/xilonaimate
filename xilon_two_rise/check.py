@@ -52,22 +52,45 @@ def first_catalog(args):
     require(set(known)==universe and len(universe)==378,'unproved first-rise catalog')
     return known
 
-def verify(data,ident,known,universal=False):
+def integer_mass(p,limits,n):
+    # Direct evaluation, independently recomputed for the chosen cut.
+    # No producer-side affine coefficients enter the verifier.
+    scale=sum(v for v in limits[:n] if v is not None)
+    root=1<<scale
+    values=[root]
+    for i in range(n):
+        exponent=limits[i]
+        if exponent is None:
+            values.append(values[-1])
+        else:
+            q,rem=divmod(values[p[i]],1<<exponent)
+            require(rem==0,'inexact scale in dyadic evaluation')
+            values.append(values[-1]+q)
+    return Fraction(values[-1],root)
+
+def verify(data,ident,known,universal=False,proven_tails=(),integer_endpoints=False):
     edge,b=ident.rsplit(':',1)
     g=json.loads(edge)
     n=len(g);j=int(b)+1
-    require(n==11 and 2<=j<=10 and all(a==i and 0<=z<=i for i,(a,z) in enumerate(g)),
+    require((2<=n<=11 if universal else n==11 and 2<=j<=10) and
+            all(a==i and 0<=z<=i for i,(a,z) in enumerate(g)),
             'not an admissible latest-parent graph')
+    goal=1<<(n-2)
+    mass_eval=integer_mass if integer_endpoints else base.mass
     p=tuple(z for a,z in g)
     require(tuple(data['parents'])==p and data['rise']==(0 if universal else j),'graph/colour mismatch')
     if not universal:
         W=[1]
         for q in p[:j]:W.append(W[-1]+W[q])
         require(W[-1]<=1<<(j-1) or p[:j] in known,'missing first-rise proof')
+    tail=data.get('tail',False)
+    require(type(tail) is bool and (not tail or universal and p[-1]==n-1 and p[:-1] in proven_tails),
+            'unproved pure tail transfer')
     lo0=list(base.base.profiles(p))
     rules={i:{k for k in range(q+1,i) if p[k]==k} for i,q in enumerate(p) if q<i}
     rules={i:r for i,r in rules.items() if r}
-    checkpoints={(11,4,1)} if universal else {(j-1,2,0),(j,2,1),(10,4,0),(11,4,1)}
+    checkpoints={(n,4,1)} if universal else {(j-1,2,0),(j,2,1),(10,4,0),(11,4,1)}
+    permitted=checkpoints|({(n-1,4,0)} if tail else set())
     states=support(p)
     def check_factor(i,k,kind):
         require(type(i) is int and type(k) is int and 0<=i<n and 0<=k<n and i!=k,
@@ -78,7 +101,7 @@ def verify(data,ident,known,universal=False):
         if kind=='product':f.append(frozenset(t))
         else:require(kind=='ternary','bad guard kind')
         cap=3 if kind=='product' else 2
-        require(cap*len(core)<=512 and {a|b for a in core for b in f}==states[-1],
+        require(cap*len(core)<=goal and {a|b for a in core for b in f}==states[-1],
                 'factor guard not proved')
     for i,k in data.get('zero',[]):
         require(lo0[i]==0,'zero already absent')
@@ -130,13 +153,13 @@ def verify(data,ident,known,universal=False):
             require(type(i) is int and 0<=i<n and type(k) is int,'invalid coordinate cut')
             if isinstance(reason,list):
                 tag,size,bnd,want=reason
-                require(tag=='phase-cut' and (size,bnd,want) in checkpoints and
+                require(tag=='phase-cut' and (size,bnd,want) in permitted and
                         i<size and k>=0,'invalid phase domain')
                 side='hi' if want else 'lo'
                 tested=(lo if want else hi)[:]
                 tested[i]=k+1 if want else k-1
                 require(all(g is None or g>=0 for g in tested),'bad test point')
-                v=base.mass(p,tested,size)
+                v=mass_eval(p,tested,size)
                 require(v<bnd if want else v>=bnd,'inaccurate phase cut')
             elif reason=='last-carry-hi':
                 require(not universal,'phase-specific carry in universal tree')
@@ -173,8 +196,8 @@ def verify(data,ident,known,universal=False):
             return
         if isinstance(node,list) and node[0]=='phase':
             _,size,bnd,want=node
-            require((size,bnd,want) in checkpoints,'wrong sign bound')
-            v=base.mass(p,lo if want else hi,size)
+            require((size,bnd,want) in permitted,'wrong sign bound')
+            v=mass_eval(p,lo if want else hi,size)
             require(v<bnd if want else v>=bnd,'phase not contradicted')
             stats['phase']+=1;return
         if node=='empty':
@@ -195,11 +218,11 @@ def verify(data,ident,known,universal=False):
                         k=len(variables)-size
                         if 1<=k<=9 and a>=1<<size:cap=min(cap,1<<k)
                 total*=cap
-            require(total<=512,'component product cap not proved')
+            require(total<=goal,'component product cap not proved')
         elif node=='packet-budget':
             if packet_budget is None:
                 packet_budget=module('packet_budget_check','xilon_packet_budget/replay.py').replay
-            require(packet_budget(p,states[-1],lo,hi),'packet binades admit the target')
+            require(packet_budget(p,states[-1],lo,hi,goal+1,4),'packet binades admit the target')
         elif node=='packet':
             cap=0
             for factors in packet_layout:
@@ -210,19 +233,19 @@ def verify(data,ident,known,universal=False):
                     small=len(factors)-b
                     if small<=9 and minimum>=1<<b:bound=min(bound,1<<small)
                 cap+=bound
-            require(cap<=512,'packet capacity too large')
+            require(cap<=goal,'packet capacity too large')
         elif node in ('weight','transport','first-rise-carry'):
             state=group_mass(p,lo,hi)
             per_step=[sum(c.numerator.bit_count() for c in m.values()) for m in state]
             if node=='weight':
-                require(per_step[-1]<=512,'too many token weights')
+                require(per_step[-1]<=goal,'too many token weights')
             elif node=='transport':
                 a=[]
                 for variables,c in state[-1].items():
                     exponent=sum(lo[i] for i in variables)
                     for i in range(c.numerator.bit_length()):
                         if c.numerator>>i&1:a.append(Fraction(1<<i,c.denominator<<exponent))
-                k=len(a)-512
+                k=len(a)-goal
                 require(k>0 and sum(sorted(a,reverse=True)[:k])<4,'not enough guaranteed carries')
             else:
                 require(not universal,'phase-specific transport in universal tree')

@@ -24,20 +24,25 @@ def components(terms,n):
 def capped(factors,lo,hi):
     W=1
     for indices,terms,pure in factors:
-        fixed=sum(1<<i for i in indices if lo[i]==hi[i])
-        scale=sum(lo[i] for i in indices if lo[i]==hi[i])
-        groups=defaultdict(int)
-        for t in terms:
-            e=scale-sum(lo[i] for i in indices if (t&fixed)>>i&1)
-            groups[t&~fixed]+=1<<e
-        w=sum(z.bit_count() for z in groups.values())
         if pure:
             a=b=1
+            g=1;m=0
+            for i in indices:
+                if lo[i]==hi[i]:g*=1+(1<<lo[i]);m+=1
+            w=g.bit_count()<<(len(indices)-m)
             for i in indices:
                 if hi[i] is not None:
                     q=1<<hi[i];a*=q+1;b*=q
             # Replay covers precisely effective small-step counts through 9.
             for k in range(1,len(indices)):
                 if len(indices)-k<=9 and a>=b<<k:w=min(w,1<<(len(indices)-k))
+        else:
+            fixed=sum(1<<i for i in indices if lo[i]==hi[i])
+            scale=sum(lo[i] for i in indices if lo[i]==hi[i])
+            groups=defaultdict(int)
+            for t in terms:
+                e=scale-sum(lo[i] for i in indices if (t&fixed)>>i&1)
+                groups[t&~fixed]+=1<<e
+            w=sum(z.bit_count() for z in groups.values())
         W*=w
     return W

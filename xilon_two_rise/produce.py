@@ -22,8 +22,11 @@ def phases(j,n=11):
     if j==0:return [(n,4,True)]
     return [(j-1,2,False),(j,2,True),(n-1,4,False),(n,4,True)]
 
+def conditions(j,n,tail):
+    return phases(j,n)+([(n-1,4,False)] if tail else [])
+
 def groups(p,polys,lo,rules,j):
-    tests=[set(polys[k]) for k,_,_ in phases(j)]
+    tests=[set(polys[k]) for k,_,_ in phases(j,len(p))]
     pool=[]
     for i,b in enumerate(lo):
         for g in pool:
@@ -37,11 +40,24 @@ def groups(p,polys,lo,rules,j):
         else:pool.append([i])
     return pool
 
-def signs(p,lo,hi,j):
-    for k,b,greater in phases(j):
+def signs(p,lo,hi,j,tail=False):
+    for k,b,greater in conditions(j,len(p),tail):
         values,d=old.box_values(p,lo if greater else hi,k)
         if (values[-1]<b*d) if greater else (values[-1]>=b*d):
             return ['phase',k,b,int(greater)]
+
+def all_affine(p,bounds,k):
+    values,d=old.box_values(p,bounds,k)
+    adj=[0]*(k+1);adj[k]=d
+    for i in range(k-1,-1,-1):
+        v=bounds[i]
+        adj[i]+=adj[i+1]
+        if v is not None:adj[p[i]]+=adj[i+1]>>v
+    shift=d.bit_length()-1
+    for i in range(k):
+        a=(adj[i+1]*values[p[i]])>>shift
+        v=bounds[i]
+        yield i,values[-1]-(a>>v if v is not None else 0),a,d
 
 def packet_cap(P,lo,hi):
     ans=0
@@ -60,8 +76,9 @@ def packet_cap(P,lo,hi):
         ans+=cap
     return ans
 
-def certificate(p,j,budget,collision=False,guard=False,packet_engine=None,component_engine=None):
-    n=len(p); goal=512
+def certificate(p,j,budget,collision=False,guard=False,packet_engine=None,component_engine=None,tail=False):
+    n=len(p); goal=1<<(n-2)
+    if tail and (j!=0 or p[-1]!=n-1):raise ValueError('bad tail transfer')
     pol=old.poly(p)
     low=old.minima(p)
     rules={i:r for i,r in old.constraints(p).items() if r}
@@ -108,7 +125,7 @@ def certificate(p,j,budget,collision=False,guard=False,packet_engine=None,compon
         while True:
             if any(u is not None and u<l for l,u in zip(lo,hi)):
                 body=leaf('empty');break
-            rejected=signs(p,lo,hi,j)
+            rejected=signs(p,lo,hi,j,tail)
             if rejected:
                 body=leaf('phase',rejected);break
             changed=False
@@ -138,11 +155,10 @@ def certificate(p,j,budget,collision=False,guard=False,packet_engine=None,compon
                 dangerous=prior[-1]+prior[p[-1]]-goal-2-extra
                 if update(n-1,dangerous,'hi','last-carry-hi'):
                     continue
-            for k,b,greater in phases(j):
+            for k,b,greater in conditions(j,n,tail):
                 limits=lo if greater else hi
-                for i in range(k):
+                for i,a,c,d in all_affine(p,limits,k):
                     if lo[i]==hi[i]:continue
-                    a,c,d=old.affine(p,limits,k,i)
                     if a<b*d:
                         e=old.floor_log2_ratio(c,b*d-a)
                         changed|=update(i,e if greater else e+1,'hi' if greater else 'lo',
@@ -225,7 +241,7 @@ def certificate(p,j,budget,collision=False,guard=False,packet_engine=None,compon
         return [log,body]
     try:
         tree=visit(list(low),[None]*n)
-        return dict(status='closed',parents=p,rise=j,groups=ordering,proof=tree,nodes=count,types=dict(why),
+        return dict(status='closed',parents=p,rise=j,groups=ordering,proof=tree,nodes=count,types=dict(why),tail=tail,
                     zero=zero,strict=strict,components=[g for g,_,_ in component_shapes] if component_shapes else [])
     except (TimeoutError,RecursionError) as err:
         return dict(status=str(err),parents=p,rise=j,nodes=count)

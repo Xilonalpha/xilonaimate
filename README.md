@@ -99,3 +99,11 @@ exclusions**, reducing the filtered eleven-operation register from 2,430 to
 **2,407**. The separate algebraic audit identifies 108 terminal polynomial
 families but does not close them by grouping alone. The sharp ten-operation
 theorem and the scope of the general assertion are unchanged.
+
+## Universal two-rise family proof
+
+[Eight terminal families are now independently certified](xilon_universal_families/README.md),
+including the largest family of 364 IDs. The new proofs exclude **1,049**
+previously open configurations and leave **1,358** in the filtered
+eleven-operation register. This does not certify inventory exhaustivity
+or prove the unrestricted nine-small-step assertion.
