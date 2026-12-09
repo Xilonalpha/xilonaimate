@@ -40,6 +40,14 @@ the criterion twice, using a prefix maximum and direct ordered pairs.
 Of 16,055 topologies, **1,765** are impossible by this criterion;
 **430** of those are absent from the source database. Of the 3,354
 single-omission topologies, 1,204 are impossible by this criterion.
+At twelve reduced operations, the two complete enumerations agree
+on 1,904,504 topologies and both versions of the block-order test
+reject **554,567**. The comparison uses injective integer keys and
+checks the formal weight and obstruction status of every topology.
+
+    python3 xilon_one_skip_motif/audit.py --size 12 > /tmp/ks-one-skip-motif-12.json
+    cmp /tmp/ks-one-skip-motif-12.json xilon_one_skip_motif/receipt-12.json
+
 These are counts of **uncoloured topologies in the audited superset**,
 not new eliminations from the 87 registered cases, and not counts
 of historically certified eliminations.
