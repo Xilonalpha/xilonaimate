@@ -6,9 +6,16 @@ XILONAI studies the Knuth–Stolarsky conjecture for addition chains. We prove a
 
 ## The theorem
 For positive integers $r_1,\ldots,r_m$, let $P=\prod_i(1+2^{r_i})$ and $R=\sum_i r_i$. Define $s^*=m+R-\lfloor\log_2 P\rfloor$ and let $v(P)$ count binary 1s. If $0\le s^*\le9$, then $v(P)\le2^{s^*}$.
-For positive integers (r_1,ldots,r_m), let (P=prod_i(1+2^{r_i})), (R=sum_i r_i), and (s^*=m+R-lfloorlog_2 Pfloor). Write (v(P)) for the number of 1s in the binary expansion. If (0le s^*le9), then (v(P)le2^{s^*}).
 The certificate accounts for arbitrarily large exponents: a monotone upper bound on the normalized product rules out an entire infinite tail at each branch. The verifier uses exact rational arithmetic and does not import the generator or invoke an SMT solver. The case $s^*=9$ has 1,272 certificate nodes. Equality is attained by $P=2^{512}-1=\prod_{j=0}^{8}(1+2^{2^j})$.
-The certificate accounts for arbitrarily large exponents: a monotone upper bound on the normalized product rules out an entire infinite tail at each branch. The verifier uses exact rational arithmetic and does not import the generator or invoke an SMT solver. The case (s^*=9) has 1,272 certificate nodes. Equality is attained by (P=2^{512}-1=prod_{j=0}^{8}(1+2^{2^j})).
+
+## Reproduce the theorem
+
+```sh
+cd proof
+python3 verify_binomial.py
+```
+
+Expected: `total_nodes = 1272`, `m11_nodes = 79`, and a positive control with 524 additions, nine small steps, and 512 binary 1s. Use Python 3.10+ without `-O` (the checks use assertions). See the [technical note](proof/NOTE.md) for the argument and [reproduction guide](REPRODUCE.md) for graph results and archived runs.
 
 ## Graph search: a separate result
 
@@ -21,3 +28,4 @@ Within an inventory of 30,639 reduced configurations with **11 operations after 
 * Edward G. Thurber, [The Scholz–Brauer problem on addition chains](https://msp.org/pjm/1973/49-1/pjm-v49-n1-p25-p.pdf), Pacific J. Math. 49 (1973): 229–242.
 
 This is a research note with computational certificates, not a peer-reviewed publication or a confirmed priority claim.
+

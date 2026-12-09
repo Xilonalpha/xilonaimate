@@ -1,0 +1,77 @@
+XILONAI • produse de factori binari și nouă pași mici
+
+Teoremă. Fie P=∏_{j=1}^m(1+2^{r_j}), cu r_j întregi pozitivi.
+Scriem R=∑r_j și s*=m+R−⌊log₂P⌋. Dacă 0≤s*≤9, atunci
+v(P)≤2^{s*}. Pentru s*=9, limita 512 se atinge. Rezultatul nu
+presupune nicio bornă maximă pentru r_j.
+
+Legătura cu lanțurile. Eliminăm numai dublările consecutive și
+numim bloc valorile A,2A,…,2^dA dintre două adunări rămase.
+Dacă într-o adunare ambii operanzi provin din același bloc,
+cel puțin unul este vârful: altminteri suma ar fi cel mult vârful
+deja produs. Dacă se folosesc deplasări diferite, adunarea
+înmulțește A cu 2^{d−r}(1+2^r), unde 1≤r≤d. Dacă sunt
+identice, factorul este chiar 2 și poate fi scos fără a schimba
+numărul de pași mici ai următorului sublanț. Prin urmare o
+succesiune pură de asemenea adunări are, în afara puterii lui 2,
+produsul P. Costul este suma dublărilor și a celor m adunări;
+scăzând nivelul final rămâne identitatea s*=m+R−⌊log₂P⌋.
+
+Certificatul finit. Fixăm s*=s, D=m−s. Trebuie
+2^D ≤ P/2^R < 2^{D+1}. Exponenții se pot ordona deoarece
+produsul și D nu se schimbă la permutare. După k factori,
+notăm P_k și R_k. În fiecare nod folosim una dintre regulile:
+(a) v(P_k)·2^{m−k}≤2^s. Fiecare factor rămas poate cel mult
+    dubla ponderea, prin subaditivitate și deplasarea binară.
+(b) Dacă următorul exponent este cel puțin t, atunci produsul
+    normalizat complet este cel mult
+    (P_k/2^R_k)·(1+2^{-t})^{m−k}. Când limita este strict
+    sub 2^D, întreaga coadă infinită t,t+1,… este imposibilă.
+    Ramurile cu exponent mai mic se verifică separat.
+(c) P_k/2^R_k≥2^{D+1} exclude valoarea cerută pentru s
+    indiferent de factorii rămași.
+Pentru m<s nu există caz; pentru m≥22 nu există caz cu s≤9
+fiindcă (3/2)^22 < 2^13 și raportul dintre (3/2)^m și
+2^{m−9} scade cu 3/4 la fiecare factor nou. Pentru m≤21,
+binomial_certificate.json conține arborele de ramificare complet.
+Verifierul verify_binomial.py recalculează fiecare inegalitate
+prin raționale exacte, independent de procedura generatoare.
+Cazul s=9 are 1.272 noduri, dintre care 79 pentru m=11.
+
+Aplicarea la grafuri mixte. Pentru un nod i de ascendență pură
+începând de la 1, numărul de urcări de nivel din sublanț este
+nivelul lui i minus lungimile blocurilor de dublări de pe calea
+aleasă. Prin telescopare, el este cel puțin numărul pașilor mari
+cronologici până la i, plus dublările obligatorii din blocurile
+sărite. Aceasta dă o limită superioară a pașilor mici pe acea
+cale și, prin teoremă, o limită a ponderii nodului. Propagăm
+limita către ieșire prin subaditivitate și, unde e necesar,
+scădem doar transporturile forțate la o urcare de nivel.
+Cele 791 de grafuri rezultate sunt verificate printr-o a doua
+implementare; 773 se exclud numai din subaditivitate și teoremă.
+Cinci erau deja în registru la începutul rundei. Apartenența
+la clasa pură a întregului lanț nu este necesară pentru această
+aplicare: este suficient un prefix pur din graful de dependențe.
+
+Control în familia cercetată. Nouă înmulțiri cu 1+2^{r}, pentru
+r=1,2,4,8,16,32,64,128,256, dau 2^512−1. Două înmulțiri cu 3
+adaugă patru operații, toate cu urcare de nivel. Rezultă exact
+524 de adunări, nivel 515, nouă pași mici și v=512; verificatorul
+reconstruiește fiecare adunare. Graful redus este ID-ul de
+la indexul 30.639, cu pondere formală 2.048. Pentru 513, acesta
+și toate celelalte opt ordini ale pașilor mari din clasa pură
+sunt imposibile; limita exactă a subfamiliei nu se extinde automat
+la cazul general.
+
+Context bibliografic: exact problema pe produse este formulată
+public aici, fără să atribuim noutate universală verificării:
+https://mathoverflow.net/questions/456657/can-the-ideas-of-convex-optimization-be-used-to-prove-a-bound
+Pentru conjectura și reprezentarea prin grafuri:
+https://additionchains.com/
+https://www.additionchains.com/crouton.pdf
+
+Reproducere, Python 3.10+ fără solver, din acest director:
+python binomial.py
+python verify_binomial.py
+python structural_binomial.py <directorul-xilon411> <XILONAI_filtru_10500.zip>
+python verify_structural.py <XILONAI_filtru_10500.zip> <directorul-xilon411>

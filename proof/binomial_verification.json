@@ -1,0 +1,164 @@
+{
+  "summary": {
+    "9": {
+      "nodes": 1,
+      "types": {
+        "weight": 1
+      }
+    },
+    "10": {
+      "nodes": 925,
+      "types": {
+        "branch": 83,
+        "weight": 842
+      }
+    },
+    "11": {
+      "nodes": 79,
+      "types": {
+        "branch": 42,
+        "weight": 37
+      }
+    },
+    "12": {
+      "nodes": 67,
+      "types": {
+        "branch": 36,
+        "weight": 31
+      }
+    },
+    "13": {
+      "nodes": 50,
+      "types": {
+        "branch": 34,
+        "weight": 16
+      }
+    },
+    "14": {
+      "nodes": 36,
+      "types": {
+        "branch": 26,
+        "weight": 10
+      }
+    },
+    "15": {
+      "nodes": 22,
+      "types": {
+        "branch": 17,
+        "weight": 5
+      }
+    },
+    "16": {
+      "nodes": 15,
+      "types": {
+        "branch": 11,
+        "weight": 4
+      }
+    },
+    "17": {
+      "nodes": 15,
+      "types": {
+        "branch": 12,
+        "weight": 3
+      }
+    },
+    "18": {
+      "nodes": 14,
+      "types": {
+        "branch": 13,
+        "weight": 1
+      }
+    },
+    "19": {
+      "nodes": 15,
+      "types": {
+        "branch": 14,
+        "weight": 1
+      }
+    },
+    "20": {
+      "nodes": 16,
+      "types": {
+        "branch": 15,
+        "weight": 1
+      }
+    },
+    "21": {
+      "nodes": 17,
+      "types": {
+        "branch": 16,
+        "weight": 1
+      }
+    }
+  },
+  "smaller_case_nodes": {
+    "0": 22,
+    "1": 23,
+    "2": 30,
+    "3": 66,
+    "4": 119,
+    "5": 204,
+    "6": 317,
+    "7": 489,
+    "8": 784
+  },
+  "total_nodes": 1272,
+  "m11_nodes": 79,
+  "control": {
+    "length": 524,
+    "small": 9,
+    "weight": 512,
+    "level": 515,
+    "edges": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        10,
+        10
+      ]
+    ],
+    "big": [
+      10,
+      11
+    ],
+    "graph_index": 30639
+  }
+}

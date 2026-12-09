@@ -1,0 +1,66 @@
+# Reproduction guide
+
+## 1. Verify the main theorem
+
+Use Python 3.10+ without optimization flags:
+
+```sh
+cd proof
+python3 verify_binomial.py
+```
+
+This checks all certificate branches for effective small-step counts 0–9.
+To regenerate the data, run `python3 binomial.py` first. The proof and both
+implementations are in `proof/`. They use the standard library only.
+
+## 2. Verify the latest graph checkpoint
+
+From the repository root:
+
+```sh
+(cd artifacts && sha256sum -c SHA256SUMS)
+unzip -o artifacts/XILONAI_183_excluderi_stramos_comun.zip
+python3 xilon_dominator/verify.py \
+  artifacts/XILONAI_serie_3_4_noduri_mixte.zip \
+  xilon_dominator/results.json /tmp/xilon-dominator-verification.json
+python3 xilon_dominator/regression.py \
+  xilon_dominator/serial_control.json /tmp/xilon-dominator-regression.json
+```
+
+Expected: 183 newly checked exclusions, 130 with three mixed nodes and
+53 with four, leaving 21,213 in the main ledger. The verifier checks the new
+exclusions against the previous snapshot, not every historical exclusion
+from scratch. To run the scanner on all 21,396 previous survivors, use
+`xilon_dominator/scan.py` with the previous archive and an output path.
+
+## 3. Follow the evidence back to the inputs
+
+The current ledger and CSV are in the latest dominator archive. For the
+preceding rounds, start with the following snapshots, each with its own
+instructions and certificates when applicable:
+
+| Archive | Contents |
+| --- | --- |
+| `XILONAI_intrari_reproducere.zip` | Read-only SQLite seed with 39,198 configurations, plus the 24 historical reports used to recover the ordered 30,639-candidate inventory. |
+| `XILONAI_inventar_30639.zip` | Inventory-wide pass and its archived SMT and structural results. |
+| `XILONAI_dovada_binomiala.zip` | Binary-binomial theorem certificate and applications to graphs. |
+| `XILONAI_un_nod_mixt.zip`, `XILONAI_530_un_nod_mixt_inchise.zip` | Single sparse-factor certificates and closure of the one-mixed-node subfamily. |
+| `XILONAI_5430_excluderi_noi.zip` | Two-mixed serial analysis and common-divisor cuts for other graphs. |
+| `XILONAI_serie_3_4_noduri_mixte.zip` | Serial subfamilies with three or four mixed nodes. |
+| `XILONAI_183_excluderi_stramos_comun.zip` | Latest verified cut based on a shared ancestor; canonical ledger. |
+| Other ZIPs | Earlier checkpoint runs, filters, and an independent arithmetic control. |
+
+Older instructions may refer to a broad recovered archive. For the
+inventory and certificate stages that take an `xilon411` directory, use
+the one extracted from `XILONAI_intrari_reproducere.zip`; the public
+input bundle contains the database and reports needed by those stages.
+SMT replay requires Z3; different tactics in Z3 are not independent solvers.
+
+## Interpretation
+
+The initial 39,198 configurations and the 30,639 used in the published
+ledger are different denominators. An exclusion is counted once by its
+canonical ID. The 485 exclusions that still depend on Clift's reported
+check through eight small steps are tracked separately. The inventory
+covers only the considered 11-operation reduced representation, not
+every chain with nine small steps.
