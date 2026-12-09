@@ -13,7 +13,21 @@ This checks all certificate branches for effective small-step counts 0–9.
 To regenerate the data, run `python3 binomial.py` first. The proof and both
 implementations are in `proof/`. They use the standard library only.
 
-## 2. Verify the latest graph checkpoint (joint prefix fractions)
+## 2. Verify the latest graph checkpoint (commuting pure small steps)
+
+Rebuild the preceding xilon_fraction_state registry below. Then from the
+repository root:
+
+    for b in commute recommute; do
+      c++ -O3 -std=c++17 "xilon_commute/$b.cpp" -o "xilon_commute/$b"
+    done
+    python3 xilon_commute/replay_ledger.py xilon_fraction_state
+    (cd xilon_commute && python3 -m unittest -v test_arrangement)
+
+Expected: 2 further unconditional exclusions, 2,448 remaining.
+The separate affine-cell pilot does not contribute to the graph tally.
+
+### Previous joint prefix fractions checkpoint
 
 Rebuild the preceding xilon_joint_prefix registry below. Then from the
 repository root:

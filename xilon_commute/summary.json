@@ -1,0 +1,18 @@
+{
+  "inventory": 30639,
+  "new_excluded": 2,
+  "total_excluded": 28191,
+  "remaining": 2448,
+  "conditional_only": 8,
+  "by_mixed": {
+    "2": 1,
+    "3": 1
+  },
+  "formal_weight_min": 896,
+  "formal_weight_max": 1024,
+  "latest_operand_excluded": 2,
+  "other_excluded": 0,
+  "by_mode": {
+    "commute8": 2
+  }
+}
