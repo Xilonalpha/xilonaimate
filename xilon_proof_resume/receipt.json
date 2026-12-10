@@ -1,0 +1,160 @@
+{
+  "archive_sha256": "b0de4ada6923210b6a36f505838a950b22a268f403272f6f6419d9fd499a0053",
+  "cases_proved": [],
+  "closed_old_paths": 2076,
+  "family_brackets": [
+    {
+      "configurations": 14,
+      "lower": 448,
+      "shape": [
+        1,
+        0,
+        0
+      ],
+      "upper": 892
+    },
+    {
+      "configurations": 7,
+      "lower": 320,
+      "shape": [
+        1,
+        0,
+        1
+      ],
+      "upper": 700
+    },
+    {
+      "configurations": 9,
+      "lower": 320,
+      "shape": [
+        1,
+        1,
+        0
+      ],
+      "upper": 700
+    },
+    {
+      "configurations": 12,
+      "lower": 416,
+      "shape": [
+        2,
+        0,
+        0
+      ],
+      "upper": 828
+    },
+    {
+      "configurations": 6,
+      "lower": 288,
+      "shape": [
+        2,
+        0,
+        1
+      ],
+      "upper": 668
+    },
+    {
+      "configurations": 6,
+      "lower": 288,
+      "shape": [
+        2,
+        1,
+        0
+      ],
+      "upper": 668
+    },
+    {
+      "configurations": 10,
+      "lower": 288,
+      "shape": [
+        3,
+        0,
+        0
+      ],
+      "upper": 796
+    },
+    {
+      "configurations": 5,
+      "lower": 272,
+      "shape": [
+        3,
+        0,
+        1
+      ],
+      "upper": 652
+    },
+    {
+      "configurations": 5,
+      "lower": 272,
+      "shape": [
+        3,
+        1,
+        0
+      ],
+      "upper": 652
+    },
+    {
+      "configurations": 8,
+      "lower": 272,
+      "shape": [
+        4,
+        0,
+        0
+      ],
+      "upper": 780
+    },
+    {
+      "configurations": 4,
+      "lower": 264,
+      "shape": [
+        5,
+        0,
+        0
+      ],
+      "upper": 772
+    },
+    {
+      "configurations": 1,
+      "lower": 260,
+      "shape": [
+        6,
+        0,
+        0
+      ],
+      "upper": 768
+    }
+  ],
+  "focused_replacements": 1,
+  "focused_sha256": "5e3563b6b5624bb011fee9da75ebd1de8a811030e651936c417b408c51270e25",
+  "focused_stats": {
+    "farkas": 345,
+    "pending": 576,
+    "split": 4922,
+    "strong-bounds": 720,
+    "strong-phase": 1293,
+    "strong-transport": 2007
+  },
+  "registered": 87,
+  "replaced_paths": 3339,
+  "root_upper_bounds_improved": 19,
+  "source_pending_paths": 3339,
+  "source_sha256": "4b336202657c992c47c1f38a9a80a6cfc17efb11bbe339f299321db20fb9dbac",
+  "stats": {
+    "farkas": 574,
+    "pending": 5607,
+    "split": 4844,
+    "strong-bounds": 1226,
+    "strong-phase": 338,
+    "strong-transport": 438
+  },
+  "symmetry_rank_histogram": {
+    "2": 10,
+    "3": 35,
+    "4": 30,
+    "5": 11,
+    "6": 1
+  },
+  "threshold": 512,
+  "verified_new_leaves": 2576,
+  "witnesses_sha256": "c9c7ddcb9d9e776cfd59cb46b9d79554f719720fc27b32712b9e78f75ed67668"
+}

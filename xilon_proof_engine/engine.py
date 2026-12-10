@@ -162,14 +162,18 @@ def result_from(graph,j,g,threshold):
     return p, p[0]<0<=p[1] and p[2]<0<=p[3] and p[4]>threshold
 
 
-def solve(graph,j,threshold,seed,budget=None):
+def solve(graph,j,threshold,seed,budget=None,*,root=None,augment=None,guidance=False):
     forms,items,K=setup(graph,j); n=len(graph)
+    index={f:i for i,f in enumerate(forms)}
     nodes=0
     def visit(raw,g):
         nonlocal nodes
         if budget is not None and nodes>=budget:return ['pending']
         nodes+=1
         rows=normalize(raw)
+        if augment is not None:
+            rows,proof=augment(raw,items,n)
+            if proof is not None:return proof
         c=cuts(items,rows,n,threshold)
         if c[0] is not None:return list(c)
         _,lo,hi=c
@@ -187,6 +191,18 @@ def solve(graph,j,threshold,seed,budget=None):
             else:g=hint[1]
         p,hit=result_from(graph,j,g,threshold)
         if hit:return ['hit',g]
+        if guidance:
+            # Close narrow near-anchor ranges before ordering the long tail.
+            # Split the difference between the unit monomial and exponent 0.
+            small=[]
+            for i in range(n):
+                if lo[i]>=K or hi[i]==lo[i] or (1<<i,0) not in index:continue
+                k=K-1 if hi[i] is None or hi[i]>=K else (lo[i]+hi[i])//2
+                small.append(((K if hi[i] is None else min(K,hi[i])-lo[i],
+                               -int(j-3<=i<=j),i),index[(1<<i,0)],index[(0,0)],k))
+            if small:
+                _,a,b,k=min(small)
+                return ['branch',a,b,k,g]
         order=sorted(range(len(forms)),key=lambda i:(exponent(forms[i],g),i))
         labels=[]; unknown=[]
         rowmap=dict(rows)
@@ -208,7 +224,7 @@ def solve(graph,j,threshold,seed,budget=None):
         _,a,b,k=min(unknown)
         return ['branch',a,b,k,g]
     result=[]
-    stack=[(result,geometry(graph,j),seed)]
+    stack=[(result,geometry(graph,j) if root is None else root,seed)]
     while stack:
         dst,raw,g=stack.pop()
         p=visit(raw,g)
@@ -229,10 +245,10 @@ def solve(graph,j,threshold,seed,budget=None):
     return result,nodes
 
 
-def replay(graph,j,threshold,tree):
+def replay(graph,j,threshold,tree,*,root=None,augment=None):
     forms,items,K=setup(graph,j); n=len(graph)
     stats=Counter()
-    stack=[(geometry(graph,j),tree)]
+    stack=[(geometry(graph,j) if root is None else root,tree)]
     while stack:
         raw,p=stack.pop()
         tag=p[0]
@@ -240,6 +256,12 @@ def replay(graph,j,threshold,tree):
             stats[tag]+=1
             continue
         rows=normalize(raw)
+        if augment is not None and tag not in ('split','hit'):
+            rows,strong=augment(raw,items,n)
+            if tag.startswith('strong-'):
+                if p!=strong:raise ValueError('invalid strengthened leaf')
+                stats[tag]+=1
+                continue
         if tag in ('bounds','phase','weight'):
             c=cuts(items,rows,n,threshold)
             if list(c)!=p:raise ValueError('invalid bound certificate')
