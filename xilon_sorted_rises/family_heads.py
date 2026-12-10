@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 from check_head import check
 from mass import head_line,ROOT
+from binomial_quotient import checked_cap
 
 
 def inventory(path):
@@ -81,11 +82,17 @@ def verify(a,M,manifest_sha):
         for line in f:
             q=json.loads(line)
             g=tuple(map(tuple,q['head']));j=q['first'];key=g,j
-            if (q['status']!='closed' or key in seen or key not in M
-                or len(g)==11 or M[key]!=q['multiplicity']):
+            if (key in seen or key not in M or M[key]!=q['multiplicity']):
                 raise ValueError('wrong proof scope')
-            v=check(g,j,len(g),q['proof'],raw=domain(g,q.get('profile','relaxed'),j))
-            if sum(v.values())!=q['nodes']:raise ValueError('wrong proof size')
+            if q['status']=='binomial':
+                cap=checked_cap(g,j)
+                if type(q['cap']) is not int or q['cap']!=cap or not 0<=cap<=1<<(len(g)-2):
+                    raise ValueError('incorrect binomial quotient bound')
+                v={'binomial_quotient':1}
+            elif q['status']=='closed' and len(g)<11:
+                v=check(g,j,len(g),q['proof'],raw=domain(g,q.get('profile','relaxed'),j))
+                if sum(v.values())!=q['nodes']:raise ValueError('wrong proof size')
+            else:raise ValueError('wrong proof type or extent')
             stats.update(v)
             seen.add(key)
             ncases+=M[key]
