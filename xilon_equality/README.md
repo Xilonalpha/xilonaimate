@@ -56,3 +56,8 @@ python3 xilon_equality/test_suffix.py | cmp - xilon_equality/suffix_regression.j
 a parent can predate the first nonliteral rise. It uses no global
 population-bound theorem. Run its independent arithmetic checks with
 `python3 xilon_equality/cut_inputs.py --test | cmp - xilon_equality/cut_input_regression.json`.
+
+[Same-phase operands](SAME_PHASE.md) classifies the largest shift
+separations at the first nonliteral rise near equality, using
+reflection of the raw binary columns and an exact carry budget.
+Run `python3 xilon_equality/same_phase.py --test | cmp - xilon_equality/same_phase_regression.json`.
