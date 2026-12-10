@@ -1,0 +1,102 @@
+{
+  "attempted": 10,
+  "base_archive": "566a98f1783e2365e7fd7ae191a77cad01317b47d93bd2895065bbdf607ce19b",
+  "base_pending": 560,
+  "batches": [
+    {
+      "graphs": 2,
+      "new_ids_sha256": "d6b80f2e8071a55b7383353c43bd972d2b95fceee874754ea661d258672ea6e1",
+      "sha256": "d2afc5295e557c7dc3b64425a4cf05720ba857db75ef17ad82dfa893e989d4c8"
+    },
+    {
+      "graphs": 1,
+      "new_ids_sha256": "dcf2da6979c450cba62ff575dfca7c89d4f823b8d6ddb592f678246be3614b3b",
+      "sha256": "c5df345438f3791674f0c06c395f206e82cb1d97388187a485154371006ebaed"
+    },
+    {
+      "graphs": 1,
+      "new_ids_sha256": "f642f4ac70329216215f8719b5bba4873fa5c316f77067f90b0d7e96c4b1b10b",
+      "sha256": "4526596adfdab669a68e627ec18c79cd02ffc874fd1f9f1256229cd38c7c8544"
+    },
+    {
+      "graphs": 1,
+      "new_ids_sha256": "deb79d748f94f1ebf8e8efc39e7112ff170d63a4b6119330992d6b91ab2059a4",
+      "sha256": "efcc187257fdb4989bfa31ba139ad60074cc45796b14b039d660899b26c1d4be"
+    },
+    {
+      "graphs": 1,
+      "new_ids_sha256": "3a0ebe98f5cc80f9ee9db5cb4a08e3eda9735a526b34063fb1e43abf2d17b34c",
+      "sha256": "d0c5882ea34fcc2bf7c658f08e10e3add5a719538a01367639902a3735d326d3"
+    },
+    {
+      "graphs": 1,
+      "new_ids_sha256": "fcc82d8139196af8a88004c782e3956b089fb94e38982463ed6d49a77c1c588c",
+      "sha256": "c37c398240a9d543c091959ca17914c34e56d8771ec6f3e6e7461c7fa7183627"
+    },
+    {
+      "graphs": 1,
+      "new_ids_sha256": "5d3dfd5fd0e3aedd716cbf813c9d22ca779c518e531f27ee997dde5765930eb9",
+      "sha256": "feb181b103ff2f25ea19f58a47248dcdb8b4da9a6496b2c3e2166127984d8428"
+    },
+    {
+      "graphs": 1,
+      "new_ids_sha256": "945203d447bfdaba260b701c51fd9967a610d9e7c3fca6909f5d24c2ff71e34b",
+      "sha256": "ff44d914abbb251cb36f28ae9c5d3666030489fe38d6b3701d171da1c5bf7494"
+    },
+    {
+      "graphs": 1,
+      "new_ids_sha256": "89d571b7ffd8c338d24b9bd8a304869116e980928d75dc04ae65882cfc2999aa",
+      "sha256": "494d54e3e810b12523612d687df53b5e116de0bd8538d8372c3021f1ca5f8aa3"
+    }
+  ],
+  "certified": 10,
+  "closed_subtrees": 560,
+  "delta_archive": "56a79a4a994889e726b499611fbbeb84ae66dd73c2201a555572156f0f0e372d",
+  "delta_nodes": 1429214,
+  "dyadic_barrier_leaves": 109,
+  "historical_audit_remaining": 0,
+  "initial": 10,
+  "multi_step_offset_events": 291,
+  "new_ids": [
+    "[[0,0],[1,1],[2,2],[3,2],[3,3],[5,4],[6,6],[7,7],[8,8],[9,9],[10,10]]:4",
+    "[[0,0],[1,1],[2,2],[3,2],[3,3],[5,4],[6,6],[7,7],[8,8],[9,9],[10,10]]:5",
+    "[[0,0],[1,1],[2,2],[3,3],[4,2],[4,4],[6,5],[7,7],[8,8],[9,9],[10,10]]:5",
+    "[[0,0],[1,1],[2,2],[3,3],[4,3],[4,4],[6,5],[7,7],[8,8],[9,9],[10,10]]:5",
+    "[[0,0],[1,1],[2,2],[3,3],[4,3],[4,4],[6,5],[7,7],[8,8],[9,9],[10,10]]:6",
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,3],[5,5],[7,6],[8,8],[9,9],[10,10]]:6",
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,4],[5,5],[7,6],[8,8],[9,9],[10,10]]:6",
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,4],[6,6],[8,7],[9,9],[10,10]]:7",
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,5],[6,6],[8,7],[9,9],[10,10]]:7",
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,6],[7,7],[9,8],[10,10]]:8"
+  ],
+  "new_ids_sha256": "286737bbc3160f504ef22f6acb8aac4fc94703eea53e2fd9b3d0bc277df1465a",
+  "new_rules": {
+    "canonical-checked-children": 27678,
+    "canonical-cover": 142,
+    "chrono-order": 158,
+    "motif-collision": 20,
+    "nonzero-checked-children": 56,
+    "nonzero-cover": 2
+  },
+  "offset_events": 108807,
+  "omitted_inventory_separate": 50772,
+  "parent_archive": "aa47671d1b3790921c5cfbe3cc2b45a7518683e847b34a6bd587403165efd062",
+  "phase_pair_leaves": [
+    0,
+    23,
+    6759,
+    0
+  ],
+  "previous_receipt": "651e74e15396633ba1b191814706123d35d97991ddca17634bd0631e6ef1f974",
+  "relative_certified_arms": 0,
+  "relative_covers": 1,
+  "relative_dyadic_barrier_leaves": 0,
+  "relative_inner_nodes": 12429,
+  "relative_partial_cells": 0,
+  "relative_phase_pair_leaves": 0,
+  "remaining": 0,
+  "remaining_ids": [],
+  "remaining_ids_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+  "residual_pending": 0,
+  "schema": "xilon.10.chronology-corners.v1"
+}

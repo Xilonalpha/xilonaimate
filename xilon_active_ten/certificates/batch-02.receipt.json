@@ -1,0 +1,56 @@
+{
+  "attempted": 1,
+  "base_archive": "566a98f1783e2365e7fd7ae191a77cad01317b47d93bd2895065bbdf607ce19b",
+  "base_pending": 47,
+  "certified": 1,
+  "closed_subtrees": 47,
+  "delta_archive": "c5df345438f3791674f0c06c395f206e82cb1d97388187a485154371006ebaed",
+  "delta_nodes": 19851,
+  "dyadic_barrier_leaves": 0,
+  "historical_audit_remaining": 0,
+  "initial": 10,
+  "multi_step_offset_events": 201,
+  "new_ids": [
+    "[[0,0],[1,1],[2,2],[3,3],[4,2],[4,4],[6,5],[7,7],[8,8],[9,9],[10,10]]:5"
+  ],
+  "new_ids_sha256": "dcf2da6979c450cba62ff575dfca7c89d4f823b8d6ddb592f678246be3614b3b",
+  "new_rules": {
+    "canonical-checked-children": 2393,
+    "canonical-cover": 15,
+    "chrono-order": 16,
+    "motif-collision": 3,
+    "nonzero-checked-children": 28,
+    "nonzero-cover": 1
+  },
+  "offset_events": 1040,
+  "omitted_inventory_separate": 50772,
+  "parent_archive": "aa47671d1b3790921c5cfbe3cc2b45a7518683e847b34a6bd587403165efd062",
+  "phase_pair_leaves": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "previous_receipt": "651e74e15396633ba1b191814706123d35d97991ddca17634bd0631e6ef1f974",
+  "relative_certified_arms": 0,
+  "relative_covers": 0,
+  "relative_dyadic_barrier_leaves": 0,
+  "relative_inner_nodes": 0,
+  "relative_partial_cells": 0,
+  "relative_phase_pair_leaves": 0,
+  "remaining": 9,
+  "remaining_ids": [
+    "[[0,0],[1,1],[2,2],[3,2],[3,3],[5,4],[6,6],[7,7],[8,8],[9,9],[10,10]]:4",
+    "[[0,0],[1,1],[2,2],[3,2],[3,3],[5,4],[6,6],[7,7],[8,8],[9,9],[10,10]]:5",
+    "[[0,0],[1,1],[2,2],[3,3],[4,3],[4,4],[6,5],[7,7],[8,8],[9,9],[10,10]]:5",
+    "[[0,0],[1,1],[2,2],[3,3],[4,3],[4,4],[6,5],[7,7],[8,8],[9,9],[10,10]]:6",
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,3],[5,5],[7,6],[8,8],[9,9],[10,10]]:6",
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,4],[5,5],[7,6],[8,8],[9,9],[10,10]]:6",
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,4],[6,6],[8,7],[9,9],[10,10]]:7",
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,5],[6,6],[8,7],[9,9],[10,10]]:7",
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,6],[7,7],[9,8],[10,10]]:8"
+  ],
+  "remaining_ids_sha256": "52c08194d3edab048ce3a7e3d0e54aff78dcf94b45363580e9246a3c849d5f37",
+  "residual_pending": 0,
+  "schema": "xilon.10.chronology-corners.v1"
+}

@@ -1,0 +1,53 @@
+{
+  "attempted": 1,
+  "base_archive": "566a98f1783e2365e7fd7ae191a77cad01317b47d93bd2895065bbdf607ce19b",
+  "base_pending": 55,
+  "certified": 1,
+  "closed_subtrees": 55,
+  "delta_archive": "efcc187257fdb4989bfa31ba139ad60074cc45796b14b039d660899b26c1d4be",
+  "delta_nodes": 223027,
+  "dyadic_barrier_leaves": 0,
+  "historical_audit_remaining": 0,
+  "initial": 10,
+  "multi_step_offset_events": 0,
+  "new_ids": [
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,6],[7,7],[9,8],[10,10]]:8"
+  ],
+  "new_ids_sha256": "deb79d748f94f1ebf8e8efc39e7112ff170d63a4b6119330992d6b91ab2059a4",
+  "new_rules": {
+    "canonical-checked-children": 264,
+    "canonical-cover": 1,
+    "chrono-order": 13
+  },
+  "offset_events": 61528,
+  "omitted_inventory_separate": 50772,
+  "parent_archive": "aa47671d1b3790921c5cfbe3cc2b45a7518683e847b34a6bd587403165efd062",
+  "phase_pair_leaves": [
+    0,
+    0,
+    1103,
+    0
+  ],
+  "previous_receipt": "651e74e15396633ba1b191814706123d35d97991ddca17634bd0631e6ef1f974",
+  "relative_certified_arms": 0,
+  "relative_covers": 0,
+  "relative_dyadic_barrier_leaves": 0,
+  "relative_inner_nodes": 0,
+  "relative_partial_cells": 0,
+  "relative_phase_pair_leaves": 0,
+  "remaining": 9,
+  "remaining_ids": [
+    "[[0,0],[1,1],[2,2],[3,2],[3,3],[5,4],[6,6],[7,7],[8,8],[9,9],[10,10]]:4",
+    "[[0,0],[1,1],[2,2],[3,2],[3,3],[5,4],[6,6],[7,7],[8,8],[9,9],[10,10]]:5",
+    "[[0,0],[1,1],[2,2],[3,3],[4,2],[4,4],[6,5],[7,7],[8,8],[9,9],[10,10]]:5",
+    "[[0,0],[1,1],[2,2],[3,3],[4,3],[4,4],[6,5],[7,7],[8,8],[9,9],[10,10]]:5",
+    "[[0,0],[1,1],[2,2],[3,3],[4,3],[4,4],[6,5],[7,7],[8,8],[9,9],[10,10]]:6",
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,3],[5,5],[7,6],[8,8],[9,9],[10,10]]:6",
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,4],[5,5],[7,6],[8,8],[9,9],[10,10]]:6",
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,4],[6,6],[8,7],[9,9],[10,10]]:7",
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,5],[6,6],[8,7],[9,9],[10,10]]:7"
+  ],
+  "remaining_ids_sha256": "5cc72373d4d1d4980734f64a6551be21279e27b04599a48ca174e2d4616341e0",
+  "residual_pending": 0,
+  "schema": "xilon.10.chronology-corners.v1"
+}
