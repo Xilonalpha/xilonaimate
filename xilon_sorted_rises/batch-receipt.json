@@ -1,0 +1,58 @@
+{
+  "best_remaining_upper": 638,
+  "certificate_digests": [
+    "0606edd4970942ab66306fa6dff7fa1675813be35e3a8ff5d9d3089c6895a0e6",
+    "3421f10ee4495eb282aaaa0c98ddfd150939334573844b2617b2b26450ed89c8",
+    "5b2166402f25cb1d87ff49ec8ce0a80484fe1fa4666b6713e3a793d8c8ae7670"
+  ],
+  "newly_proved_ids": [
+    "[[0,0],[1,1],[2,0],[2,2],[4,3],[5,4],[6,6],[7,7],[8,8],[9,9],[10,10]]:4",
+    "[[0,0],[1,1],[2,2],[3,0],[3,3],[5,4],[6,5],[7,7],[8,8],[9,9],[10,10]]:5",
+    "[[0,0],[1,1],[2,2],[3,3],[4,0],[4,3],[6,5],[7,7],[8,8],[9,9],[10,10]]:5"
+  ],
+  "remaining": 83,
+  "scope": "registered eleven-operation graphs with fixed first and original second-rise positions",
+  "source_independent_open": 86,
+  "verified_details": {
+    "[[0,0],[1,1],[2,0],[2,2],[4,3],[5,4],[6,6],[7,7],[8,8],[9,9],[10,10]]:4": {
+      "commuting_tail_size": 5,
+      "first_rise": 5,
+      "observed_weight": 288,
+      "previous_upper": 606,
+      "sorted_crossings": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "upper_weight": 512
+    },
+    "[[0,0],[1,1],[2,2],[3,0],[3,3],[5,4],[6,5],[7,7],[8,8],[9,9],[10,10]]:5": {
+      "commuting_tail_size": 4,
+      "first_rise": 6,
+      "observed_weight": 272,
+      "previous_upper": 622,
+      "sorted_crossings": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "upper_weight": 512
+    },
+    "[[0,0],[1,1],[2,2],[3,3],[4,0],[4,3],[6,5],[7,7],[8,8],[9,9],[10,10]]:5": {
+      "commuting_tail_size": 4,
+      "first_rise": 6,
+      "observed_weight": 272,
+      "previous_upper": 622,
+      "sorted_crossings": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "upper_weight": 512
+    }
+  }
+}

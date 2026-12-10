@@ -93,6 +93,20 @@ struct E{
     }
    }
    if(again)continue;
+   // Sorted suffix: a bound on one gap also bounds the gaps to its
+   // left or right. Use that joint dyadic endpoint, not independent ones.
+   for(int i=end;i<n&&!again;++i)if(hi[i]!=lo[i]){
+     int L=lo[i]+1;
+     I pt=lo;for(int z=i;z<n;++z)pt[z]=std::max(pt[z],L);
+     auto [den,V]=evaluate(pt,n);
+     if(V[n]<4*den){again=set(i,L-1,true,4,3);continue;}
+     if(i<n-1){
+       pt=hi;for(int z=end;z<=i;++z)if(pt[z]<0||pt[z]>lo[i])pt[z]=lo[i];
+       auto [dd,A]=evaluate(pt,n-1);
+       if(A[n-1]>=4*dd)again=set(i,lo[i]+1,false,4,2);
+     }
+   }
+   if(again)continue;
    I w(n+1);w[0]=1;
    for(int i=0;i<n;++i){
     int g=int(i>=j)-int(a[i]>=j),t=lo[i]+int(i>=j)-int(b[i]>=j);
@@ -156,7 +170,7 @@ struct E{
     int v=w[a[i]]+w[b[i]];
     if(i+1==j||i+1==n)v-=1+std::max(g,t);
     else if(hi[i]==lo[i]&&t==g)--v;
-    if(i+1==n || i+1==j || i+1==n-1 || (i+1==end&&end>j))
+    if(i+1==n || i+1==j || i+1==n-1 || i+1<=end)
       v=std::min(v,capped(i+1,i+1>=j));
     w[i+1]=v;
     if(v<=0)return finish("\"prefix\"");

@@ -124,9 +124,9 @@ def coupled_prefix(graph,j,start,lo,hi,P,strong_final=False):
         cap=w[p]+w[q];k=i+1
         if k in (j,n):cap-=max(a,b)+1
         elif hi[i]==lo[i] and a==b:cap-=1
-        if k in (n,j,n-1) or k==start>j:
+        if k in (n,j,n-1) or k<=start:
             bins=atom_census(P[k],lo,hi)
-            v=(head_ones(bins,lo[n-1]) if k==n-1 else final_window(P[k],lo,hi) if k==n and strong_final else head_ones(bins,0,2 if k==n else 1))
+            v=(sum(bins.values()) if k<j else head_ones(bins,lo[n-1]) if k==n-1 else final_window(P[k],lo,hi) if k==n and strong_final else head_ones(bins,0,2 if k==n else 1))
             cap=min(cap,v)
         w.append(cap)
     return w
