@@ -1,0 +1,28 @@
+{
+  "archives": [
+    "f65043963edc8d53b593c098e4e0fba02aff449bb405718207ba7eefa5f1588f",
+    "9a5e1029e806a480476bc556823a7de15ef72d31445ecc9bc22d1ebc3272f63a",
+    "fb2f70c83a029857d4dc8ac3b68680001273b39e84a09937c854000f3226139b",
+    "5d9b06539bdfad27059d95cc9f89519473488965b9e1ddf894f96115c11b849e",
+    "9e292b38d6084c67fad9a78aed66ad8e2cd2a773c4799d63446692c79f589ece",
+    "2c317daf64da6033788b3a3c3e61d614e8460cc53830d2c5b00cb8f4f2edb6a6",
+    "f60dc0230af2bbcf25341a38c82a39e94603b9757ac1fc7a804895320601ac76",
+    "ab0f2e41d028c414c0a634994bc69550017783364e399ca9e50f73307940fb4b"
+  ],
+  "from_historical": 279,
+  "new_ids_sha256": "0c3fa20de6e695747f2effd3ed440279135588eecab532aeb3420cb19954d18b",
+  "new_independent_recertifications": 78,
+  "node_types": {
+    "carry": 2351,
+    "chron": 7075,
+    "phase": 467516,
+    "prefix": 533673,
+    "rise-extra": 1290,
+    "split": 1011827
+  },
+  "nodes": 2023732,
+  "prior_ids_sha256": "8bb9662b80b041eb55ddf709eb36323182b7d28e7aa0cda438367d597925d4d8",
+  "remaining_historical_removals_to_recertify": 201,
+  "remaining_ids_sha256": "056362692c90fd529d8f1b633cfd31b73c8cfc5a8b2a6318d11f7c803f57df0b",
+  "schema": "xilon.archive.supplement.historical-replay.v1"
+}

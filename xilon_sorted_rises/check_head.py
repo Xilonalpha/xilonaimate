@@ -97,6 +97,30 @@ def carry(graph,j,lo,hi):
     return w
 
 
+def extra_rise_carry(graph,j,lo,hi):
+    """Terminal carry-only bound, with exact lower endpoints for minimal runs."""
+    from fractions import Fraction
+    bottom=[Fraction(1)]
+    w=[1]
+    n=len(graph)
+    for i,(p,q) in enumerate(graph,1):
+        gap=hi[i-1]
+        bottom.append(bottom[p]+(0 if gap is None else bottom[q]/(1<<gap)))
+        ep,eq=int(p>=j),int(q>=j)
+        previous=int(i>j)
+        d=max(previous-ep,lo[i-1]+previous-eq)
+        cap=w[p]+w[q]
+        if i in (j,n):
+            h=1 if i==j else 2
+            cap-=d+1
+            if bottom[i]>=(1<<h)+Fraction(1<<h,1<<(d+1)):
+                cap-=1
+        elif hi[i-1]==lo[i-1] and lo[i-1]+ep==eq:
+            cap-=1
+        w.append(cap)
+    return w
+
+
 def head_ones(atoms,lo,level=1,demands=()):
     if not atoms:return 0
     q=max([0,min(16,lo)-2,-min(atoms)]+[min(16,t)-h for h,t in demands])
@@ -247,6 +271,8 @@ def check(graph,j,start,proof,raw=None,strong_final=False,threshold=None,frontie
                   and chronological_upper_sign(P[i+1],P[i],lo,hi)<=0)
         elif tag=='carry':
             w=carry(graph,j,lo,hi);good=min(w)<=0 or w[-1]<=T
+        elif tag=='rise-extra':
+            w=extra_rise_carry(graph,j,lo,hi);good=min(w)<=0 or w[-1]<=T
         elif tag=='prefix':
             w=coupled_prefix(graph,j,start,lo,hi,P,strong_final);good=min(w)<=0 or w[-1]<=T
         elif tag in ('packed','mass'):

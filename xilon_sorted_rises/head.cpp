@@ -19,7 +19,7 @@ int ratio(const Z& a,const Z& b){
 }
 struct E{
  int n,j,end,ms,rs,h,q,budget,V=0,threshold,margin=0,open_leaves=0;
- bool checkpoint=false, chronology=false;
+ bool checkpoint=false, chronology=false, rise_extra=false;
  I a,b; std::vector<I> pol,rows;
  I rhs; std::vector<std::tuple<int,int,bool>> phases;
  std::vector<std::vector<std::pair<int,int>>> chronological;
@@ -143,6 +143,21 @@ struct E{
     if(w[i+1]<=0)return finish("\"carry\"");
    }
    if(w[n]<=threshold)return finish("\"carry\"");
+   if(rise_extra){
+    vH.push_back(vH[a[n-1]]+(hi[n-1]<0?Z(0):Z(vH[b[n-1]]>>hi[n-1])));
+    I v(n+1);v[0]=1;
+    for(int i=0;i<n;++i){
+     int g=int(i>=j)-int(a[i]>=j),t=lo[i]+int(i>=j)-int(b[i]>=j);
+     v[i+1]=v[a[i]]+v[b[i]];
+     if(i+1==j||i+1==n){
+      int d=std::max(g,t),h=i+1==j?1:2;
+      v[i+1]-=1+d;
+      if((vH[i+1]<<(d+1))>=((dH<<(d+1+h))+(dH<<h)))--v[i+1];
+     }else if(hi[i]==lo[i]&&t==g)--v[i+1];
+     if(v[i+1]<=0)return finish("\"rise-extra\"");
+    }
+    if(v[n]<=threshold)return finish("\"rise-extra\"");
+   }
    if(set(n-1,w[a[n-1]]+w[b[n-1]]-threshold-2-int(b[n-1]<j),true,2,0))continue;
    int fixed=0,fc=0,all=0;
    for(int u=0;u<n;++u){all+=lo[u];if(lo[u]==hi[u]){fixed|=1<<u;fc+=lo[u];}}
@@ -236,7 +251,8 @@ int main(int argc,char**argv){
  E z;z.budget=argc>1?std::stoi(argv[1]):100000;
  z.margin=argc>2?std::stoi(argv[2]):0;
  z.checkpoint=argc>3&&std::string(argv[3])=="checkpoint";
- z.chronology=argc>3&&std::string(argv[3])=="chronology";
+ z.rise_extra=argc>3&&std::string(argv[3])=="rise-extra";
+ z.chronology=z.rise_extra||(argc>3&&std::string(argv[3])=="chronology");
  while(z.read()){
   z.V=0;z.open_leaves=0;
   try{

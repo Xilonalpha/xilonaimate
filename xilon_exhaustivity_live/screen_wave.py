@@ -15,6 +15,7 @@ def main():
     p.add_argument('--limit',type=int);p.add_argument('--offset',type=int,default=0)
     p.add_argument('--ranks',type=Path,help='Optional file of original plan ranks')
     p.add_argument('--chronology',action='store_true')
+    p.add_argument('--rise-extra',action='store_true')
     p.add_argument('--profile',choices=('ordered','colored'),default='ordered')
     p.add_argument('--shards',type=int,default=1);p.add_argument('--shard',type=int,default=0)
     a=p.parse_args()
@@ -25,7 +26,8 @@ def main():
         p.error('ranks must be unique, increasing and within the original plan')
     stop=None if a.limit is None else a.offset+a.limit
     command=[str(a.binary),str(a.nodes)]
-    if a.chronology:command+=['0','chronology']
+    if a.rise_extra:command+=['0','rise-extra']
+    elif a.chronology:command+=['0','chronology']
     with subprocess.Popen(command,text=True,
                           stdin=subprocess.PIPE,stdout=subprocess.PIPE) as proc:
         for pos,i in enumerate(order[a.offset:stop]):
