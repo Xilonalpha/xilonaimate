@@ -19,7 +19,9 @@ int ratio(const Z& a,const Z& b){
 }
 struct E{
  int n,j,end,ms,rs,h,q,budget,V=0,threshold,margin=0,open_leaves=0;
- bool checkpoint=false, chronology=false, rise_extra=false, rise_coupled=false, ordered_phase=false, affine_mode=false;
+ bool checkpoint=false, chronology=false, rise_extra=false, rise_coupled=false, ordered_phase=false, affine_mode=false, offset_mode=false, cycle=false;
+ static constexpr int INF=1000000;
+ std::vector<I> dist;
  int rel_a=-1,rel_b=-1,rel_d=0;
  I a,b; std::vector<I> pol,rows;
  I rhs,serial; std::vector<std::tuple<int,int,bool>> phases;
@@ -36,7 +38,7 @@ struct E{
   rows.assign(k,I(n));rhs.resize(k);
   for(int t=0;t<k;t++){for(auto& x:rows[t])std::cin>>x;std::cin>>rhs[t];}
   rel_a=rel_b=-1;rel_d=0;
-  if(affine_mode&&k>=2&&rhs[k-2]>=0&&rhs[k-2]<=1&&rhs[k-1]==-rhs[k-2]){
+  if(affine_mode&&k>=2&&rhs[k-2]>=0&&rhs[k-2]<=3&&rhs[k-1]==-rhs[k-2]){
    int aa=-1,bb=-1;bool good=true;
    for(int t=0;t<n;++t){
     int v=rows[k-2][t];
@@ -44,6 +46,23 @@ struct E{
     if(v==-1&&aa<0)aa=t;else if(v==1&&bb<0)bb=t;else if(v)good=false;
    }
    if(good&&aa>=0&&bb>aa){rel_a=aa;rel_b=bb;rel_d=rhs[k-2];}
+  }
+  cycle=false;
+  dist.assign(n,I(n,INF));
+  if(offset_mode){
+   for(int i=0;i<n;++i)dist[i][i]=0;
+   for(int r=0;r<k;++r){
+    int a=-1,b=-1;bool good=true;
+    for(int t=0;t<n;++t){
+     int x=rows[r][t];
+     if(x==1&&a<0)a=t;else if(x==-1&&b<0)b=t;else if(x)good=false;
+    }
+    if(good&&a>=0&&b>=0)dist[a][b]=std::min(dist[a][b],rhs[r]);
+   }
+   for(int k=0;k<n;++k)for(int i=0;i<n;++i)if(dist[i][k]!=INF)
+    for(int j=0;j<n;++j)if(dist[k][j]!=INF)
+     dist[i][j]=std::min(dist[i][j],dist[i][k]+dist[k][j]);
+   for(int i=0;i<n;++i)if(dist[i][i]<0)cycle=true;
   }
   serial.assign(n,0);
   if(ordered_phase)for(int i=0;i+1<n;++i)for(int r=0;r<k;++r){
@@ -85,6 +104,7 @@ struct E{
    if(upper)hi[i]=z<0?-2:z;else lo[i]=z;
    return true;
   };
+  if(cycle)return finish("\"diff-cycle\"");
   try { while(true){
    if(std::accumulate(lo.begin(),lo.end(),0)>1200)throw std::runtime_error("bit_resource");
    for(int i=0;i<n;i++)if(hi[i]!=-1&&hi[i]<lo[i])return finish("\"empty\"");
@@ -135,6 +155,37 @@ struct E{
      if(base>=target)continue;
      int x=ratio(c,target-base)+(want?0:1);
      if(set(i,x,want,1,t)){again=true;break;}
+    }
+   }
+   if(again)continue;
+   if(offset_mode)for(int i=0;i<n&&!again;++i)if(hi[i]!=lo[i]){
+    I L=lo,H=hi;
+    bool badL=false,badH=false,moreL=false,moreH=false;
+    for(int v=0;v<n;++v){
+     if(dist[i][v]!=INF){
+      L[v]=std::max(L[v],lo[i]+1-dist[i][v]);
+      badL|=hi[v]>=0&&L[v]>hi[v];
+      moreL|=v!=i&&L[v]!=lo[v];
+     }
+     if(dist[v][i]!=INF){
+      int t=lo[i]+dist[v][i];
+      if(H[v]<0||t<H[v])H[v]=t;
+      badH|=H[v]<lo[v];
+      moreH|=v!=i&&H[v]!=hi[v];
+     }
+    }
+    if(badL){again=set(i,lo[i],true,8,1);continue;}
+    if(badH){again=set(i,lo[i]+1,false,8,0);continue;}
+    if(!moreL&&!moreH)continue;
+    std::pair<Z,J> low,high;
+    if(moreL)low=evaluate(L,n);
+    if(moreH)high=evaluate(H,n-1);
+    for(int t=0;t<int(phases.size())&&!again;++t){
+     auto [k,B,want]=phases[t];
+     if(i>=k||(want?!moreL:!moreH))continue;
+     auto& a=want?low:high;
+     if(want?a.second[k]<B*a.first:a.second[k]>=B*a.first)
+      again=set(i,lo[i]+int(!want),want,8,t);
     }
    }
    if(again)continue;
@@ -293,7 +344,8 @@ int main(int argc,char**argv){
  E z;z.budget=argc>1?std::stoi(argv[1]):100000;
  z.margin=argc>2?std::stoi(argv[2]):0;
  z.checkpoint=argc>3&&std::string(argv[3])=="checkpoint";
- z.affine_mode=argc>3&&std::string(argv[3])=="rise-affine";
+ z.offset_mode=argc>3&&std::string(argv[3])=="rise-offset";
+ z.affine_mode=z.offset_mode||(argc>3&&std::string(argv[3])=="rise-affine");
  z.ordered_phase=z.affine_mode||(argc>3&&std::string(argv[3])=="rise-sym");
  z.rise_coupled=z.ordered_phase||(argc>3&&(std::string(argv[3])=="rise-coupled"||std::string(argv[3])=="rise-checkpoint"));
  z.checkpoint=z.checkpoint||(argc>3&&std::string(argv[3])=="rise-checkpoint");

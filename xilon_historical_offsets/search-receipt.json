@@ -1,0 +1,12 @@
+{
+  "search": {
+    "refined": {
+      "closed": 38,
+      "node_budget": 67
+    },
+    "root": {
+      "closed": 20,
+      "node_budget": 35
+    }
+  }
+}

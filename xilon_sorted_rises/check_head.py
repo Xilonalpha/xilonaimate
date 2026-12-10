@@ -194,7 +194,7 @@ def chronological_upper_sign(new,old,lo,hi):
 def inferred_affine(D):
     if len(D)<2:raise ValueError('missing affine premise')
     (c,d),(v,e)=D[-2:]
-    if d not in (0,1) or e!=-d or len(c)!=len(v) or any(a!=-b for a,b in zip(c,v)):
+    if type(d) is not int or not 0<=d<=3 or e!=-d or len(c)!=len(v) or any(a!=-b for a,b in zip(c,v)):
         raise ValueError('missing affine equality')
     nz=[(i,x) for i,x in enumerate(c) if x]
     if len(nz)!=2 or nz[0][1]!=-1 or nz[1][1]!=1:
@@ -253,6 +253,29 @@ def coupled_prefix(graph,j,start,lo,hi,P,strong_final=False,rise=False,relation=
     return w
 
 
+@lru_cache(maxsize=256)
+def difference_paths(D,n):
+    """Shortest implied offsets, independently by n Bellman-Ford passes."""
+    arcs=[]
+    for row,rhs in D:
+        nz=[(i,c) for i,c in enumerate(row) if c]
+        if len(nz)==2 and {c for i,c in nz}=={-1,1}:
+            a=next(i for i,c in nz if c==1);b=next(i for i,c in nz if c==-1)
+            arcs.append((a,b,rhs))
+    out=[]
+    for i in range(n):
+        X=[None]*n;X[i]=0;changed=False
+        for _ in range(n):
+            changed=False
+            for a,b,w in arcs:
+                if X[a] is not None and (X[b] is None or X[a]+w<X[b]):
+                    X[b]=X[a]+w;changed=True
+            if not changed:break
+        if changed:return None
+        out.append(tuple(X))
+    return tuple(out)
+
+
 def check(graph,j,start,proof,raw=None,strong_final=False,threshold=None,frontier=None):
     n=len(graph); T=(1<<(n-2)) if threshold is None else threshold
     D=domain(graph,j,start) if raw is None else raw
@@ -290,6 +313,26 @@ def check(graph,j,start,proof,raw=None,strong_final=False,threshold=None,frontie
                     for t in range(start,i+1):ch[t]=z-1 if ch[t] is None else min(ch[t],z-1)
                 s=compare(graph,node,ch,h)
                 if (s>=0 if req else s<0):raise ValueError('bad sorted phase cutoff')
+            elif typ==8:
+                node,h,req=phase[k]
+                if bool(high)!=req:raise ValueError('bad offset phase polarity')
+                A=difference_paths(tuple(D),n)
+                if A is not None:
+                    pt=(lo if req else hi)[:]
+                    bad=False
+                    for v in range(n):
+                        gap=A[i][v] if req else A[v][i]
+                        if gap is None:continue
+                        if req:
+                            pt[v]=max(lo[v],z+1-gap)
+                            bad |= hi[v] is not None and pt[v]>hi[v]
+                        else:
+                            cand=z-1+gap
+                            pt[v]=cand if hi[v] is None else min(hi[v],cand)
+                            bad |= pt[v]<lo[v]
+                    if not bad:
+                        v=compare(graph,node,pt,h)
+                        if (v>=0 if req else v<0):raise ValueError('invalid offset phase cutoff')
             elif typ==6:
                 node,h,req=phase[k]
                 if bool(high)!=req:raise ValueError('bad ordered phase polarity')
@@ -328,6 +371,8 @@ def check(graph,j,start,proof,raw=None,strong_final=False,threshold=None,frontie
         elif tag=='row':
             r,b=D[leaf[1]];x=dot_except(r,lo,hi)
             good=x is not None and x>b
+        elif tag=='diff-cycle':
+            good=difference_paths(tuple(D),n) is None
         elif tag=='phase':
             x,h,req=phase[leaf[1]]
             v=compare(graph,x,lo if req else hi,h)

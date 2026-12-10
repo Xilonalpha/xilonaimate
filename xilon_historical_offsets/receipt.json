@@ -1,0 +1,36 @@
+{
+  "archives": [
+    "6a98495138658a4a05955bd5f9f07a04fa34508beb48f1710573021d60dc8542",
+    "1459545243668f5e012d72e7124a3cd599ad2d6de8f50e3c87e5f749f9c9517f",
+    "1c6dc4e89be118b0849aa0b3d3f43b45b90d477025910367c9f7c6b9f0fbbc10",
+    "89481ed94ad5765c45cd3e82f596053b70ce6f5fa3e7250c91e386b6ee91bd23",
+    "77208f9ea9a2848220a22dd471736ab9a3711acacbffb1a8c9849d8d01d416eb",
+    "6d492252187773c7fef12f81573c1bddd4de64577c2e0d686a77171980fec50c",
+    "e8803b02edabcdbc362edb25473b75a09ac2d9d2a0e85e888abd9dc57588d9a3",
+    "863c2547d244581e470c98b6e5c9b0a8f8933e970f370308ecd1956cde05bbd7"
+  ],
+  "certified": 12,
+  "initial": 30,
+  "new_ids_sha256": "2ef47fda74d4106380dc0d732a1fd376df8c670d2828ab32980659d4f129c216",
+  "node_types": {
+    "carry": 214,
+    "chron": 26970,
+    "phase": 119028,
+    "rel-prefix": 142605,
+    "rise-extra": 264,
+    "rise-prefix": 115681,
+    "split": 404704
+  },
+  "nodes": 809466,
+  "parent_cells_closed": 21,
+  "parent_cells_remaining": 34,
+  "prior_cells_open": 55,
+  "proofs": 58,
+  "remaining": 18,
+  "remaining_by_open_cells": {
+    "1": 2,
+    "2": 16
+  },
+  "remaining_ids_sha256": "59340085913de00e537504628836476cf64a2b1feabd78d66944c6fcd0d379c2",
+  "schema": "xilon.30.offsets.v1"
+}
