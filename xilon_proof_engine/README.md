@@ -157,3 +157,12 @@ verifier.
   reconstructs the omitted scope without modifying the original inventory.
 - [Second-rise prefix transfers](../xilon_sorted_rises/FAMILY-HEADS.md)
   eliminate whole families of omitted continuations with checked proofs.
+
+## Historical source recovery
+
+The [historical archive audit](../xilon_archive_reaudit/README.md)
+binds the recovered Git snapshot and member manifests. Its two exact
+integration tracks are the [mixed quotient](../xilon_archive_reaudit_methods/README.md)
+for omitted configurations and the [historical-removal replay](../xilon_archive_reaudit_db/README.md).
+They maintain separate counts from the active case register and give
+no credit to the external conditional ledger.

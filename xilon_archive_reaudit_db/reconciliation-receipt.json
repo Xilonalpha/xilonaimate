@@ -1,0 +1,528 @@
+{
+  "archive_paths": 31,
+  "archive_status_union": {
+    "conditional_ids_sha256": "9c47e3759d56b552eec61bb736eeab3db7f75df68245b5c56e978cb805b53712",
+    "conditional_overlap_active": 2,
+    "conditional_overlap_historical": 0,
+    "conditional_status_claims": 799,
+    "independent_ids_sha256": "e7259bec38fec5b26be4cea8638d9c27fb52b00ffbe5706d75e087042839c08e",
+    "independent_outside_latest_statuses": 0,
+    "independent_overlap_active": 0,
+    "independent_overlap_historical": 0,
+    "independent_status_claims": 10354,
+    "only_conditional_active_ids": [
+      "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,4],[6,5],[8,7],[9,9],[10,10]]:6",
+      "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,6],[8,7],[10,9]]:8"
+    ],
+    "priority_recertified_ids": [
+      "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,5],[7,6],[9,8],[10,10]]:7"
+    ]
+  },
+  "archives": {
+    "20785dd38c3c8c7a13e26fa668e67d7460887c08": {
+      "members": 27,
+      "paths": [
+        "artifacts/XILONAI_clasificare_doua_adunari_mixte.zip"
+      ],
+      "sha256": "e90d09c373d257ff074b00103011d3e848bb1725cfa4875f53fcc34e874861d9"
+    },
+    "25771fe95b565dd64fb97cc35b1979133dd77e52": {
+      "members": 10,
+      "paths": [
+        "artifacts/XILONAI_134_excluderi_transport_si_normalizare.zip"
+      ],
+      "sha256": "4ccd45a83d89b2b7f79d45f56b5116c0bde506cadaa6217c863b7983d56457ac"
+    },
+    "265dbe1805966aaded1ede0c8eb10c393a372eb9": {
+      "members": 47,
+      "paths": [
+        "XILONAI_serie_3_4_noduri_mixte.zip",
+        "artifacts/XILONAI_serie_3_4_noduri_mixte.zip"
+      ],
+      "sha256": "1645da8fc5191c875871d7e530085181d185b25561452fcd727645dedab9b411"
+    },
+    "3a13613588008b3764da6eccdee7840e2de62953": {
+      "members": 339,
+      "paths": [
+        "artifacts/XILONAI_niveluri_comune_2700_verificat.zip"
+      ],
+      "sha256": "2e08833a3ff6fce7ac9eb2e507ac13a509b41c2d0a078f43dd9e96cf96cee7b5"
+    },
+    "4b27c7cb471bae7395bc99157f3615561d5e55e2": {
+      "members": 1714,
+      "paths": [
+        "XILONAI_inventar_30639.zip",
+        "artifacts/XILONAI_inventar_30639.zip"
+      ],
+      "sha256": "4dcdd3ad3b259a16517d63d370aaf07dc29e9199441eab67bca34041a57cd64b"
+    },
+    "5167ac8fd4c8ba9d88360e853dd5d477222c9544": {
+      "members": 25,
+      "paths": [
+        "artifacts/XILONAI_intrari_reproducere.zip"
+      ],
+      "sha256": "76f727666721879ac182846b7aa0ed7b71bed3565e15bed405af5f76f2636e68"
+    },
+    "53b9b2873a371ec5f5bd4ac9d81540dc6fc5e9e5": {
+      "members": 190,
+      "paths": [
+        "artifacts/XILONAI_filtru_10500.zip"
+      ],
+      "sha256": "cc25abdc661729699a019fa38e17b0c617400eec49968942b11663573398d88c"
+    },
+    "6ff845df1d75dc8ce997ad92ac92f20d8443b561": {
+      "members": 361,
+      "paths": [
+        "XILONAI_arhiva_recuperata_662.zip"
+      ],
+      "sha256": "9038c412f38a587eae4b139960e0fd0c1b53a0f614ce0a62eaab831525eddcaa"
+    },
+    "70d09f2d0563a464cea311d3f807aa55f78a5f52": {
+      "members": 11,
+      "paths": [
+        "artifacts/XILONAI_153_excluderi_lot_trinom_inchis.zip"
+      ],
+      "sha256": "c65ddeca6e2377ebfa341c74a691da51a2a90e322381f104995108945a4a61bf"
+    },
+    "83d41061f1d5c9638cbf167bac209c4c3e1e7f4f": {
+      "members": 3,
+      "paths": [
+        "XILONAI_manuscript_v1_sources.zip"
+      ],
+      "sha256": "49eeb3c7a271d328dd5ba8d146a5609b8e9b1cd549c0b15a9495ec27eb94520c"
+    },
+    "87fb077e1d8aed9b5d09b6faed55765c15ab7eb6": {
+      "members": 49,
+      "paths": [
+        "XILONAI_5430_excluderi_noi.zip",
+        "artifacts/XILONAI_5430_excluderi_noi.zip"
+      ],
+      "sha256": "4be9f39218ff8f3eae3ea3ad1aea59639b02fde97198d23efcad5d6415abad6c"
+    },
+    "99cb8fd6ceb72b765672bdf4155b4dee77b4078d": {
+      "members": 20,
+      "paths": [
+        "XILONAI_530_un_nod_mixt_inchise.zip",
+        "artifacts/XILONAI_530_un_nod_mixt_inchise.zip"
+      ],
+      "sha256": "5e1923bf1bcae245d35482bb927c858dce7a7b580fc66dced2d3f274e231ec6b"
+    },
+    "aeeca5eb2d48b192408a6d38ade33f161201037a": {
+      "members": 10,
+      "paths": [
+        "XILONAI_183_excluderi_stramos_comun.zip",
+        "artifacts/XILONAI_183_excluderi_stramos_comun.zip"
+      ],
+      "sha256": "1e2229b665dbf8259beef785b0215b957049170ebee4fd503f502fee9a61f9d6"
+    },
+    "b614005df2f3e76bb6a365102791c80dcc88b91d": {
+      "members": 10,
+      "paths": [
+        "artifacts/XILONAI_90_excluderi_ramura_locala.zip"
+      ],
+      "sha256": "98698dba7d7de7987506db51db930a3003f0fd6312ef6d48cebb6e8975e4c0ba"
+    },
+    "b73b67b17e90936e49fd868eba3ff607be3694ad": {
+      "members": 296,
+      "paths": [
+        "XILONAI_arhiva_630.zip"
+      ],
+      "sha256": "c52e63485bd7a2b8452ec69c29a2820530d5981b26db9da962e15a2095f2bb58"
+    },
+    "b753826857760bdc8524d2138b3cfc59fd4e30dc": {
+      "members": 9,
+      "paths": [
+        "artifacts/XILONAI_37_excluderi_bloc_pur_lung.zip"
+      ],
+      "sha256": "310b4c6bba730daf02a8bde9f72f68791ead9bb748fcca335781de99aaaebcbf"
+    },
+    "cf67b89c5ec86290c20a1f8bacd7eeb59cf0b8c5": {
+      "members": 268,
+      "paths": [
+        "artifacts/XILONAI_niveluri_comune_2400.zip"
+      ],
+      "sha256": "25c4aaf8ae2ff552076aa84616892471015db1ca06bc6c8829557ccd2e873265"
+    },
+    "d2009d65672d485872b6338d8fb84506e00afc56": {
+      "members": 243,
+      "paths": [
+        "XILONAI_dovada_binomiala.zip",
+        "artifacts/XILONAI_dovada_binomiala.zip"
+      ],
+      "sha256": "cfb78a21e2522799354a6f81be6f64e8e20b90f82f600ac6b68385a83987c9e9"
+    },
+    "d2bcca401f00649fcdc79c6f4575c20f6c781288": {
+      "members": 11,
+      "paths": [
+        "artifacts/XILONAI_328_excluderi_revenire_la_radacina.zip"
+      ],
+      "sha256": "465ccea5869f91e918d097c724c94d9f4b2adeffa95f705a929bd9080f53368f"
+    },
+    "e0cc115b7b8e00580780895c5bf4b52f5564d824": {
+      "members": 13,
+      "paths": [
+        "artifacts/XILONAI_34_excluderi_transport_local.zip"
+      ],
+      "sha256": "ec6e7c4422a486dbada5e1ba991b78a74592ed3d3e9571ccf815a8f5fe7344de"
+    },
+    "e58fbd2652b3dac4a2e69a53e18b97279b31b864": {
+      "members": 5,
+      "paths": [
+        "artifacts/XILONAI_audit_control_522.zip"
+      ],
+      "sha256": "f6b5d53027c0c39c818524b2341649303c7c3423700e5b7d093d2431c5b9a993"
+    },
+    "fb4d598d1d8c6d342bc494952682928af562a3d8": {
+      "members": 666,
+      "paths": [
+        "artifacts/XILONAI_niveluri_comune_5100.zip"
+      ],
+      "sha256": "906cb2807ba7522ba8e77c4a1e27f38bfd35881f6ed7b232f73595da8a13181f"
+    },
+    "febf5eac9849442211b625709089071cbe062931": {
+      "members": 4,
+      "paths": [
+        "artifacts/XILONAI_filtru_prefix6.zip"
+      ],
+      "sha256": "cbb208998869bbd8655c117bb26f634cadd99a815f034fb69293c81049a97e24"
+    },
+    "ff4191cd07d802cbedd1e8bd9afbb1392267667b": {
+      "members": 31,
+      "paths": [
+        "XILONAI_un_nod_mixt.zip",
+        "artifacts/XILONAI_un_nod_mixt.zip"
+      ],
+      "sha256": "62e1d32b3693527e472d0f290e8e637467a8db0b9393fbc14e0dff8633129899"
+    }
+  },
+  "csv_registries": {
+    "20785dd38c3c8c7a13e26fa668e67d7460887c08:xilon_norm/registru.csv": {
+      "rows": 30639,
+      "sha256": "4e848251e2e1d4098785167ad516911cf225a4c78b09f98645757abdab54444b",
+      "statuses": {
+        "EXCLUS": 9702,
+        "EXCLUS_CU_CLIFT": 463,
+        "NEELIMINAT": 20474
+      }
+    },
+    "25771fe95b565dd64fb97cc35b1979133dd77e52:xilon_outer/registru.csv": {
+      "rows": 30639,
+      "sha256": "54395954a5efdbf39a7d95d54503057804acf3a150a41beb200fb396bb6826c1",
+      "statuses": {
+        "EXCLUS": 10164,
+        "EXCLUS_CU_CLIFT": 463,
+        "NEELIMINAT": 20012
+      }
+    },
+    "265dbe1805966aaded1ede0c8eb10c393a372eb9:xilon_multiserial/registru.csv": {
+      "rows": 30639,
+      "sha256": "8cf1bebfdc9ea3ee91c00c3b83487991933fce56a3063c18c22a9e7df084ff42",
+      "statuses": {
+        "EXCLUS": 9243,
+        "EXCLUS_CU_CLIFT": 485,
+        "NEELIMINAT": 20911
+      }
+    },
+    "4b27c7cb471bae7395bc99157f3615561d5e55e2:xilon_scan30639/scan_data/inventar.csv": {
+      "rows": 30639,
+      "sha256": "b23e3efe140a2ec0902827f6849964a44ba3cc58c0f0b86d82d5a3e535d6de40",
+      "statuses": {
+        "EXCLUS": 961,
+        "NEELIMINAT": 29678
+      }
+    },
+    "53b9b2873a371ec5f5bd4ac9d81540dc6fc5e9e5:xilon_scan7200b/registru_excluderi_noi.csv": {
+      "rows": 82,
+      "sha256": "ab50499116b650fc8bd2d10a746edaeb244886e381f15b0af12e20281150433b",
+      "statuses": {
+        "(delta only)": 82
+      }
+    },
+    "70d09f2d0563a464cea311d3f807aa55f78a5f52:xilon_exactcarry/registru.csv": {
+      "rows": 30639,
+      "sha256": "2c0632dece37024e8fcac239ba1cffa5311fd854b3333029e6bf2fe667e3757f",
+      "statuses": {
+        "EXCLUS": 10317,
+        "EXCLUS_CU_CLIFT": 463,
+        "NEELIMINAT": 19859
+      }
+    },
+    "87fb077e1d8aed9b5d09b6faed55765c15ab7eb6:xilon_twofork/registru.csv": {
+      "rows": 30639,
+      "sha256": "2a37e40cb70d810138684206f0104259ac435a8b3ec1d423bc965343e1e44423",
+      "statuses": {
+        "EXCLUS": 7817,
+        "EXCLUS_CU_CLIFT": 510,
+        "NEELIMINAT": 22312
+      }
+    },
+    "99cb8fd6ceb72b765672bdf4155b4dee77b4078d:xilon_onearm/registru.csv": {
+      "rows": 30639,
+      "sha256": "fd0e55f2341303b15af3f7d172963b7b9fa1c82d724e654498cdc5043d51e1c7",
+      "statuses": {
+        "EXCLUS": 2387,
+        "EXCLUS_CU_CLIFT": 799,
+        "NEELIMINAT": 27453
+      }
+    },
+    "aeeca5eb2d48b192408a6d38ade33f161201037a:xilon_dominator/registru.csv": {
+      "rows": 30639,
+      "sha256": "828afb9562ca6ef4b3df01f3032d8cae837b7304128d5d815b3f7f139c0bbc37",
+      "statuses": {
+        "EXCLUS": 9426,
+        "EXCLUS_CU_CLIFT": 485,
+        "NEELIMINAT": 20728
+      }
+    },
+    "b614005df2f3e76bb6a365102791c80dcc88b91d:xilon_armcut/registru.csv": {
+      "rows": 30639,
+      "sha256": "a4a1601da612b4d495af7891d612081e5a98d80dd3124bd30a97501864f333e1",
+      "statuses": {
+        "EXCLUS": 9516,
+        "EXCLUS_CU_CLIFT": 480,
+        "NEELIMINAT": 20643
+      }
+    },
+    "b753826857760bdc8524d2138b3cfc59fd4e30dc:xilon_extendcarry/registru.csv": {
+      "rows": 30639,
+      "sha256": "438c398b23faf00d93776460ef2c2e25ec6028e88f6529db31239e65999056a0",
+      "statuses": {
+        "EXCLUS": 10354,
+        "EXCLUS_CU_CLIFT": 463,
+        "NEELIMINAT": 19822
+      }
+    },
+    "d2009d65672d485872b6338d8fb84506e00afc56:xilon_scan30639b/registru.csv": {
+      "rows": 30639,
+      "sha256": "4d157481bb50fe57a7eea9d1101880d499ada15e6592cc095956f8fe7486f300",
+      "statuses": {
+        "EXCLUS": 1929,
+        "EXCLUS_CU_CLIFT": 799,
+        "NEELIMINAT": 27911
+      }
+    },
+    "d2bcca401f00649fcdc79c6f4575c20f6c781288:xilon_bypass/registru.csv": {
+      "rows": 30639,
+      "sha256": "e69e0ebda9b6c7ec0ae63013b0562aea787b53fd49443c8a6310027b0ef8810a",
+      "statuses": {
+        "EXCLUS": 10030,
+        "EXCLUS_CU_CLIFT": 463,
+        "NEELIMINAT": 20146
+      }
+    },
+    "e0cc115b7b8e00580780895c5bf4b52f5564d824:xilon_trim_local/registru.csv": {
+      "rows": 30639,
+      "sha256": "50397a5f77bd3877abf7d0b6556014d17872fb9a420667e3c6c56fcaeea7ab1e",
+      "statuses": {
+        "EXCLUS": 9550,
+        "EXCLUS_CU_CLIFT": 478,
+        "NEELIMINAT": 20611
+      }
+    },
+    "ff4191cd07d802cbedd1e8bd9afbb1392267667b:xilon_onefork/registru.csv": {
+      "rows": 30639,
+      "sha256": "c3b9d5db488cdbcee951e1a7e9df7d04a4eeb4d5650fe49001ee3e4f6af8c8fe",
+      "statuses": {
+        "EXCLUS": 2214,
+        "EXCLUS_CU_CLIFT": 799,
+        "NEELIMINAT": 27626
+      }
+    }
+  },
+  "currents": {
+    "active_after_priority": 73,
+    "historical_removals": 8559,
+    "latest_conditional_statuses": 8,
+    "latest_independent_statuses": 28191,
+    "omitted_original_exact_phase_ids": 135359,
+    "omitted_original_manifest_sha256": "9abb69f7469e95b8af6363f90acb8421a8de45cf8027c462b78fbe4f941c5931",
+    "omitted_terminal_ids_disjoint_from_database": 25797,
+    "refined_config_ids": 30639
+  },
+  "database": {
+    "config_counts_by_phase_label": {
+      "1": 546,
+      "2": 1095,
+      "3": 2160,
+      "4": 3741,
+      "5": 5451,
+      "6": 6907,
+      "7": 7377,
+      "8": 6823,
+      "9": 5098
+    },
+    "config_ids": 39198,
+    "formal_weights_recomputed": 39198,
+    "graph_rows": 12194,
+    "integrity_check": "ok",
+    "raw_minus_refined_ids_sha256": "fe083fcd91e616ec107b01a0ae2e7265d3c014c19ccab751a02b630af0079d31",
+    "sha256": "fab3569d91067f4bceaf6b08d5b6e31e7996bbd89c7e0a5cfbed350784acd6ba",
+    "sqlite_members": [
+      "5167ac8fd4c8ba9d88360e853dd5d477222c9544:xilon411/checkpoint410.sqlite",
+      "6ff845df1d75dc8ce997ad92ac92f20d8443b561:XILONAI/xilon411/checkpoint410.sqlite",
+      "b73b67b17e90936e49fd868eba3ff607be3694ad:XILONAI/xilon411/checkpoint410.sqlite"
+    ]
+  },
+  "ledgers": {
+    "20785dd38c3c8c7a13e26fa668e67d7460887c08:xilon_norm/ledger.json": {
+      "claim_active_overlap": 0,
+      "conditional_active_overlap": 2,
+      "conditional_only_status_claims": 463,
+      "independent_status_claims": 9702,
+      "recent_ids_length": 152,
+      "sha256": "b5ee67021ceb1544bc8fe6c7a4081c83495d13f4291107f011efee13c75ae1b5"
+    },
+    "25771fe95b565dd64fb97cc35b1979133dd77e52:xilon_outer/ledger.json": {
+      "claim_active_overlap": 0,
+      "conditional_active_overlap": 2,
+      "conditional_only_status_claims": 463,
+      "independent_status_claims": 10164,
+      "recent_ids_length": 328,
+      "sha256": "a680e32b54d3f10ad79f8288a62a656b7fde3cc056ebd702876c1d5ca6ec878e"
+    },
+    "265dbe1805966aaded1ede0c8eb10c393a372eb9:xilon_multiserial/ledger.json": {
+      "claim_active_overlap": 0,
+      "conditional_active_overlap": 2,
+      "conditional_only_status_claims": 485,
+      "independent_status_claims": 9243,
+      "recent_ids_length": 1426,
+      "sha256": "69aaafec284c096264256b77524d4aee9239aee4171ba7fddf5fd503484e9c43"
+    },
+    "4b27c7cb471bae7395bc99157f3615561d5e55e2:xilon_scan30639/scan_data/ledger.json": {
+      "claim_active_overlap": 0,
+      "conditional_active_overlap": 0,
+      "conditional_only_status_claims": 0,
+      "independent_status_claims": 961,
+      "recent_ids_length": 513,
+      "sha256": "b79e0badcc3da0f2b2ccc1e5d78e08c119a06001097e5b93323caa0babf75d9d"
+    },
+    "4b27c7cb471bae7395bc99157f3615561d5e55e2:xilon_scan5100/scan_data/ledger.json": {
+      "claim_active_overlap": 0,
+      "conditional_active_overlap": 0,
+      "conditional_only_status_claims": 0,
+      "independent_status_claims": 448,
+      "recent_ids_length": 0,
+      "sha256": "70f4fa025e43a91332e8c78b21e4a52aa4fa17caa1c8f9e4a1a5e4b99dfef51f"
+    },
+    "53b9b2873a371ec5f5bd4ac9d81540dc6fc5e9e5:xilon_scan7200b/ledger.json": {
+      "claim_active_overlap": 0,
+      "conditional_active_overlap": 0,
+      "conditional_only_status_claims": 0,
+      "independent_status_claims": 1043,
+      "recent_ids_length": 82,
+      "sha256": "3213217fbca66d6069dc6c00f2bb11013a91604905348b485df25b84aec0786e"
+    },
+    "70d09f2d0563a464cea311d3f807aa55f78a5f52:xilon_exactcarry/ledger.json": {
+      "claim_active_overlap": 0,
+      "conditional_active_overlap": 2,
+      "conditional_only_status_claims": 463,
+      "independent_status_claims": 10317,
+      "recent_ids_length": 328,
+      "sha256": "ca0fa942b7881ddabfc360cd78f63b12ef7cad9bf275e548e49e4fbf1a8a677b"
+    },
+    "87fb077e1d8aed9b5d09b6faed55765c15ab7eb6:xilon_twofork/ledger.json": {
+      "claim_active_overlap": 0,
+      "conditional_active_overlap": 2,
+      "conditional_only_status_claims": 510,
+      "independent_status_claims": 7817,
+      "recent_ids_length": 5430,
+      "sha256": "4e66f441d8b987813629cd763a43d857a34b1e0ca5764e90ada259e365f98c3a"
+    },
+    "99cb8fd6ceb72b765672bdf4155b4dee77b4078d:xilon_onearm/ledger.json": {
+      "claim_active_overlap": 0,
+      "conditional_active_overlap": 2,
+      "conditional_only_status_claims": 799,
+      "independent_status_claims": 2387,
+      "recent_ids_length": 173,
+      "sha256": "9a47747ac3afbb32abb2d1511271455da52782608b6201cf54187cf6acb83bc7"
+    },
+    "aeeca5eb2d48b192408a6d38ade33f161201037a:xilon_dominator/ledger.json": {
+      "claim_active_overlap": 0,
+      "conditional_active_overlap": 2,
+      "conditional_only_status_claims": 485,
+      "independent_status_claims": 9426,
+      "recent_ids_length": 183,
+      "sha256": "8c8329c9b645c6e12344db280c167dfca5e56232bcabd5b22d347b1dbb2ed3d5"
+    },
+    "b614005df2f3e76bb6a365102791c80dcc88b91d:xilon_armcut/ledger.json": {
+      "claim_active_overlap": 0,
+      "conditional_active_overlap": 2,
+      "conditional_only_status_claims": 480,
+      "independent_status_claims": 9516,
+      "recent_ids_length": 90,
+      "sha256": "77456946b4033a92117e2c1cc2bdb0333d9cb2f3176b2e0ef5eb21cb94a59a77"
+    },
+    "b753826857760bdc8524d2138b3cfc59fd4e30dc:xilon_extendcarry/ledger.json": {
+      "claim_active_overlap": 0,
+      "conditional_active_overlap": 2,
+      "conditional_only_status_claims": 463,
+      "independent_status_claims": 10354,
+      "recent_ids_length": 328,
+      "sha256": "20cada8498aaafd988f082dc9bec045b3b09ee5bc2618ba05db7fa44289cf9c9"
+    },
+    "d2009d65672d485872b6338d8fb84506e00afc56:xilon_scan30639b/ledger.json": {
+      "claim_active_overlap": 0,
+      "conditional_active_overlap": 2,
+      "conditional_only_status_claims": 799,
+      "independent_status_claims": 1929,
+      "recent_ids_length": 886,
+      "sha256": "ebeb96410b308b88846f069f99efc2122025dc4c8ff690c03934722cd824d925"
+    },
+    "d2bcca401f00649fcdc79c6f4575c20f6c781288:xilon_bypass/ledger.json": {
+      "claim_active_overlap": 0,
+      "conditional_active_overlap": 2,
+      "conditional_only_status_claims": 463,
+      "independent_status_claims": 10030,
+      "recent_ids_length": 328,
+      "sha256": "d922d9f39bf626eeff4e8b2a18217212c45df58ed47257313ea762f122d51aad"
+    },
+    "e0cc115b7b8e00580780895c5bf4b52f5564d824:xilon_trim_local/ledger.json": {
+      "claim_active_overlap": 0,
+      "conditional_active_overlap": 2,
+      "conditional_only_status_claims": 478,
+      "independent_status_claims": 9550,
+      "recent_ids_length": 34,
+      "sha256": "8ebd808a0d25e8d820cf49d21cb43d83e0cdef12d704f0f7d9d98cd4f7bae8ff"
+    },
+    "fb4d598d1d8c6d342bc494952682928af562a3d8:xilon_scan5100/scan_data/ledger.json": {
+      "claim_active_overlap": 0,
+      "conditional_active_overlap": 0,
+      "conditional_only_status_claims": 0,
+      "independent_status_claims": 448,
+      "recent_ids_length": 0,
+      "sha256": "70f4fa025e43a91332e8c78b21e4a52aa4fa17caa1c8f9e4a1a5e4b99dfef51f"
+    },
+    "ff4191cd07d802cbedd1e8bd9afbb1392267667b:xilon_onefork/ledger.json": {
+      "claim_active_overlap": 0,
+      "conditional_active_overlap": 2,
+      "conditional_only_status_claims": 799,
+      "independent_status_claims": 2214,
+      "recent_ids_length": 285,
+      "sha256": "00290c478cd89300ff7c8f9434970fac0f0dbac7bea4514915a3d0fce0945bef"
+    }
+  },
+  "matched_full_registry_ledger_pairs": 14,
+  "repository_pin": "06806216187688fe259ccb5cb3109a50bddd9d1c",
+  "repository_tree_sha1": "36fd7d9c4e3c8cec0a3ea3afebdfb598920e38d9",
+  "schema": "xilon.archive.database-reconciliation.v1",
+  "scope": "status inventory only; no certificate imported or new closure credited",
+  "stale_delta_snapshots": [
+    {
+      "declared": 134,
+      "ids": 328,
+      "member": "25771fe95b565dd64fb97cc35b1979133dd77e52:xilon_outer/ledger.json"
+    },
+    {
+      "declared": 153,
+      "ids": 328,
+      "member": "70d09f2d0563a464cea311d3f807aa55f78a5f52:xilon_exactcarry/ledger.json"
+    },
+    {
+      "declared": 37,
+      "ids": 328,
+      "member": "b753826857760bdc8524d2138b3cfc59fd4e30dc:xilon_extendcarry/ledger.json"
+    }
+  ],
+  "unique_zip_blobs": 24,
+  "zip_members": 4362
+}

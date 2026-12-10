@@ -1,14 +1,26 @@
 """Generate and independently verify second-rise prefix family proofs."""
 import argparse
 from collections import Counter
+from functools import lru_cache
 import hashlib
 import json
 import lzma
 from pathlib import Path
 import subprocess
+import sys
 from check_head import check
 from mass import head_line,ROOT
 from binomial_quotient import checked_cap
+
+
+@lru_cache(maxsize=1)
+def mixed_checker():
+    sys.path.insert(0,str(ROOT/'xilon_archive_reaudit_methods'))
+    try:
+        from mixed_quotient import checked_cap as check_mixed
+        return check_mixed
+    finally:
+        sys.path.pop(0)
 
 
 def inventory(path):
@@ -84,11 +96,14 @@ def verify(a,M,manifest_sha):
             g=tuple(map(tuple,q['head']));j=q['first'];key=g,j
             if (key in seen or key not in M or M[key]!=q['multiplicity']):
                 raise ValueError('wrong proof scope')
-            if q['status']=='binomial':
-                cap=checked_cap(g,j)
+            if q['status'] in ('binomial','mixed_quotient'):
+                if q['status']=='mixed_quotient':
+                    cap=mixed_checker()(g,j)
+                else:
+                    cap=checked_cap(g,j)
                 if type(q['cap']) is not int or q['cap']!=cap or not 0<=cap<=1<<(len(g)-2):
                     raise ValueError('incorrect binomial quotient bound')
-                v={'binomial_quotient':1}
+                v={('binomial_quotient' if q['status']=='binomial' else 'mixed_quotient'):1}
             elif q['status']=='closed' and len(g)<11:
                 v=check(g,j,len(g),q['proof'],raw=domain(g,q.get('profile','relaxed'),j))
                 if sum(v.values())!=q['nodes']:raise ValueError('wrong proof size')

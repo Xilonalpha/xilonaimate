@@ -1,0 +1,11 @@
+{
+  "controls_with_collision": 39832,
+  "finite_controls": 84006,
+  "graph_classes": 7,
+  "graphs": 102,
+  "input_sha256": {
+    "xilon646.json": "bd781ea66ec0cee32f7388afca2cbec05802d7a5973050340dbc26dbdf19cc7b",
+    "xilon649.json": "a3909f8299eb29a18068a2d4586a0061034f0cbe8b6a9312d17ec8ddc5f347e9"
+  },
+  "verified_new_exclusions": 0
+}

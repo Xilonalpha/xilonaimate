@@ -1,0 +1,18 @@
+{
+  "archive_sha256": "4b0b62165f4d1621cd314b004d3f461a821234e2b36c053e8dd755bffc2f587c",
+  "db_sha256": "fab3569d91067f4bceaf6b08d5b6e31e7996bbd89c7e0a5cfbed350784acd6ba",
+  "mixed_receipt_sha256": "a2e45b1f08ddb8d096f16422ff1fb8cfb0b5849e6a67f9655ba6f408a780cc2b",
+  "new_ids_sha256": "dab032b43f6cd423cd01b024972b42242e5bd1db5598aaea5ce614b5215bd0b0",
+  "new_independent_recertifications": 1724,
+  "node_types": {
+    "carry": 2272,
+    "phase": 803,
+    "prefix": 15454,
+    "split": 16805
+  },
+  "previously_unverified": 2307,
+  "remaining_historical_removals_to_recertify": 583,
+  "replayed_nodes": 35334,
+  "schema": "xilon.historical-removal.terminal-heads.v1",
+  "scope": "historical removals only; direct exact bound at second rise, operation 11"
+}

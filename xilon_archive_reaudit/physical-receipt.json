@@ -1,0 +1,248 @@
+{
+  "archives": [
+    {
+      "bytes": 409667,
+      "git_blob": "20785dd38c3c8c7a13e26fa668e67d7460887c08",
+      "members": 27,
+      "paths": [
+        "artifacts/XILONAI_clasificare_doua_adunari_mixte.zip"
+      ],
+      "sha256": "e90d09c373d257ff074b00103011d3e848bb1725cfa4875f53fcc34e874861d9"
+    },
+    {
+      "bytes": 229805,
+      "git_blob": "25771fe95b565dd64fb97cc35b1979133dd77e52",
+      "members": 10,
+      "paths": [
+        "artifacts/XILONAI_134_excluderi_transport_si_normalizare.zip"
+      ],
+      "sha256": "4ccd45a83d89b2b7f79d45f56b5116c0bde506cadaa6217c863b7983d56457ac"
+    },
+    {
+      "bytes": 681226,
+      "git_blob": "265dbe1805966aaded1ede0c8eb10c393a372eb9",
+      "members": 47,
+      "paths": [
+        "XILONAI_serie_3_4_noduri_mixte.zip",
+        "artifacts/XILONAI_serie_3_4_noduri_mixte.zip"
+      ],
+      "sha256": "1645da8fc5191c875871d7e530085181d185b25561452fcd727645dedab9b411"
+    },
+    {
+      "bytes": 1193545,
+      "git_blob": "3a13613588008b3764da6eccdee7840e2de62953",
+      "members": 339,
+      "paths": [
+        "artifacts/XILONAI_niveluri_comune_2700_verificat.zip"
+      ],
+      "sha256": "2e08833a3ff6fce7ac9eb2e507ac13a509b41c2d0a078f43dd9e96cf96cee7b5"
+    },
+    {
+      "bytes": 6311312,
+      "git_blob": "4b27c7cb471bae7395bc99157f3615561d5e55e2",
+      "members": 1714,
+      "paths": [
+        "XILONAI_inventar_30639.zip",
+        "artifacts/XILONAI_inventar_30639.zip"
+      ],
+      "sha256": "4dcdd3ad3b259a16517d63d370aaf07dc29e9199441eab67bca34041a57cd64b"
+    },
+    {
+      "bytes": 1005574,
+      "git_blob": "5167ac8fd4c8ba9d88360e853dd5d477222c9544",
+      "members": 25,
+      "paths": [
+        "artifacts/XILONAI_intrari_reproducere.zip"
+      ],
+      "sha256": "76f727666721879ac182846b7aa0ed7b71bed3565e15bed405af5f76f2636e68"
+    },
+    {
+      "bytes": 690798,
+      "git_blob": "53b9b2873a371ec5f5bd4ac9d81540dc6fc5e9e5",
+      "members": 190,
+      "paths": [
+        "artifacts/XILONAI_filtru_10500.zip"
+      ],
+      "sha256": "cc25abdc661729699a019fa38e17b0c617400eec49968942b11663573398d88c"
+    },
+    {
+      "bytes": 6614023,
+      "git_blob": "6ff845df1d75dc8ce997ad92ac92f20d8443b561",
+      "members": 361,
+      "paths": [
+        "XILONAI_arhiva_recuperata_662.zip"
+      ],
+      "sha256": "9038c412f38a587eae4b139960e0fd0c1b53a0f614ce0a62eaab831525eddcaa"
+    },
+    {
+      "bytes": 232593,
+      "git_blob": "70d09f2d0563a464cea311d3f807aa55f78a5f52",
+      "members": 11,
+      "paths": [
+        "artifacts/XILONAI_153_excluderi_lot_trinom_inchis.zip"
+      ],
+      "sha256": "c65ddeca6e2377ebfa341c74a691da51a2a90e322381f104995108945a4a61bf"
+    },
+    {
+      "bytes": 6604,
+      "git_blob": "83d41061f1d5c9638cbf167bac209c4c3e1e7f4f",
+      "members": 3,
+      "paths": [
+        "XILONAI_manuscript_v1_sources.zip"
+      ],
+      "sha256": "49eeb3c7a271d328dd5ba8d146a5609b8e9b1cd549c0b15a9495ec27eb94520c"
+    },
+    {
+      "bytes": 964592,
+      "git_blob": "87fb077e1d8aed9b5d09b6faed55765c15ab7eb6",
+      "members": 49,
+      "paths": [
+        "XILONAI_5430_excluderi_noi.zip",
+        "artifacts/XILONAI_5430_excluderi_noi.zip"
+      ],
+      "sha256": "4be9f39218ff8f3eae3ea3ad1aea59639b02fde97198d23efcad5d6415abad6c"
+    },
+    {
+      "bytes": 207566,
+      "git_blob": "99cb8fd6ceb72b765672bdf4155b4dee77b4078d",
+      "members": 20,
+      "paths": [
+        "XILONAI_530_un_nod_mixt_inchise.zip",
+        "artifacts/XILONAI_530_un_nod_mixt_inchise.zip"
+      ],
+      "sha256": "5e1923bf1bcae245d35482bb927c858dce7a7b580fc66dced2d3f274e231ec6b"
+    },
+    {
+      "bytes": 276748,
+      "git_blob": "aeeca5eb2d48b192408a6d38ade33f161201037a",
+      "members": 10,
+      "paths": [
+        "XILONAI_183_excluderi_stramos_comun.zip",
+        "artifacts/XILONAI_183_excluderi_stramos_comun.zip"
+      ],
+      "sha256": "1e2229b665dbf8259beef785b0215b957049170ebee4fd503f502fee9a61f9d6"
+    },
+    {
+      "bytes": 276786,
+      "git_blob": "b614005df2f3e76bb6a365102791c80dcc88b91d",
+      "members": 10,
+      "paths": [
+        "artifacts/XILONAI_90_excluderi_ramura_locala.zip"
+      ],
+      "sha256": "98698dba7d7de7987506db51db930a3003f0fd6312ef6d48cebb6e8975e4c0ba"
+    },
+    {
+      "bytes": 6549747,
+      "git_blob": "b73b67b17e90936e49fd868eba3ff607be3694ad",
+      "members": 296,
+      "paths": [
+        "XILONAI_arhiva_630.zip"
+      ],
+      "sha256": "c52e63485bd7a2b8452ec69c29a2820530d5981b26db9da962e15a2095f2bb58"
+    },
+    {
+      "bytes": 229735,
+      "git_blob": "b753826857760bdc8524d2138b3cfc59fd4e30dc",
+      "members": 9,
+      "paths": [
+        "artifacts/XILONAI_37_excluderi_bloc_pur_lung.zip"
+      ],
+      "sha256": "310b4c6bba730daf02a8bde9f72f68791ead9bb748fcca335781de99aaaebcbf"
+    },
+    {
+      "bytes": 938598,
+      "git_blob": "cf67b89c5ec86290c20a1f8bacd7eeb59cf0b8c5",
+      "members": 268,
+      "paths": [
+        "artifacts/XILONAI_niveluri_comune_2400.zip"
+      ],
+      "sha256": "25c4aaf8ae2ff552076aa84616892471015db1ca06bc6c8829557ccd2e873265"
+    },
+    {
+      "bytes": 1277549,
+      "git_blob": "d2009d65672d485872b6338d8fb84506e00afc56",
+      "members": 243,
+      "paths": [
+        "XILONAI_dovada_binomiala.zip",
+        "artifacts/XILONAI_dovada_binomiala.zip"
+      ],
+      "sha256": "cfb78a21e2522799354a6f81be6f64e8e20b90f82f600ac6b68385a83987c9e9"
+    },
+    {
+      "bytes": 287654,
+      "git_blob": "d2bcca401f00649fcdc79c6f4575c20f6c781288",
+      "members": 11,
+      "paths": [
+        "artifacts/XILONAI_328_excluderi_revenire_la_radacina.zip"
+      ],
+      "sha256": "465ccea5869f91e918d097c724c94d9f4b2adeffa95f705a929bd9080f53368f"
+    },
+    {
+      "bytes": 278086,
+      "git_blob": "e0cc115b7b8e00580780895c5bf4b52f5564d824",
+      "members": 13,
+      "paths": [
+        "artifacts/XILONAI_34_excluderi_transport_local.zip"
+      ],
+      "sha256": "ec6e7c4422a486dbada5e1ba991b78a74592ed3d3e9571ccf815a8f5fe7344de"
+    },
+    {
+      "bytes": 5091,
+      "git_blob": "e58fbd2652b3dac4a2e69a53e18b97279b31b864",
+      "members": 5,
+      "paths": [
+        "artifacts/XILONAI_audit_control_522.zip"
+      ],
+      "sha256": "f6b5d53027c0c39c818524b2341649303c7c3423700e5b7d093d2431c5b9a993"
+    },
+    {
+      "bytes": 2359891,
+      "git_blob": "fb4d598d1d8c6d342bc494952682928af562a3d8",
+      "members": 666,
+      "paths": [
+        "artifacts/XILONAI_niveluri_comune_5100.zip"
+      ],
+      "sha256": "906cb2807ba7522ba8e77c4a1e27f38bfd35881f6ed7b232f73595da8a13181f"
+    },
+    {
+      "bytes": 5006,
+      "git_blob": "febf5eac9849442211b625709089071cbe062931",
+      "members": 4,
+      "paths": [
+        "artifacts/XILONAI_filtru_prefix6.zip"
+      ],
+      "sha256": "cbb208998869bbd8655c117bb26f634cadd99a815f034fb69293c81049a97e24"
+    },
+    {
+      "bytes": 3063117,
+      "git_blob": "ff4191cd07d802cbedd1e8bd9afbb1392267667b",
+      "members": 31,
+      "paths": [
+        "XILONAI_un_nod_mixt.zip",
+        "artifacts/XILONAI_un_nod_mixt.zip"
+      ],
+      "sha256": "62e1d32b3693527e472d0f290e8e637467a8db0b9393fbc14e0dff8633129899"
+    }
+  ],
+  "manifest_sha256": "c8ec72ecc1d945a89b76d06d7b2c393b9cf4ee646ad325745bb328dea4043352",
+  "member_kinds": {
+    "csv": 15,
+    "gzip_json": 56,
+    "json": 546,
+    "jsonl": 8,
+    "opaque_cpp": 1,
+    "opaque_jpg": 6,
+    "python_syntax": 467,
+    "sqlite_header": 3,
+    "text_md": 4,
+    "text_sh": 1,
+    "text_smt2": 3208,
+    "text_tex": 1,
+    "text_txt": 46
+  },
+  "members": 4362,
+  "repository_paths": 31,
+  "tree_sha": "36fd7d9c4e3c8cec0a3ea3afebdfb598920e38d9",
+  "unique_archives": 24,
+  "unique_member_contents": 2722
+}

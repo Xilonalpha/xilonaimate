@@ -1,0 +1,37 @@
+{
+  "xilon646.json": {
+    "bytes": 78859,
+    "git_blob": "fac29c5d691c1b28a4eeacc0419a247a788ee9b9",
+    "sha256": "bd781ea66ec0cee32f7388afca2cbec05802d7a5973050340dbc26dbdf19cc7b"
+  },
+  "xilon646.py": {
+    "bytes": 980,
+    "git_blob": "62753f048f21f97df8d50544fbbd1aa4fb8b3e94",
+    "sha256": "37d43caf1a9498a7701695254749caff5b0187832ca0e6cc365f762e90983bcc"
+  },
+  "xilon649.json": {
+    "bytes": 92734,
+    "git_blob": "c5e0500129e83919b6e08184faab763c98309f77",
+    "sha256": "a3909f8299eb29a18068a2d4586a0061034f0cbe8b6a9312d17ec8ddc5f347e9"
+  },
+  "xilon649.py": {
+    "bytes": 1226,
+    "git_blob": "e8bf682fa00182cfbc1b2b0a796483f0d02b9358",
+    "sha256": "26519da5f8450c5abc909e6f8ab630c3bfd181bb1e398ce60c3350c7cb1e73fe"
+  },
+  "xilon653.cpp": {
+    "bytes": 1703,
+    "git_blob": "2b224b554ea8c6bed5d2886738d009e307bf47d0",
+    "sha256": "f4a4b42e7691e959cdb49fabc86db6b7911b500bc5f70e336ddffdcd33ff8984"
+  },
+  "xilon653.json": {
+    "bytes": 242,
+    "git_blob": "7f1e66b29fb456d5bfc7c4c2f5ce3a12a4144b62",
+    "sha256": "d8c68991d9a040e9bb3acfc6e5f9ed164b219f7fb1b3a3d6bef17f273f53e567"
+  },
+  "xilon_binomial_audit(1).py": {
+    "bytes": 1598,
+    "git_blob": "8f2c9d2dd890562ed27102fcf06280946612aa12",
+    "sha256": "4e850a8899c95dd8c414b7f1a939493c92c56bbea47f9b24340e95a7d104bef0"
+  }
+}
