@@ -108,3 +108,7 @@ Run `python3 xilon_equality/mixed_gap_range.py --test | cmp - xilon_equality/mix
 [Sharp-quarter research note](QUARTER_NOTE.md) collects the
 assumptions, the complete argument, constructions, and scope into one
 draft. [Reproduction and literature audit](QUARTER_NOTE_AUDIT.md).
+
+[Gap spectrum](GAP_SPECTRUM.md) gives a single table for same-
+and consecutive-phase deficit-one rises, including both low-phase
+exceptions and two differently labelled chains for the endpoint 35.
