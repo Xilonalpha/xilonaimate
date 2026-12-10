@@ -1,0 +1,223 @@
+{
+  "by_rises": {
+    "10,11": {
+      "cases": 9175,
+      "families": 9175
+    },
+    "2,10": {
+      "cases": 527,
+      "families": 438
+    },
+    "2,11": {
+      "cases": 13,
+      "families": 13
+    },
+    "2,3": {
+      "cases": 20,
+      "families": 2
+    },
+    "2,4": {
+      "cases": 125,
+      "families": 15
+    },
+    "2,5": {
+      "cases": 302,
+      "families": 44
+    },
+    "2,6": {
+      "cases": 367,
+      "families": 102
+    },
+    "2,7": {
+      "cases": 421,
+      "families": 169
+    },
+    "2,8": {
+      "cases": 459,
+      "families": 244
+    },
+    "2,9": {
+      "cases": 497,
+      "families": 335
+    },
+    "3,10": {
+      "cases": 883,
+      "families": 734
+    },
+    "3,11": {
+      "cases": 54,
+      "families": 54
+    },
+    "3,4": {
+      "cases": 157,
+      "families": 14
+    },
+    "3,5": {
+      "cases": 493,
+      "families": 61
+    },
+    "3,6": {
+      "cases": 627,
+      "families": 166
+    },
+    "3,7": {
+      "cases": 743,
+      "families": 281
+    },
+    "3,8": {
+      "cases": 803,
+      "families": 414
+    },
+    "3,9": {
+      "cases": 859,
+      "families": 565
+    },
+    "4,10": {
+      "cases": 1924,
+      "families": 1571
+    },
+    "4,11": {
+      "cases": 159,
+      "families": 159
+    },
+    "4,5": {
+      "cases": 825,
+      "families": 72
+    },
+    "4,6": {
+      "cases": 1253,
+      "families": 253
+    },
+    "4,7": {
+      "cases": 1596,
+      "families": 531
+    },
+    "4,8": {
+      "cases": 1790,
+      "families": 849
+    },
+    "4,9": {
+      "cases": 1867,
+      "families": 1189
+    },
+    "5,10": {
+      "cases": 3577,
+      "families": 2888
+    },
+    "5,11": {
+      "cases": 522,
+      "families": 522
+    },
+    "5,6": {
+      "cases": 2136,
+      "families": 291
+    },
+    "5,7": {
+      "cases": 2903,
+      "families": 803
+    },
+    "5,8": {
+      "cases": 3303,
+      "families": 1457
+    },
+    "5,9": {
+      "cases": 3466,
+      "families": 2143
+    },
+    "6,10": {
+      "cases": 5761,
+      "families": 4564
+    },
+    "6,11": {
+      "cases": 1248,
+      "families": 1248
+    },
+    "6,7": {
+      "cases": 4541,
+      "families": 935
+    },
+    "6,8": {
+      "cases": 5242,
+      "families": 2084
+    },
+    "6,9": {
+      "cases": 5576,
+      "families": 3270
+    },
+    "7,10": {
+      "cases": 8337,
+      "families": 6441
+    },
+    "7,11": {
+      "cases": 2651,
+      "families": 2651
+    },
+    "7,8": {
+      "cases": 7076,
+      "families": 2293
+    },
+    "7,9": {
+      "cases": 7984,
+      "families": 4301
+    },
+    "8,10": {
+      "cases": 10780,
+      "families": 7927
+    },
+    "8,11": {
+      "cases": 4865,
+      "families": 4865
+    },
+    "8,9": {
+      "cases": 10146,
+      "families": 4699
+    },
+    "9,10": {
+      "cases": 12196,
+      "families": 8342
+    },
+    "9,11": {
+      "cases": 7110,
+      "families": 7110
+    }
+  },
+  "candidates": 135359,
+  "early_families": 60487,
+  "families": 86284,
+  "largest_family": {
+    "covers": 49,
+    "head": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "rises": [
+      5,
+      6
+    ],
+    "target": 16
+  },
+  "manifest_sha256": "9abb69f7469e95b8af6363f90acb8421a8de45cf8027c462b78fbe4f941c5931",
+  "schema": "xilon.second-rise-families.v1"
+}

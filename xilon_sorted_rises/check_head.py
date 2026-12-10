@@ -166,14 +166,14 @@ def coupled_prefix(graph,j,start,lo,hi,P,strong_final=False):
     return w
 
 
-def check(graph,j,start,proof,raw=None,strong_final=False,threshold=None):
+def check(graph,j,start,proof,raw=None,strong_final=False,threshold=None,frontier=None):
     n=len(graph); T=(1<<(n-2)) if threshold is None else threshold
     D=domain(graph,j,start) if raw is None else raw
     P=polys(graph)
     phase=((j-1,1,False),(j,1,True),(n-1,2,False),(n,2,True))
-    result=Counter();stack=[([0]*n,[None]*n,proof)]
+    result=Counter();stack=[([0]*n,[None]*n,proof,())]
     while stack:
-        lo,hi,p=stack.pop()
+        lo,hi,p,path=stack.pop()
         trace,leaf=p
         for high,i,z,typ,k in trace:
             if type(high) is not int or high not in (0,1) or not 0<=i<n or type(z) is not int:
@@ -244,7 +244,11 @@ def check(graph,j,start,proof,raw=None,strong_final=False,threshold=None):
             good=0<=a<n and t>=lo[a] and (hi[a] is None or t<hi[a])
             upper=hi[:];upper[a]=t
             lower=lo[:];lower[a]=t+1
-            stack.extend(((lo,upper,L),(lower,hi,R)))
+            stack.extend(((lo,upper,L,path+(0,) if frontier is not None else ()),
+                          (lower,hi,R,path+(1,) if frontier is not None else ())))
+        elif tag=='pending' and leaf=='pending' and frontier is not None:
+            frontier[path]=(tuple(lo),tuple(hi))
+            good=True
         else:raise ValueError('unknown proof leaf')
         if not good:raise ValueError(f'bad arithmetic at {tag}')
         result[tag]+=1

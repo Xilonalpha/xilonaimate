@@ -1,0 +1,131 @@
+{
+  "archives": [
+    "6d75a2428182a82752a0a8e66ae6e345cc9abc669c328247040c6af2dcec0222",
+    "8c6dcb45ca86efd4093385671d51e3ff8f1dbf2588dc068da86e3971be3179c5",
+    "d36ce47fb6a6012a1fc1a2e538e8bd4c6a0394aeec31bde02b477906a9318e66"
+  ],
+  "best_remaining_upper": 638,
+  "newly_proved_ids": [
+    "[[0,0],[1,1],[2,2],[3,1],[3,3],[5,4],[6,5],[7,7],[8,8],[9,9],[10,10]]:5",
+    "[[0,0],[1,1],[2,2],[3,3],[4,1],[4,4],[6,5],[7,6],[8,8],[9,9],[10,10]]:6",
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,1],[5,4],[7,6],[8,8],[9,9],[10,10]]:6",
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,3],[6,6],[8,7],[9,8],[10,10]]:8",
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,2],[7,7],[9,8],[10,10]]:9",
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,3],[7,6],[9,8],[10,10]]:8",
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,4],[7,7],[9,8],[10,9]]:9",
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,4],[8,7],[10,9]]:9",
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,5],[8,7],[10,9]]:8"
+  ],
+  "proof_stats": {
+    "cover": 13,
+    "phase": 131900,
+    "prefix": 329103,
+    "row": 504,
+    "split": 460096,
+    "strong-bounds": 10,
+    "strong-phase": 1,
+    "strong-transport": 12
+  },
+  "remaining": 74,
+  "scope": "registered eleven-operation configurations, exact colored phases",
+  "source_independent_open": 83,
+  "verified_details": {
+    "[[0,0],[1,1],[2,2],[3,1],[3,3],[5,4],[6,5],[7,7],[8,8],[9,9],[10,10]]:5": {
+      "certified_slices": 232,
+      "crossing_positions": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "previous_upper": 638,
+      "sorted_suffix_length": 4,
+      "upper_weight": 512,
+      "verified_example_weight": 272
+    },
+    "[[0,0],[1,1],[2,2],[3,3],[4,1],[4,4],[6,5],[7,6],[8,8],[9,9],[10,10]]:6": {
+      "certified_slices": 231,
+      "crossing_positions": [
+        9,
+        10,
+        11
+      ],
+      "previous_upper": 638,
+      "sorted_suffix_length": 3,
+      "upper_weight": 512,
+      "verified_example_weight": 272
+    },
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,1],[5,4],[7,6],[8,8],[9,9],[10,10]]:6": {
+      "certified_slices": 231,
+      "crossing_positions": [
+        9,
+        10,
+        11
+      ],
+      "previous_upper": 638,
+      "sorted_suffix_length": 3,
+      "upper_weight": 512,
+      "verified_example_weight": 272
+    },
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,3],[6,6],[8,7],[9,8],[10,10]]:8": {
+      "certified_slices": 115,
+      "crossing_positions": [
+        11
+      ],
+      "previous_upper": 650,
+      "sorted_suffix_length": 1,
+      "upper_weight": 512,
+      "verified_example_weight": 272
+    },
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,2],[7,7],[9,8],[10,10]]:9": {
+      "certified_slices": 115,
+      "crossing_positions": [
+        11
+      ],
+      "previous_upper": 770,
+      "sorted_suffix_length": 1,
+      "upper_weight": 512,
+      "verified_example_weight": 264
+    },
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,3],[7,6],[9,8],[10,10]]:8": {
+      "certified_slices": 115,
+      "crossing_positions": [
+        11
+      ],
+      "previous_upper": 650,
+      "sorted_suffix_length": 1,
+      "upper_weight": 512,
+      "verified_example_weight": 272
+    },
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,4],[7,7],[9,8],[10,9]]:9": {
+      "certified_slices": 115,
+      "crossing_positions": [
+        11
+      ],
+      "previous_upper": 650,
+      "sorted_suffix_length": 0,
+      "upper_weight": 512,
+      "verified_example_weight": 272
+    },
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,4],[8,7],[10,9]]:9": {
+      "certified_slices": 115,
+      "crossing_positions": [
+        11
+      ],
+      "previous_upper": 650,
+      "sorted_suffix_length": 0,
+      "upper_weight": 512,
+      "verified_example_weight": 272
+    },
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,5],[8,7],[10,9]]:8": {
+      "certified_slices": 115,
+      "crossing_positions": [
+        11
+      ],
+      "previous_upper": 663,
+      "sorted_suffix_length": 0,
+      "upper_weight": 512,
+      "verified_example_weight": 224
+    }
+  }
+}

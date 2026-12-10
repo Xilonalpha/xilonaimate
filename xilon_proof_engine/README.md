@@ -141,3 +141,19 @@ Use `--nodes 0` for the unbudgeted threshold algorithm, and
 `--maximize-family A B C` for an exact-family search without a
 time guarantee. A completed family proof is independently checked
 by `--check-family FILE`. No source register is rewritten.
+
+## Exact transport continuation
+
+The [resumable independent transport verifier](../xilon_sorted_rises/CHECKPOINT.md)
+conserves checked transport cuts across runs without giving credit to
+unfinished branches. Completed trees still use the separate strict archive
+verifier.
+
+## Whole-family proofs and inventory scope
+
+- [Affine equality quotient](../xilon_family_invariants/README.md) provides
+  reusable Hamming caps on explicit equality subfamilies.
+- [Complete f=11 coloured-superset audit](../xilon_exhaustivity_live/README.md)
+  reconstructs the omitted scope without modifying the original inventory.
+- [Second-rise prefix transfers](../xilon_sorted_rises/FAMILY-HEADS.md)
+  eliminate whole families of omitted continuations with checked proofs.

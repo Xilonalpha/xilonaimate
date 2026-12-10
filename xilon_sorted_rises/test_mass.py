@@ -3,13 +3,29 @@ from fractions import Fraction
 import random
 import unittest
 from mass import ROOT,read_records,interval_children
-from check_head import head_ones,atom_census
+from check_head import head_ones,atom_census,check
+from xilon_checkpoint_core import graft
 from engine import accepts
 from bands import polys
 from model import chain,cases
 
 
 class MassTest(unittest.TestCase):
+    def test_exact_checkpoint_and_graft(self):
+        g=((0,0),(1,1),(2,2))
+        proof=[[],['split',0,2,[[],'pending'],[[],'pending']]]
+        branches={}
+        counts=check(g,1,1,proof,raw=[],frontier=branches)
+        self.assertEqual(counts,{'split':1,'pending':2})
+        self.assertEqual(branches,{(0,):((0,0,0),(2,None,None)),
+                                   (1,):((3,0,0),(None,None,None))})
+        with self.assertRaisesRegex(ValueError,'unknown proof leaf'):
+            check(g,1,1,proof,raw=[])
+        with self.assertRaisesRegex(ValueError,'bad arithmetic'):
+            check(g,1,1,graft(proof,(1,),[[],'empty']),raw=[],frontier={})
+        with self.assertRaisesRegex(ValueError,'not an open leaf'):
+            graft(proof,(1,),[[],'pending'])
+
     def test_complementary_integer_intervals(self):
         for coord in range(3):
             segments=list(interval_children(3,[],coord,[0,3,7,10]))

@@ -1,0 +1,10 @@
+{
+  "input_db_sha256": "fab3569d91067f4bceaf6b08d5b6e31e7996bbd89c7e0a5cfbed350784acd6ba",
+  "input_history_unpacked_sha256": "86e41fa43ce4334a3308415366a00fd563faa63888e389e0a979461ea2a4dd7b",
+  "newly_verified": 2176,
+  "newly_verified_ids_sha256": "f8d92c240236994ef859a32548fa8613b14c807473454541d6ba061e0d46149a",
+  "original": 8559,
+  "previously_verified": 3641,
+  "remaining": 2742,
+  "schema": "xilon.history.colors.v1"
+}

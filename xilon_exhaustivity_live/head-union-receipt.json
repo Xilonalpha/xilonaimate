@@ -1,0 +1,37 @@
+{
+  "closed_heads_by_length": {
+    "5": 20,
+    "6": 47,
+    "7": 49,
+    "8": 2
+  },
+  "manifest_sha256": "9abb69f7469e95b8af6363f90acb8421a8de45cf8027c462b78fbe4f941c5931",
+  "omitted_unresolved": 130271,
+  "overlap": {
+    "heads": 89,
+    "omitted_configurations": 3873
+  },
+  "schema": "xilon.second-rise.head-union.v1",
+  "strict": {
+    "heads": 97,
+    "omitted_configurations": 4196
+  },
+  "strict_only": {
+    "heads": 8,
+    "omitted_configurations": 323
+  },
+  "strict_sha256": "061af1af3f78765fce8530572a3a0a6cc9b0a94b4539593a9779b5df74474f05",
+  "union": {
+    "heads": 118,
+    "omitted_configurations": 5088
+  },
+  "weak": {
+    "heads": 110,
+    "omitted_configurations": 4765
+  },
+  "weak_only": {
+    "heads": 21,
+    "omitted_configurations": 892
+  },
+  "weak_sha256": "b6d6fc672b034b45005c91479f9b1e1f80cfd549c894599ea8348cfaf180a84d"
+}

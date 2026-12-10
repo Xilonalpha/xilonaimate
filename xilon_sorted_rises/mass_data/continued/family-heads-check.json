@@ -1,0 +1,19 @@
+{
+  "archive_sha256": "b6d6fc672b034b45005c91479f9b1e1f80cfd549c894599ea8348cfaf180a84d",
+  "closed_families_by_head_length": {
+    "5": 20,
+    "6": 47,
+    "7": 43
+  },
+  "families_closed": 110,
+  "manifest_sha256": "9abb69f7469e95b8af6363f90acb8421a8de45cf8027c462b78fbe4f941c5931",
+  "nodes": {
+    "carry": 254,
+    "phase": 20170,
+    "prefix": 37070,
+    "split": 57384
+  },
+  "omitted_configurations_closed": 4765,
+  "omitted_still_unresolved": 130594,
+  "schema": "xilon.second-rise.exact.v1"
+}

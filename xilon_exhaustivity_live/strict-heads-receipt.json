@@ -1,0 +1,12 @@
+{
+  "archive_sha256": "061af1af3f78765fce8530572a3a0a6cc9b0a94b4539593a9779b5df74474f05",
+  "heads": 97,
+  "omitted_candidates_closed": 4196,
+  "schema": "xilon.verified-head-inventory.v1",
+  "verified_proof_stats": {
+    "carry": 153,
+    "phase": 11026,
+    "prefix": 15962,
+    "split": 27044
+  }
+}

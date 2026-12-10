@@ -18,7 +18,8 @@ int ratio(const Z& a,const Z& b){
  int t=bits(a)-bits(b);if(t>=0?a<(b<<t):(a<<(-t))<b)--t;return t;
 }
 struct E{
- int n,j,end,ms,rs,h,q,budget,V=0,threshold,margin=0;
+ int n,j,end,ms,rs,h,q,budget,V=0,threshold,margin=0,open_leaves=0;
+ bool checkpoint=false;
  I a,b; std::vector<I> pol,rows;
  I rhs; std::vector<std::tuple<int,int,bool>> phases;
  J coefficients; I sums,small;
@@ -46,6 +47,7 @@ struct E{
   return {d,v};
  }
  std::string solve(I lo,I hi){
+  if(checkpoint && V>=budget){++V;++open_leaves;return "[[],\"pending\"]";}
   if(++V>budget)throw std::runtime_error("node_budget");
   std::ostringstream log;
   log<<"[";bool sep=false;
@@ -57,7 +59,7 @@ struct E{
    if(upper)hi[i]=z<0?-2:z;else lo[i]=z;
    return true;
   };
-  while(true){
+  try { while(true){
    if(std::accumulate(lo.begin(),lo.end(),0)>1200)throw std::runtime_error("bit_resource");
    for(int i=0;i<n;i++)if(hi[i]!=-1&&hi[i]<lo[i])return finish("\"empty\"");
    bool again=false;
@@ -197,18 +199,29 @@ struct E{
    I hl=hi,lr=lo;hl[best]=delim;lr[best]=delim+1;
    std::string left=solve(lo,hl),right=solve(lr,hi);
    return finish("[\"split\","+std::to_string(best)+","+std::to_string(delim)+","+left+","+right+"]");
+  }} catch(const std::runtime_error& e) {
+   std::string reason=e.what();
+   if(!checkpoint || (reason!="bit_resource" && reason!="unknown_point"))throw;
+   ++open_leaves;
+   return finish("\"pending\"");
   }
  }
 };
 int main(int argc,char**argv){
  E z;z.budget=argc>1?std::stoi(argv[1]):100000;
  z.margin=argc>2?std::stoi(argv[2]):0;
+ z.checkpoint=argc>3&&std::string(argv[3])=="checkpoint";
  while(z.read()){
-  z.V=0;
+  z.V=0;z.open_leaves=0;
   try{
    I lo(z.n,0),hi(z.n,-1);
+   if(z.checkpoint){
+    for(int& v:lo)std::cin>>v;
+    for(int& v:hi)std::cin>>v;
+    if(!std::cin)throw std::runtime_error("invalid_checkpoint_input");
+   }
    auto p=z.solve(lo,hi);
-   std::cout<<"{\"status\":\"closed\",\"nodes\":"<<z.V<<",\"proof\":"<<p<<"}"<<std::endl;
+   std::cout<<"{\"status\":\""<<(z.open_leaves?"partial":"closed")<<"\",\"nodes\":"<<z.V<<",\"proof\":"<<p<<"}"<<std::endl;
   }catch(const std::exception& e){std::cout<<"{\"status\":\""<<e.what()<<"\",\"nodes\":"<<z.V<<"}"<<std::endl;}
  }
 }

@@ -1,0 +1,91 @@
+"""Generate and independently verify second-rise prefix family proofs."""
+import argparse
+from collections import Counter
+import hashlib
+import json
+import lzma
+from pathlib import Path
+import subprocess
+from check_head import check
+from mass import head_line,ROOT
+
+
+def inventory(path):
+    baseline=ROOT/'xilon_exhaustivity_live'/'receipt-doublings.json'
+    receipt=json.loads(baseline.read_text())
+    h=hashlib.sha256()
+    members=Counter()
+    for line in path.open('rb'):
+        h.update(line)
+        g,(j,r)=json.loads(line)
+        if len(g)!=11 or not 2<=j<r<=11:raise ValueError('bad family scope')
+        key=tuple(map(tuple,g[:r])),j
+        if not all(0<=q<=p<i for i,(p,q) in enumerate(key[0],1)):
+            raise ValueError('invalid chronological parent')
+        members[key]+=1
+    if h.hexdigest()!=receipt['omitted_open_sha256']:
+        raise ValueError('manifest not from the exact widened audit')
+    return members,h.hexdigest()
+
+
+def domain(g):
+    # The normalized major is always the peak of its source block. If
+    # noncurrent, no later doubling can intervene (otherwise its sum
+    # with a no-larger minor could not exceed the current peak).
+    n=len(g)
+    return [(tuple(-int(x==i) for x in range(n)),-int(p==q==i))
+            for i,(p,q) in enumerate(g)]
+
+
+def produce(a,M):
+    jobs=sorted((-f,len(g),j,g) for (g,j),f in M.items() if len(g)<11)
+    with subprocess.Popen([str(a.binary),str(a.nodes)],text=True,
+                          stdin=subprocess.PIPE,stdout=subprocess.PIPE) as proc:
+        for f,n,j,g in jobs[:a.limit]:
+            proc.stdin.write(head_line(g,j,n,domain(g)));proc.stdin.flush()
+            q=json.loads(proc.stdout.readline())
+            if q['status']!='closed':continue
+            q.update(head=g,first=j,multiplicity=-f)
+            print(json.dumps(q,separators=(',',':')),flush=True)
+        proc.stdin.close()
+        if proc.wait():raise ValueError('producer failed')
+
+
+def verify(a,M,manifest_sha):
+    seen=set()
+    stats=Counter()
+    ncases=0
+    by=Counter()
+    with lzma.open(a.archive,'rt') as f:
+        for line in f:
+            q=json.loads(line)
+            g=tuple(map(tuple,q['head']));j=q['first'];key=g,j
+            if (q['status']!='closed' or key in seen or key not in M
+                or len(g)==11 or M[key]!=q['multiplicity']):
+                raise ValueError('wrong proof scope')
+            v=check(g,j,len(g),q['proof'],raw=domain(g))
+            if sum(v.values())!=q['nodes']:raise ValueError('wrong proof size')
+            stats.update(v)
+            seen.add(key)
+            ncases+=M[key]
+            by[len(g)]+=1
+    if not seen:raise ValueError('empty proof set')
+    return dict(schema='xilon.second-rise.exact.v1',manifest_sha256=manifest_sha,
+                archive_sha256=hashlib.sha256(a.archive.read_bytes()).hexdigest(),
+                families_closed=len(seen),omitted_configurations_closed=ncases,
+                omitted_still_unresolved=sum(M.values())-ncases,
+                nodes=dict(stats),closed_families_by_head_length=dict(by))
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('manifest',type=Path)
+    p.add_argument('--binary',type=Path)
+    p.add_argument('--nodes',type=int,default=4000)
+    p.add_argument('--limit',type=int,default=600)
+    p.add_argument('--archive',type=Path)
+    a=p.parse_args()
+    M,h=inventory(a.manifest)
+    if a.archive: print(json.dumps(verify(a,M,h),indent=2,sort_keys=True))
+    elif a.binary:produce(a,M)
+    else:p.error('supply --binary or --archive')
