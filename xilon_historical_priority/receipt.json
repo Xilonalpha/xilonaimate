@@ -1,0 +1,41 @@
+{
+  "archives": [
+    "bcd9ced7bf30441e1949eb4ad868794710cd2aa9527d734efc51eedc950b7080",
+    "d1114229f97759bd375ee875db4fc6d75fa48b438e4a8359ca5f88765b3e97b5",
+    "f2a036e78fe404c2f899be70fb1c0109a34b2d057318caf171d231185ccda366",
+    "a0bda65c54ffbece8184e1498abecd9042d508db4b20abc59beb10bf8739e45c",
+    "1ff337de37c26586791a025976555b12f4e5d8163f0656c7b676e5e5d78c4c48",
+    "32e83e7bbfd1b40ad76ff74e6f6a3bfb3d9380108ff90a02ef6948d8d2b31ad0",
+    "2a693c9edc6d66278e1d50aee2ec0877a30aaa0ef5e61caf325262136385deee",
+    "506468dc61b4c7775d72b4ac83aa74296dc1bdd4bdcb9c71a47a0c960205af40"
+  ],
+  "by_profile": {
+    "colored": 19,
+    "terminal-symmetry": 99
+  },
+  "certified": 118,
+  "initial": 201,
+  "new_ids_sha256": "57a737ea7c879a47dcab036ef8720bd05785d50ebb38e871828c4292480515aa",
+  "node_types": {
+    "carry": 1928,
+    "chron": 9473,
+    "phase": 384981,
+    "rise-extra": 410,
+    "rise-prefix": 538366,
+    "split": 935040
+  },
+  "nodes": 1870198,
+  "remaining": 83,
+  "remaining_by_first_rise": {
+    "2": 9,
+    "4": 6,
+    "5": 6,
+    "6": 9,
+    "7": 12,
+    "8": 10,
+    "9": 10,
+    "10": 21
+  },
+  "remaining_ids_sha256": "641cc8723a5130cdbd7e67a9f983ce3391dc07856d204e0c3e7a8aa482b4b880",
+  "schema": "xilon.201-priority.v1"
+}

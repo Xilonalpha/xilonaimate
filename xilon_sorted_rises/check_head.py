@@ -97,11 +97,11 @@ def carry(graph,j,lo,hi):
     return w
 
 
-def extra_rise_carry(graph,j,lo,hi):
+def rise_penalties(graph,j,lo,hi):
     """Terminal carry-only bound, with exact lower endpoints for minimal runs."""
     from fractions import Fraction
     bottom=[Fraction(1)]
-    w=[1]
+    output=[0]*len(graph)
     n=len(graph)
     for i,(p,q) in enumerate(graph,1):
         gap=hi[i-1]
@@ -109,14 +109,21 @@ def extra_rise_carry(graph,j,lo,hi):
         ep,eq=int(p>=j),int(q>=j)
         previous=int(i>j)
         d=max(previous-ep,lo[i-1]+previous-eq)
-        cap=w[p]+w[q]
         if i in (j,n):
             h=1 if i==j else 2
-            cap-=d+1
             if bottom[i]>=(1<<h)+Fraction(1<<h,1<<(d+1)):
-                cap-=1
-        elif hi[i-1]==lo[i-1] and lo[i-1]+ep==eq:
-            cap-=1
+                output[i-1]=1
+    return output
+
+
+def extra_rise_carry(graph,j,lo,hi):
+    extra=rise_penalties(graph,j,lo,hi)
+    w=[1]
+    for i,(p,q) in enumerate(graph):
+        a=int(i>=j)-int(p>=j);b=lo[i]+int(i>=j)-int(q>=j)
+        cap=w[p]+w[q]
+        if i+1 in (j,len(graph)):cap-=max(a,b)+1+extra[i]
+        elif hi[i]==lo[i] and a==b:cap-=1
         w.append(cap)
     return w
 
@@ -184,12 +191,13 @@ def chronological_upper_sign(new,old,lo,hi):
     return sign(T)
 
 
-def coupled_prefix(graph,j,start,lo,hi,P,strong_final=False):
+def coupled_prefix(graph,j,start,lo,hi,P,strong_final=False,rise=False):
     n=len(graph);w=[1]
+    extra=rise_penalties(graph,j,lo,hi) if rise else (0,)*n
     for i,(p,q) in enumerate(graph):
         a=int(i>=j)-int(p>=j);b=lo[i]+int(i>=j)-int(q>=j)
         cap=w[p]+w[q];k=i+1
-        if k in (j,n):cap-=max(a,b)+1
+        if k in (j,n):cap-=max(a,b)+1+extra[i]
         elif hi[i]==lo[i] and a==b:cap-=1
         demands=tuple((h,lo[t-1]+h-int(graph[t-1][1]>=j)-1)
                       for t,h in ((j,1),(n,2)) if graph[t-1][0]==k)
@@ -243,9 +251,29 @@ def check(graph,j,start,proof,raw=None,strong_final=False,threshold=None,frontie
                     for t in range(start,i+1):ch[t]=z-1 if ch[t] is None else min(ch[t],z-1)
                 s=compare(graph,node,ch,h)
                 if (s>=0 if req else s<0):raise ValueError('bad sorted phase cutoff')
-            elif typ in (2,3):
+            elif typ==6:
+                node,h,req=phase[k]
+                if bool(high)!=req:raise ValueError('bad ordered phase polarity')
+                rows=set(D)
+                pt=(lo if req else hi)[:]
+                serial=lambda v:(tuple(int(x==v)-int(x==v+1) for x in range(n)),0) in rows
+                if req:
+                    v=i
+                    while True:
+                        pt[v]=max(pt[v],z+1)
+                        if v==n-1 or not serial(v):break
+                        v+=1
+                else:
+                    v=i
+                    while True:
+                        pt[v]=z-1 if pt[v] is None else min(pt[v],z-1)
+                        if v==0 or not serial(v-1):break
+                        v-=1
+                s=compare(graph,node,pt,h)
+                if (s>=0 if req else s<0):raise ValueError('invalid ordered phase cutoff')
+            elif typ in (2,3,5):
                 p0,q=graph[-1]
-                w=carry(graph,j,lo,hi) if typ==2 else coupled_prefix(graph,j,start,lo,hi,P,strong_final)
+                w=carry(graph,j,lo,hi) if typ==2 else coupled_prefix(graph,j,start,lo,hi,P,strong_final,rise=(typ==5))
                 B=w[p0]+w[q]-T-2-int(q<j)
                 if not high or i!=n-1 or z<B:raise ValueError('last-gap cutoff too strong')
             else:raise ValueError('unknown cutoff')
@@ -273,8 +301,8 @@ def check(graph,j,start,proof,raw=None,strong_final=False,threshold=None,frontie
             w=carry(graph,j,lo,hi);good=min(w)<=0 or w[-1]<=T
         elif tag=='rise-extra':
             w=extra_rise_carry(graph,j,lo,hi);good=min(w)<=0 or w[-1]<=T
-        elif tag=='prefix':
-            w=coupled_prefix(graph,j,start,lo,hi,P,strong_final);good=min(w)<=0 or w[-1]<=T
+        elif tag in ('prefix','rise-prefix'):
+            w=coupled_prefix(graph,j,start,lo,hi,P,strong_final,rise=(tag=='rise-prefix'));good=min(w)<=0 or w[-1]<=T
         elif tag in ('packed','mass'):
             M=atom_census(P[-1],lo,hi); W=sum(M.values())
             if tag=='packed':good=W<=T

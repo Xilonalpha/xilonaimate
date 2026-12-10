@@ -1,0 +1,17 @@
+{
+  "by_producer": {
+    "colored": {
+      "closed": 73,
+      "node_budget": 128
+    },
+    "terminal-symmetry": {
+      "closed": 99,
+      "node_budget": 102
+    }
+  },
+  "candidate_unique": 118,
+  "chosen_profiles": {
+    "colored": 19,
+    "terminal-symmetry": 99
+  }
+}

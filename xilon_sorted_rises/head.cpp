@@ -19,9 +19,9 @@ int ratio(const Z& a,const Z& b){
 }
 struct E{
  int n,j,end,ms,rs,h,q,budget,V=0,threshold,margin=0,open_leaves=0;
- bool checkpoint=false, chronology=false, rise_extra=false;
+ bool checkpoint=false, chronology=false, rise_extra=false, rise_coupled=false, ordered_phase=false;
  I a,b; std::vector<I> pol,rows;
- I rhs; std::vector<std::tuple<int,int,bool>> phases;
+ I rhs,serial; std::vector<std::tuple<int,int,bool>> phases;
  std::vector<std::vector<std::pair<int,int>>> chronological;
  J coefficients; I sums,small;
  bool read(){
@@ -34,6 +34,13 @@ struct E{
   int k;std::cin>>k;
   rows.assign(k,I(n));rhs.resize(k);
   for(int t=0;t<k;t++){for(auto& x:rows[t])std::cin>>x;std::cin>>rhs[t];}
+  serial.assign(n,0);
+  if(ordered_phase)for(int i=0;i+1<n;++i)for(int r=0;r<k;++r){
+   if(rhs[r]!=0)continue;
+   bool good=true;
+   for(int t=0;t<n;++t)if(rows[r][t]!=int(t==i)-int(t==i+1)){good=false;break;}
+   if(good){serial[i]=1;break;}
+  }
   pol.assign(n+1,{});pol[0]={0};
   for(int i=0;i<n;++i){pol[i+1]=pol[a[i]];for(auto u:pol[b[i]])pol[i+1].push_back(u|(1<<i));}
   chronological.assign(n,{});
@@ -120,6 +127,21 @@ struct E{
     }
    }
    if(again)continue;
+   if(ordered_phase)for(int i=0;i<n&&!again;++i)if(hi[i]!=lo[i]){
+    int l=i,r=i;
+    while(l>0&&serial[l-1])--l;
+    while(r+1<n&&serial[r])++r;
+    for(int t=0;t<int(phases.size())&&!again;++t){
+     auto [k,B,want]=phases[t];
+     if(i>=k||(want?i==r:i==l))continue;
+     I pt=want?lo:hi;
+     if(want)for(int v=i;v<=r;++v)pt[v]=std::max(pt[v],lo[i]+1);
+     else for(int v=l;v<=i;++v)if(pt[v]<0||pt[v]>lo[i])pt[v]=lo[i];
+     auto [D,X]=evaluate(pt,k);
+     if(want?X[k]<B*D:X[k]>=B*D)again=set(i,lo[i]+int(!want),want,6,t);
+    }
+   }
+   if(again)continue;
    // Sorted suffix: a bound on one gap also bounds the gaps to its
    // left or right. Use that joint dyadic endpoint, not independent ones.
    for(int i=end;i<n&&!again;++i)if(hi[i]!=lo[i]){
@@ -143,6 +165,7 @@ struct E{
     if(w[i+1]<=0)return finish("\"carry\"");
    }
    if(w[n]<=threshold)return finish("\"carry\"");
+   I extra(n);
    if(rise_extra){
     vH.push_back(vH[a[n-1]]+(hi[n-1]<0?Z(0):Z(vH[b[n-1]]>>hi[n-1])));
     I v(n+1);v[0]=1;
@@ -152,7 +175,7 @@ struct E{
      if(i+1==j||i+1==n){
       int d=std::max(g,t),h=i+1==j?1:2;
       v[i+1]-=1+d;
-      if((vH[i+1]<<(d+1))>=((dH<<(d+1+h))+(dH<<h)))--v[i+1];
+      if((vH[i+1]<<(d+1))>=((dH<<(d+1+h))+(dH<<h))){--v[i+1];extra[i]=1;}
      }else if(hi[i]==lo[i]&&t==g)--v[i+1];
      if(v[i+1]<=0)return finish("\"rise-extra\"");
     }
@@ -215,15 +238,15 @@ struct E{
    for(int i=0;i<n;++i){
     int g=int(i>=j)-int(a[i]>=j),t=lo[i]+int(i>=j)-int(b[i]>=j);
     int v=w[a[i]]+w[b[i]];
-    if(i+1==j||i+1==n)v-=1+std::max(g,t);
+    if(i+1==j||i+1==n)v-=1+std::max(g,t)+(rise_coupled?extra[i]:0);
     else if(hi[i]==lo[i]&&t==g)--v;
     if(i+1==n || i+1==j || i+1==n-1 || i+1<=end || i+1==a[j-1])
       v=std::min(v,capped(i+1,i+1>=j||i+1==a[j-1]));
     w[i+1]=v;
-    if(v<=0)return finish("\"prefix\"");
+    if(v<=0)return finish(rise_coupled?"\"rise-prefix\"":"\"prefix\"");
    }
-   if(w[n]<=threshold)return finish("\"prefix\"");
-   if(set(n-1,w[a[n-1]]+w[b[n-1]]-threshold-2-int(b[n-1]<j),true,3,0))continue;
+   if(w[n]<=threshold)return finish(rise_coupled?"\"rise-prefix\"":"\"prefix\"");
+   if(set(n-1,w[a[n-1]]+w[b[n-1]]-threshold-2-int(b[n-1]<j),true,rise_coupled?5:3,0))continue;
    int best=-1; std::tuple<int,int,int,int> score;
    for(int i=0;i<n;++i)if(hi[i]!=lo[i]){
     int skips=0,bits_i=1<<i;
@@ -251,7 +274,10 @@ int main(int argc,char**argv){
  E z;z.budget=argc>1?std::stoi(argv[1]):100000;
  z.margin=argc>2?std::stoi(argv[2]):0;
  z.checkpoint=argc>3&&std::string(argv[3])=="checkpoint";
- z.rise_extra=argc>3&&std::string(argv[3])=="rise-extra";
+ z.ordered_phase=argc>3&&std::string(argv[3])=="rise-sym";
+ z.rise_coupled=z.ordered_phase||(argc>3&&(std::string(argv[3])=="rise-coupled"||std::string(argv[3])=="rise-checkpoint"));
+ z.checkpoint=z.checkpoint||(argc>3&&std::string(argv[3])=="rise-checkpoint");
+ z.rise_extra=z.rise_coupled||(argc>3&&std::string(argv[3])=="rise-extra");
  z.chronology=z.rise_extra||(argc>3&&std::string(argv[3])=="chronology");
  while(z.read()){
   z.V=0;z.open_leaves=0;
