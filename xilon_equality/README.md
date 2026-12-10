@@ -51,3 +51,8 @@ The classification of the cut's possible inputs is still open here.
 python3 xilon_equality/suffix.py /path/to/chain.json
 python3 xilon_equality/test_suffix.py | cmp - xilon_equality/suffix_regression.json
 ```
+
+[The cut-input age bound](CUT_INPUTS.md) restricts how many phases
+a parent can predate the first nonliteral rise. It uses no global
+population-bound theorem. Run its independent arithmetic checks with
+`python3 xilon_equality/cut_inputs.py --test | cmp - xilon_equality/cut_input_regression.json`.
