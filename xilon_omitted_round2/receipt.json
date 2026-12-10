@@ -1,0 +1,39 @@
+{
+  "archive_sha256": "8bf88046d7068d124c0f056d8f65c8c4314e7c46f64f0819708ad8c7cc3b993b",
+  "credited_configurations_by_profile": {
+    "islands": 473,
+    "mixed-dag": 1989
+  },
+  "frame_lengths": [
+    819664,
+    400784,
+    100136,
+    267004
+  ],
+  "manifest_sha256": "9abb69f7469e95b8af6363f90acb8421a8de45cf8027c462b78fbe4f941c5931",
+  "prior_open": 41029,
+  "prior_receipt_sha256": "49b644de04fcc5830229d7c3ae3d4e76d5f0a63073c06337edf0292909b62d7c",
+  "remaining": 38567,
+  "remaining_cases_by_head_length": {
+    "8": 1594,
+    "9": 9470,
+    "10": 22314,
+    "11": 5189
+  },
+  "remaining_heads": 24445,
+  "schema": "xilon.omitted.round2.cumulative.v1",
+  "source_archives": [
+    "ede3d4750d02df200b3d4966dfd55f4c3591ebb903f4cba42592ca1ab2bd7e58",
+    "6b9026faad8367367e5bf3a63db004197ef5c6ce74835224af99ac86447ac9e2",
+    "14ba0262272b95a0b6f8dff1aca75266acc5f3d8f4a93fa9a7d0079ea8aa52ed",
+    "c162420acea5a0465df2ad9dcf5136c50350e68d44cd844dee3cf3a9520e1ccb"
+  ],
+  "verified_cases_by_head_length": {
+    "8": 1022,
+    "9": 258,
+    "10": 1182
+  },
+  "verified_new_configurations": 2462,
+  "verified_new_heads": 1248,
+  "verified_outer_nodes": 967710
+}

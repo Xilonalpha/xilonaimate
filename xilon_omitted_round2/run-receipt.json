@@ -1,0 +1,158 @@
+{
+  "per_f": [
+    {
+      "bounded": 54,
+      "f": 12,
+      "impossible": 0,
+      "max_bounded_weight": 512,
+      "open": 23
+    },
+    {
+      "bounded": 54,
+      "f": 13,
+      "impossible": 0,
+      "max_bounded_weight": 512,
+      "open": 47
+    },
+    {
+      "bounded": 52,
+      "f": 14,
+      "impossible": 0,
+      "max_bounded_weight": 500,
+      "open": 83
+    },
+    {
+      "bounded": 44,
+      "f": 15,
+      "impossible": 0,
+      "max_bounded_weight": 504,
+      "open": 132
+    },
+    {
+      "bounded": 37,
+      "f": 16,
+      "impossible": 0,
+      "max_bounded_weight": 512,
+      "open": 194
+    },
+    {
+      "bounded": 28,
+      "f": 17,
+      "impossible": 0,
+      "max_bounded_weight": 512,
+      "open": 269
+    },
+    {
+      "bounded": 20,
+      "f": 18,
+      "impossible": 0,
+      "max_bounded_weight": 512,
+      "open": 365
+    },
+    {
+      "bounded": 16,
+      "f": 19,
+      "impossible": 0,
+      "max_bounded_weight": 448,
+      "open": 474
+    },
+    {
+      "bounded": 17,
+      "f": 20,
+      "impossible": 0,
+      "max_bounded_weight": 488,
+      "open": 610
+    },
+    {
+      "bounded": 14,
+      "f": 21,
+      "impossible": 0,
+      "max_bounded_weight": 512,
+      "open": 778
+    },
+    {
+      "bounded": 13,
+      "f": 22,
+      "impossible": 1,
+      "max_bounded_weight": 512,
+      "open": 988
+    },
+    {
+      "bounded": 12,
+      "f": 23,
+      "impossible": 10,
+      "max_bounded_weight": 504,
+      "open": 1233
+    },
+    {
+      "bounded": 12,
+      "f": 24,
+      "impossible": 48,
+      "max_bounded_weight": 495,
+      "open": 1515
+    },
+    {
+      "bounded": 14,
+      "f": 25,
+      "impossible": 171,
+      "max_bounded_weight": 496,
+      "open": 1773
+    },
+    {
+      "bounded": 19,
+      "f": 26,
+      "impossible": 523,
+      "max_bounded_weight": 492,
+      "open": 1894
+    },
+    {
+      "bounded": 25,
+      "f": 27,
+      "impossible": 1435,
+      "max_bounded_weight": 496,
+      "open": 1550
+    },
+    {
+      "bounded": 56,
+      "f": 28,
+      "impossible": 3208,
+      "max_bounded_weight": 512,
+      "open": 454
+    },
+    {
+      "bounded": 1,
+      "f": 29,
+      "impossible": 4564,
+      "max_bounded_weight": 38,
+      "open": 0
+    }
+  ],
+  "profiles_sha256": {
+    "12": "dec51d7b8bac77ac3f6882d7846180fbabf5e12c1e21df199f71c333c4903fce",
+    "13": "e42c47fc305bc32735ce512ad388c0aadeb54294cc34e51edaa794baca07df91",
+    "14": "1d7ef480a61d43632b97a5b76da54653609eece6ca3a67c1bd566d7d10519f86",
+    "15": "ec4f511de16b648eae0df1f23aeb490e7caa05f212df64f7fadf58b9611a2cad",
+    "16": "8c48be67a59194dea0d0c898fdc851b4e7782b8cf4221f9ca6e8cc738ef92d6b",
+    "17": "501aa24462f3651e82f10eb55040c523972e6343558f1dc9c5aee25bbbae0d3e",
+    "18": "242f4da63d277e29cf297247f7cfe1c83839eae4ca06785a57144c689be1a032",
+    "19": "61fa0b227b2a27c9b66198b3453be6f579400606b0f12936a661e64e5c1cce88",
+    "20": "397d2073d7fe5ef721a535118821aba4ebf223a0ae96d3cc20ba866b5668c428",
+    "21": "e4c5a1057ab75ea2b8d7050d5ce350d8447e75ebba77f3d2b78400f11db1f748",
+    "22": "7fe657fe3b48df7c38626a1d8d56e270829f77202771c0ae0a1fd7a0396a0ef8",
+    "23": "7a19ca2e942bd9694676672ae9a6e34852b67baca14dd677c95942069bf0409d",
+    "24": "6673d6afbe9240d0451983aa1bdbaa94e8ef30bd40ae805fa7b9628ea507035e",
+    "25": "a8f865bdaedd93098bb2ecd9dbdc766f709357a99f077e608ed4fa12ac705b3e",
+    "26": "6c67faaf0a0ea71cb41f2fbcb4f5760a07db06840002947c30edd8d78dfe4932",
+    "27": "6a0cdaf06bf443a4a171823ef4b907e75441178e159a73ad8525dda5aea2513a",
+    "28": "53d2e04af898aaccf8ac491f7add8f34112e6e524754502aa108e4e26b89d793",
+    "29": "2a40d0ca1cb202814a42013ce6e09e5914c386df36dcc9658d4fe8c065076808"
+  },
+  "remaining_f_for_shortest": 28,
+  "schema": "xilon.retained-run-profiles.joint.v1",
+  "states": 1169,
+  "totals": {
+    "bounded": 488,
+    "impossible": 9960,
+    "open": 12382
+  }
+}

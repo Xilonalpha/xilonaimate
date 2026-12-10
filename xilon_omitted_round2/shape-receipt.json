@@ -1,0 +1,160 @@
+{
+  "exhaustive_local_schedule_length": 19,
+  "local_pareto_states": 121,
+  "per_f": [
+    {
+      "bounded": 54,
+      "f": 12,
+      "impossible": 0,
+      "max_bounded_weight": 512,
+      "open": 23
+    },
+    {
+      "bounded": 55,
+      "f": 13,
+      "impossible": 0,
+      "max_bounded_weight": 512,
+      "open": 46
+    },
+    {
+      "bounded": 54,
+      "f": 14,
+      "impossible": 0,
+      "max_bounded_weight": 504,
+      "open": 81
+    },
+    {
+      "bounded": 49,
+      "f": 15,
+      "impossible": 0,
+      "max_bounded_weight": 504,
+      "open": 127
+    },
+    {
+      "bounded": 41,
+      "f": 16,
+      "impossible": 0,
+      "max_bounded_weight": 510,
+      "open": 190
+    },
+    {
+      "bounded": 35,
+      "f": 17,
+      "impossible": 0,
+      "max_bounded_weight": 504,
+      "open": 262
+    },
+    {
+      "bounded": 25,
+      "f": 18,
+      "impossible": 0,
+      "max_bounded_weight": 500,
+      "open": 360
+    },
+    {
+      "bounded": 19,
+      "f": 19,
+      "impossible": 0,
+      "max_bounded_weight": 510,
+      "open": 471
+    },
+    {
+      "bounded": 18,
+      "f": 20,
+      "impossible": 0,
+      "max_bounded_weight": 492,
+      "open": 609
+    },
+    {
+      "bounded": 17,
+      "f": 21,
+      "impossible": 0,
+      "max_bounded_weight": 504,
+      "open": 775
+    },
+    {
+      "bounded": 16,
+      "f": 22,
+      "impossible": 1,
+      "max_bounded_weight": 500,
+      "open": 985
+    },
+    {
+      "bounded": 15,
+      "f": 23,
+      "impossible": 10,
+      "max_bounded_weight": 504,
+      "open": 1230
+    },
+    {
+      "bounded": 17,
+      "f": 24,
+      "impossible": 48,
+      "max_bounded_weight": 507,
+      "open": 1510
+    },
+    {
+      "bounded": 17,
+      "f": 25,
+      "impossible": 171,
+      "max_bounded_weight": 496,
+      "open": 1770
+    },
+    {
+      "bounded": 20,
+      "f": 26,
+      "impossible": 523,
+      "max_bounded_weight": 492,
+      "open": 1893
+    },
+    {
+      "bounded": 30,
+      "f": 27,
+      "impossible": 1435,
+      "max_bounded_weight": 492,
+      "open": 1545
+    },
+    {
+      "bounded": 63,
+      "f": 28,
+      "impossible": 3208,
+      "max_bounded_weight": 510,
+      "open": 447
+    },
+    {
+      "bounded": 1,
+      "f": 29,
+      "impossible": 4564,
+      "max_bounded_weight": 38,
+      "open": 0
+    }
+  ],
+  "profiles_sha256": {
+    "12": "554b94e382bbfe9e7db0bb998cf3bee1262c852ef6a5543c1972e13fa02abbac",
+    "13": "62c6a6c6b4fe732cf32adc352b2fbac201295959b5c6708766b170c7922b26dc",
+    "14": "09484c036ffdae46e479350c5fe234a8ba5c51219dbc124dd01eb753caf2663d",
+    "15": "1b8ec58b11dc7ed3b79779b12c017672bb69024158af969aeeeed9a81c51ef75",
+    "16": "b0d84856812d013db3704a8a82d04131de929094ec6ef2d469dbc79145eb34c7",
+    "17": "240cdc5ca2676a708359a44ea35c6e3d41642191e7205e51ac68c1b74aafe44a",
+    "18": "557be7e23d55b30b939fb4340b540890a598d5fbaa1d8af8027b74a2e75ebd6f",
+    "19": "7cc63770b5b63a926c18ac381e71c4e796e1a2fd73ccbd6e22431d9e2dd0768f",
+    "20": "2cc47b34643833b705a0d3eb89ab83ea72bf0f17247ab05f9f67ea6c6365e603",
+    "21": "0b6f92776e6d24afb61666b89c3d4cbe40b3e76a56f4e7267ac8913f6339a557",
+    "22": "ad676c22de905e66f963ce64b4c61b594640c6dd7a7f6fc737bebf4431f51266",
+    "23": "d60b12c91d95a3e9820e38d056d0c792801ae3f5881787ecfddc9cd6668d6e3c",
+    "24": "c405582201950d48f6db4ea473de1a1da3d37bbf0af6da02dba3a9fd538db93d",
+    "25": "2999a02b24226bf835d1092eed08f3d4f8a2f8d301bd7b3b92d3e434e5186780",
+    "26": "586063814ebbc3b36f600c39a4d3db5b6b8bf074318b4aefd1c279aab1eb2c60",
+    "27": "4273e74fc3322347e058048009fba31c837489e1c684f5ea6279e1d141905989",
+    "28": "aca7c4b3c6127537d05a278dea440169ea1e1f822476a21a8efa061b76da8361",
+    "29": "2a40d0ca1cb202814a42013ce6e09e5914c386df36dcc9658d4fe8c065076808"
+  },
+  "remaining_f_for_shortest": 28,
+  "schema": "xilon.retained-run-profiles.birthtimes.v1",
+  "states": 1169,
+  "totals": {
+    "bounded": 546,
+    "impossible": 9960,
+    "open": 12324
+  }
+}

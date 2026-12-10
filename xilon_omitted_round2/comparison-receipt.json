@@ -1,0 +1,15 @@
+{
+  "newly_bounded": 483,
+  "old_totals": {
+    "bounded": 63,
+    "impossible": 9960,
+    "open": 12807
+  },
+  "schema": "xilon.run-profiles.monotonic.v1",
+  "transitions": {
+    "bounded->bounded": 63,
+    "impossible->impossible": 9960,
+    "open->bounded": 483,
+    "open->open": 12324
+  }
+}
