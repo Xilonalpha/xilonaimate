@@ -89,3 +89,8 @@ Run `python3 xilon_equality/block_laws.py --test | cmp - xilon_equality/block_la
 hypothesis on the periodic and full products, deriving the exact
 extra deficit from the trailing zeros of the overlap.
 Run `python3 xilon_equality/block_interaction.py --test | cmp - xilon_equality/block_interaction_regression.json`.
+
+[Consecutive-phase quarter boundary](MIXED_QUARTER.md) extends
+the large-gap classification and identifies a second equality
+family with four blocks. Run
+`python3 xilon_equality/mixed_quarter.py --test | cmp - xilon_equality/mixed_quarter_regression.json`.
