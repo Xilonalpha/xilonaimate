@@ -1,0 +1,17 @@
+{
+  "category": "No exclusions credited by this geometry-only diagnostic",
+  "configurations": {
+    "cyclic": 33721,
+    "phase_caps": 38567,
+    "projected": 24414
+  },
+  "heads": {
+    "cyclic": 23461,
+    "phase_caps": 24445,
+    "projected": 18368
+  },
+  "test_random_actual_chains": {
+    "chains": 12000,
+    "two_rise_heads": 417
+  }
+}
