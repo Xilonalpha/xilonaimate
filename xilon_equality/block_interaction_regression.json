@@ -1,0 +1,316 @@
+{
+  "explicit_certificates": [
+    {
+      "anchor": 125,
+      "gap": 1,
+      "leading_run": 5,
+      "result": {
+        "age_bound": 9,
+        "carries": 5,
+        "deficit": 1,
+        "operand_phases": [
+          3,
+          3
+        ],
+        "t": 3,
+        "vertex": 11
+      },
+      "theorem_applies": false
+    },
+    {
+      "anchor": 245,
+      "gap": 1,
+      "leading_run": 4,
+      "result": {
+        "age_bound": 8,
+        "carries": 4,
+        "deficit": 0,
+        "operand_phases": [
+          3,
+          3
+        ],
+        "t": 3,
+        "vertex": 12
+      },
+      "theorem_applies": false
+    },
+    {
+      "anchor": 965,
+      "gap": 2,
+      "leading_run": 4,
+      "result": {
+        "age_bound": 9,
+        "carries": 5,
+        "deficit": 1,
+        "operand_phases": [
+          3,
+          3
+        ],
+        "t": 3,
+        "vertex": 15
+      },
+      "theorem_applies": false
+    },
+    {
+      "anchor": 32725,
+      "gap": 1,
+      "leading_run": 9,
+      "result": {
+        "age_bound": 17,
+        "carries": 9,
+        "deficit": 1,
+        "operand_phases": [
+          4,
+          4
+        ],
+        "t": 4,
+        "vertex": 20
+      },
+      "theorem_applies": false
+    },
+    {
+      "anchor": 65365,
+      "gap": 1,
+      "leading_run": 8,
+      "result": {
+        "age_bound": 16,
+        "carries": 8,
+        "deficit": 0,
+        "operand_phases": [
+          4,
+          4
+        ],
+        "t": 4,
+        "vertex": 21
+      },
+      "theorem_applies": false
+    },
+    {
+      "anchor": 4178005,
+      "gap": 6,
+      "leading_run": 8,
+      "result": {
+        "age_bound": 17,
+        "carries": 9,
+        "deficit": 1,
+        "operand_phases": [
+          4,
+          4
+        ],
+        "t": 4,
+        "vertex": 32
+      },
+      "theorem_applies": false
+    },
+    {
+      "anchor": 2147472725,
+      "gap": 1,
+      "leading_run": 17,
+      "result": {
+        "age_bound": 33,
+        "carries": 17,
+        "deficit": 1,
+        "operand_phases": [
+          5,
+          5
+        ],
+        "t": 5,
+        "vertex": 37
+      },
+      "theorem_applies": false
+    },
+    {
+      "anchor": 4294923605,
+      "gap": 1,
+      "leading_run": 16,
+      "result": {
+        "age_bound": 32,
+        "carries": 16,
+        "deficit": 0,
+        "operand_phases": [
+          5,
+          5
+        ],
+        "t": 5,
+        "vertex": 38
+      },
+      "theorem_applies": false
+    },
+    {
+      "anchor": 70367670457685,
+      "gap": 14,
+      "leading_run": 16,
+      "result": {
+        "age_bound": 33,
+        "carries": 17,
+        "deficit": 1,
+        "operand_phases": [
+          5,
+          5
+        ],
+        "t": 5,
+        "vertex": 65
+      },
+      "theorem_applies": false
+    },
+    {
+      "anchor": 9223372036138947925,
+      "gap": 1,
+      "leading_run": 33,
+      "result": {
+        "age_bound": 65,
+        "carries": 33,
+        "deficit": 1,
+        "operand_phases": [
+          6,
+          6
+        ],
+        "t": 6,
+        "vertex": 70
+      },
+      "theorem_applies": false
+    },
+    {
+      "anchor": 18446744070846240085,
+      "gap": 1,
+      "leading_run": 32,
+      "result": {
+        "age_bound": 64,
+        "carries": 32,
+        "deficit": 0,
+        "operand_phases": [
+          6,
+          6
+        ],
+        "t": 6,
+        "vertex": 71
+      },
+      "theorem_applies": false
+    },
+    {
+      "anchor": 19807040623954398381390255445,
+      "gap": 30,
+      "leading_run": 32,
+      "result": {
+        "age_bound": 65,
+        "carries": 33,
+        "deficit": 1,
+        "operand_phases": [
+          6,
+          6
+        ],
+        "t": 6,
+        "vertex": 130
+      },
+      "theorem_applies": false
+    },
+    {
+      "anchor": 170141183460469231728612846370265847125,
+      "gap": 1,
+      "leading_run": 65,
+      "result": {
+        "age_bound": 129,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          7
+        ],
+        "t": 7,
+        "vertex": 135
+      },
+      "theorem_applies": false
+    },
+    {
+      "anchor": 340282366920938463451076778049295177045,
+      "gap": 1,
+      "leading_run": 64,
+      "result": {
+        "age_bound": 128,
+        "carries": 64,
+        "deficit": 0,
+        "operand_phases": [
+          7,
+          7
+        ],
+        "t": 7,
+        "vertex": 136
+      },
+      "theorem_applies": false
+    },
+    {
+      "anchor": 1569275433846670190873876764071681988165894123949303092565,
+      "gap": 62,
+      "leading_run": 64,
+      "result": {
+        "age_bound": 129,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          7
+        ],
+        "t": 7,
+        "vertex": 259
+      },
+      "theorem_applies": false
+    }
+  ],
+  "interaction_checks": [
+    [
+      3,
+      30,
+      12,
+      4,
+      1
+    ],
+    [
+      4,
+      147,
+      84,
+      4,
+      4
+    ],
+    [
+      5,
+      660,
+      480,
+      4,
+      11
+    ],
+    [
+      6,
+      2945,
+      2480,
+      4,
+      26
+    ],
+    [
+      7,
+      13230,
+      12096,
+      4,
+      57
+    ],
+    [
+      8,
+      59563,
+      56896,
+      4,
+      120
+    ],
+    [
+      9,
+      267240,
+      261120,
+      4,
+      247
+    ]
+  ],
+  "symbolic_t100": {
+    "deficit": 1,
+    "interaction_carries": 1,
+    "overlap": 1,
+    "periodic_carries": 0
+  }
+}

@@ -84,3 +84,8 @@ Run `python3 xilon_equality/below_half.py --test | cmp - xilon_equality/below_ha
 [Exact block laws](BLOCK_LAWS.md) compute the full deficit for two
 specified families of same-phase rises, for every separation below half.
 Run `python3 xilon_equality/block_laws.py --test | cmp - xilon_equality/block_law_regression.json`.
+
+[Block interaction](BLOCK_INTERACTION.md) removes the separation
+hypothesis on the periodic and full products, deriving the exact
+extra deficit from the trailing zeros of the overlap.
+Run `python3 xilon_equality/block_interaction.py --test | cmp - xilon_equality/block_interaction_regression.json`.
