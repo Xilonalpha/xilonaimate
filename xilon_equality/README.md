@@ -104,3 +104,7 @@ Run `python3 xilon_equality/mixed_quarter_edge.py --test | cmp - xilon_equality/
 consecutive-phase structural deficit-one bound with witnesses
 for every gap from zero through one below the quarter.
 Run `python3 xilon_equality/mixed_gap_range.py --test | cmp - xilon_equality/mixed_gap_range_regression.json`.
+
+[Sharp-quarter research note](QUARTER_NOTE.md) collects the
+assumptions, the complete argument, constructions, and scope into one
+draft. [Reproduction and literature audit](QUARTER_NOTE_AUDIT.md).

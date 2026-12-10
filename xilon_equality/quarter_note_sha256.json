@@ -1,0 +1,22 @@
+{
+  "QUARTER_NOTE.md": "cc0daa90d3f04e1bc3c428c9a4a53937cd9e8befdd182ec1a37f5c75fd14c95b",
+  "QUARTER_NOTE_AUDIT.md": "61228f3fefa412772b8c697fc62dce1af26c18a95d4abfca0309e20f8282de90",
+  "cut_inputs.py": "da95495086cc633466498031b24b0879844d36e14dc644f04e8eb5b6a52755e7",
+  "family.py": "12ee5d5264e3400193290764ced2a6b9dca4beba86371cfdd95f3da3a81f5e60",
+  "half_boundary.py": "17a9422ed296da77ace92e0a6674165f2305a73c1778021f824a02f6577359f1",
+  "half_boundary_regression.json": "84ba16d229aa81b961b1a87aef07ba6a7c0eb8747dcf9fa9db35c4b7d53669a3",
+  "half_shift.py": "623fa3f628b0819ab8f9d49bfd58f8f7398e000156ea5472a3daa23077f25d0f",
+  "mixed_gap_range.py": "dcdcf95229f3bf28fe257a6fbc0b01efcf6f5c9eda1303918bfe4f573d2ae210",
+  "mixed_gap_range_regression.json": "995cc64d5e09cf9788df5dbb3fadbcdf7ee56272ea63e1c26b15ae8ab6d166cf",
+  "mixed_phase.py": "04c258f3a03b1fd83f95e358f1b2c7e8fe648ede1684c0ba6d82754e610ba8b8",
+  "mixed_phase_regression.json": "ebf1c575d44e6484e3ceacabaa6b6fcb4bcf19a43c023d26c931a811028f0d6b",
+  "mixed_quarter.py": "15702cd2cea152c412a133672c99adedc73a0327245aaa581ea88140e3cabbcf",
+  "mixed_quarter_edge.py": "cdf2512a4cdbcb688dd379c9cfa63ba313122e0602a2776a91475ceab1f4d4d7",
+  "mixed_quarter_edge_regression.json": "a42af9bc474c5c157d5474fe26eaa0dc13776a85ccd8caf7f94d2abcd17d7ada",
+  "mixed_quarter_regression.json": "fd763a6267aa934bc7cb50cc409269a82bf0369fdd0c43de2bced239080d5c76",
+  "regression.json": "f282ae28acc16c6ea3c34a726d2850e9093467ecb99597b835f063e80c0b9784",
+  "replay.py": "e1dbf8025eac500f83e66038087cd4824e69a5438eb397ed2c7bf61a5e6a303a",
+  "same_phase.py": "a37851c47b16d3d01d28ad6d5458d01553dafd6bb02fbef03ca31924ea7db803",
+  "suffix.py": "ae1585763892f7a2d58d254d3df99c4e82eaba91737d04ebdc988f728a0bfb51",
+  "test_replay.py": "75c01d183ef03c1ec335c0ebaa46c3fd73d922dfa2781f10a750564ae4014f71"
+}
