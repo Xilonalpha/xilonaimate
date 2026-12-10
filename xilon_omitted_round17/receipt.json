@@ -1,0 +1,34 @@
+{
+  "archive_sha256": "6aafe41c221e0093417008ecfbd1b2af7e740ed7c694c31d47483c42f5b6aad7",
+  "credited_configurations_by_profile": {
+    "first-relocation": 730,
+    "scalar-chain": 1160,
+    "sorted-cover": 397,
+    "suffix-cover": 206
+  },
+  "manifest_sha256": "9abb69f7469e95b8af6363f90acb8421a8de45cf8027c462b78fbe4f941c5931",
+  "prior_open": 13771,
+  "prior_receipt_sha256": "0578ce17436c93a734c296d47f8c6bd85737b675df7c98cc6acf6ad09c7fca79",
+  "proof_pool_sha256": "8177e38c6ed07b30b611412e6ff0c9a4fbb222065f241c9dad2c5f59dc27f625",
+  "remaining": 11278,
+  "remaining_cases_by_head_length": {
+    "10": 5899,
+    "11": 188,
+    "8": 551,
+    "9": 4640
+  },
+  "remaining_heads": 4453,
+  "remaining_scope_sha256": "f93cc000698ee16b9c65631da3ecc5049662fc1d7780eab3dcc1a30decc12426",
+  "schema": "xilon.omitted.round17.exact.v1",
+  "unique_child_nodes": 2058118,
+  "unique_verified_children": 1766,
+  "verified_cases_by_head_length": {
+    "10": 1371,
+    "11": 474,
+    "8": 65,
+    "9": 583
+  },
+  "verified_new_configurations": 2493,
+  "verified_new_heads": 1103,
+  "verified_outer_nodes": 6666691
+}
