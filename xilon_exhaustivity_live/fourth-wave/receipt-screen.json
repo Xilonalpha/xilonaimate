@@ -1,0 +1,118 @@
+{
+  "all_archive_sha256": [
+    "061af1af3f78765fce8530572a3a0a6cc9b0a94b4539593a9779b5df74474f05",
+    "b6d6fc672b034b45005c91479f9b1e1f80cfd549c894599ea8348cfaf180a84d",
+    "45922f2926764b43e58508683299512f086377c9e8d475a9002edc919b919d01",
+    "4e21a305b3ae155551c1618ef0fa7a1389b2e272eef111da1633afe97a552e15",
+    "76b5e68e763faf7d41c3bbfef997d10b64ed3f86c88cf31183b6019c93fd98a0",
+    "e591e46492ac4664161cefeec71dc2805e41ac6c82cedc2f69b9a87411a3fe12",
+    "f094296c4a5835d2d12997768e5ffae85dea7f552d34cec1e4d385e201368368",
+    "4b38c7735a8987e299b49c1f784aba4fb311bce1a842d3fa41571c6be7782b5e",
+    "a2dd9b7800c32f13c77dd0e00a9c7ed2228170f37c3182cdb06650e53e2886ab",
+    "f206a3dbc9ec1fa2f0890647fdc6b444a99da6e726c7e7bbc0bf88e8f440c5ea",
+    "2238a6209a9134bfe3ae4e9ee9e3173e0e3012acd41651d8690b55fcb228bebd",
+    "65b61baff7b6fd6d3ec4626ad44be25baa8412be75c710583faf680a63c1d18d"
+  ],
+  "all_proved_cases": 28774,
+  "all_proved_heads": 9783,
+  "manifest_sha256": "9abb69f7469e95b8af6363f90acb8421a8de45cf8027c462b78fbe4f941c5931",
+  "new_archives": [
+    {
+      "archive_sha256": "4b38c7735a8987e299b49c1f784aba4fb311bce1a842d3fa41571c6be7782b5e",
+      "closed_families_by_head_length": {
+        "8": 318
+      },
+      "families_closed": 318,
+      "manifest_sha256": "9abb69f7469e95b8af6363f90acb8421a8de45cf8027c462b78fbe4f941c5931",
+      "nodes": {
+        "carry": 2300,
+        "phase": 46112,
+        "prefix": 101701,
+        "split": 149795
+      },
+      "omitted_configurations_closed": 1272,
+      "omitted_still_unresolved": 134087,
+      "schema": "xilon.second-rise.exact.v1"
+    },
+    {
+      "archive_sha256": "a2dd9b7800c32f13c77dd0e00a9c7ed2228170f37c3182cdb06650e53e2886ab",
+      "closed_families_by_head_length": {
+        "8": 574
+      },
+      "families_closed": 574,
+      "manifest_sha256": "9abb69f7469e95b8af6363f90acb8421a8de45cf8027c462b78fbe4f941c5931",
+      "nodes": {
+        "carry": 2478,
+        "phase": 46911,
+        "prefix": 100160,
+        "split": 148975
+      },
+      "omitted_configurations_closed": 1336,
+      "omitted_still_unresolved": 134023,
+      "schema": "xilon.second-rise.exact.v1"
+    },
+    {
+      "archive_sha256": "f206a3dbc9ec1fa2f0890647fdc6b444a99da6e726c7e7bbc0bf88e8f440c5ea",
+      "closed_families_by_head_length": {
+        "8": 1496
+      },
+      "families_closed": 1496,
+      "manifest_sha256": "9abb69f7469e95b8af6363f90acb8421a8de45cf8027c462b78fbe4f941c5931",
+      "nodes": {
+        "carry": 9268,
+        "phase": 11924,
+        "prefix": 129282,
+        "split": 148978
+      },
+      "omitted_configurations_closed": 1549,
+      "omitted_still_unresolved": 133810,
+      "schema": "xilon.second-rise.exact.v1"
+    },
+    {
+      "archive_sha256": "2238a6209a9134bfe3ae4e9ee9e3173e0e3012acd41651d8690b55fcb228bebd",
+      "closed_families_by_head_length": {
+        "8": 2650
+      },
+      "families_closed": 2650,
+      "manifest_sha256": "9abb69f7469e95b8af6363f90acb8421a8de45cf8027c462b78fbe4f941c5931",
+      "nodes": {
+        "carry": 3381,
+        "phase": 19444,
+        "prefix": 128489,
+        "split": 148664
+      },
+      "omitted_configurations_closed": 2650,
+      "omitted_still_unresolved": 132709,
+      "schema": "xilon.second-rise.exact.v1"
+    },
+    {
+      "archive_sha256": "65b61baff7b6fd6d3ec4626ad44be25baa8412be75c710583faf680a63c1d18d",
+      "closed_families_by_head_length": {
+        "8": 629
+      },
+      "families_closed": 629,
+      "manifest_sha256": "9abb69f7469e95b8af6363f90acb8421a8de45cf8027c462b78fbe4f941c5931",
+      "nodes": {
+        "carry": 98,
+        "phase": 7816,
+        "prefix": 21362,
+        "split": 28647
+      },
+      "omitted_configurations_closed": 629,
+      "omitted_still_unresolved": 134730,
+      "schema": "xilon.second-rise.exact.v1"
+    }
+  ],
+  "newly_proved_cases": 7436,
+  "newly_proved_heads": 5667,
+  "open_heads_by_length": {
+    "8": 1297,
+    "9": 16502,
+    "10": 32905,
+    "11": 25797
+  },
+  "previous_open": 114021,
+  "previous_receipt_sha256": "dbf6d8d35787762d7db7e523cadb289359a1a87cd8f4547054bcbdc247c8fd3a",
+  "remaining": 106585,
+  "schema": "xilon.second-rise.increment.v3"
+}
