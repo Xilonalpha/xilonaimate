@@ -75,3 +75,8 @@ Run `python3 xilon_equality/half_boundary.py --test | cmp - xilon_equality/half_
 [Consecutive-phase operands](MIXED_PHASE.md) classifies large
 leading gaps for a mixed-phase first rise and gives exact witnesses.
 Run `python3 xilon_equality/mixed_phase.py --test | cmp - xilon_equality/mixed_phase_regression.json`.
+
+[First separation below half](BELOW_HALF.md) classifies both exact
+equality and deficit one, including an explicit equality family
+whose prefix starts at just three quarters of its possible weight.
+Run `python3 xilon_equality/below_half.py --test | cmp - xilon_equality/below_half_regression.json`.
