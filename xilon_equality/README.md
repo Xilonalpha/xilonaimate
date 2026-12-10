@@ -80,3 +80,7 @@ Run `python3 xilon_equality/mixed_phase.py --test | cmp - xilon_equality/mixed_p
 equality and deficit one, including an explicit equality family
 whose prefix starts at just three quarters of its possible weight.
 Run `python3 xilon_equality/below_half.py --test | cmp - xilon_equality/below_half_regression.json`.
+
+[Exact block laws](BLOCK_LAWS.md) compute the full deficit for two
+specified families of same-phase rises, for every separation below half.
+Run `python3 xilon_equality/block_laws.py --test | cmp - xilon_equality/block_law_regression.json`.
