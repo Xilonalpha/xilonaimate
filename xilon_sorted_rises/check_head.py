@@ -132,8 +132,8 @@ def coupled_prefix(graph,j,start,lo,hi,P,strong_final=False):
     return w
 
 
-def check(graph,j,start,proof,raw=None,strong_final=False):
-    n=len(graph); T=1<<(n-2)
+def check(graph,j,start,proof,raw=None,strong_final=False,threshold=None):
+    n=len(graph); T=(1<<(n-2)) if threshold is None else threshold
     D=domain(graph,j,start) if raw is None else raw
     P=polys(graph)
     phase=((j-1,1,False),(j,1,True),(n-1,2,False),(n,2,True))
@@ -155,6 +155,20 @@ def check(graph,j,start,proof,raw=None,strong_final=False):
                 point[i]=z+1 if high else z-1
                 s=compare(graph,a,point,h)
                 if (s>=0 if req else s<0):raise ValueError('phase does not imply cutoff')
+            elif typ==4:
+                node,h,req=phase[k]
+                if not start<=i<n or bool(high)!=req:raise ValueError('bad sorted phase cut')
+                seen=set(D)
+                for t in range(start,n-1):
+                    c=tuple(int(x==t)-int(x==t+1) for x in range(n))
+                    if (c,0) not in seen:raise ValueError('unproved suffix order')
+                ch=(lo if req else hi)[:]
+                if high:
+                    for t in range(i,n):ch[t]=max(ch[t],z+1)
+                else:
+                    for t in range(start,i+1):ch[t]=z-1 if ch[t] is None else min(ch[t],z-1)
+                s=compare(graph,node,ch,h)
+                if (s>=0 if req else s<0):raise ValueError('bad sorted phase cutoff')
             elif typ in (2,3):
                 p0,q=graph[-1]
                 w=carry(graph,j,lo,hi) if typ==2 else coupled_prefix(graph,j,start,lo,hi,P,strong_final)
@@ -216,7 +230,11 @@ def audit(a):
         if q is None:continue
         counts[q['status']]+=1
         if q['status']!='closed':continue
-        v=check(g[:k],j,end,q['proof'])
+        natural=1<<(k-2)
+        limit=q.get('threshold',natural)
+        if type(limit) is not int or limit>natural or (a.strict and limit!=natural-1):
+            raise ValueError('wrong prefix threshold')
+        v=check(g[:k],j,end,q['proof'],threshold=limit)
         if sum(v.values())!=q['nodes']:raise ValueError('node count mismatch')
         stats.update(v);by[i]+=1
     if rows:raise ValueError('unknown cells')
@@ -229,5 +247,6 @@ def audit(a):
 if __name__=='__main__':
     a=inputs()
     a.add_argument('--length',type=int)
+    a.add_argument('--strict',action='store_true')
     p=a.parse_args()
     print(json.dumps(audit(p),indent=2,sort_keys=True))

@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <iostream>
 #include <map>
+#include <numeric>
 #include <tuple>
 #include <sstream>
 #include <string>
@@ -17,13 +18,14 @@ int ratio(const Z& a,const Z& b){
  int t=bits(a)-bits(b);if(t>=0?a<(b<<t):(a<<(-t))<b)--t;return t;
 }
 struct E{
- int n,j,end,ms,rs,h,q,budget,V=0,threshold;
+ int n,j,end,ms,rs,h,q,budget,V=0,threshold,margin=0;
  I a,b; std::vector<I> pol,rows;
  I rhs; std::vector<std::tuple<int,int,bool>> phases;
  J coefficients; I sums,small;
  bool read(){
   if(!(std::cin>>n>>j>>end))return false;
-  threshold=1<<(n-2);
+  if(n<3||n>11||margin<0||margin>=(1<<(n-2)))throw std::runtime_error("invalid prefix parameters");
+  threshold=(1<<(n-2))-margin;
   a.resize(n);b.resize(n);
   for(auto& u:a)std::cin>>u;
   for(auto& u:b)std::cin>>u;
@@ -56,6 +58,7 @@ struct E{
    return true;
   };
   while(true){
+   if(std::accumulate(lo.begin(),lo.end(),0)>1200)throw std::runtime_error("bit_resource");
    for(int i=0;i<n;i++)if(hi[i]!=-1&&hi[i]<lo[i])return finish("\"empty\"");
    bool again=false;
    for(int k=0;k<int(rows.size());++k){
@@ -180,6 +183,7 @@ struct E{
 };
 int main(int argc,char**argv){
  E z;z.budget=argc>1?std::stoi(argv[1]):100000;
+ z.margin=argc>2?std::stoi(argv[2]):0;
  while(z.read()){
   z.V=0;
   try{
