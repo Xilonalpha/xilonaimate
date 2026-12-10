@@ -1,0 +1,39 @@
+# XILONAI: equality and stability in Knuth–Stolarsky
+
+**Research pivot, 10 December 2026.** The previous numerical goal of
+bringing the omitted register to zero is suspended. The last public
+checkpoint, [round 19 at commit 4bea869](https://github.com/Xilonalpha/xilonaimate/tree/4bea869c94c6ddbf65f97669c7204b9379fc7e30/xilon_omitted_round19),
+retains **9,486** open configurations. Its algorithms, counts,
+certificates, and archives are unchanged. This directory is a separate
+research track, not an update to that register.
+
+The goal is an all-(s) structural theorem for equality and small
+deficit, including unrestricted chains. The first notes prove a
+restricted classification and isolate the precise obstruction to
+extending it. They do **not** claim a complete classification or
+priority.
+
+- [Literature and novelty audit](LITERATURE.md)
+- [Exact structural lemmas and proofs](PROOFS.md)
+- [Portable exact regression receipt](regression.json)
+
+The program reuses the XILON PROOF ENGINE's block scorer in
+`xilon_proof_kernel/check.py` and independently normalizes sparse carry
+columns. The cut ledger requires only exact integers and specified
+addition-chain predecessors. It can verify individual witnesses without
+trusting a candidate generator or invoking the general inequality.
+
+From the repository root:
+
+```sh
+python3 xilon_equality/test_replay.py | cmp - xilon_equality/regression.json
+python3 xilon_equality/replay.py /path/to/chain.json
+python3 xilon_equality/family.py 100
+```
+
+A chain file contains `values` and `parents` (0-based pairs, one per
+addition after the initial 1). The test ranges are only regressions; the
+mathematical statements in the note have their own hypotheses.
+
+The parametric descriptor verifies the anchored-grid construction
+without materializing its exponentially large endpoint or bit support.
