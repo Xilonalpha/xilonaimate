@@ -37,3 +37,17 @@ mathematical statements in the note have their own hypotheses.
 
 The parametric descriptor verifies the anchored-grid construction
 without materializing its exponentially large endpoint or bit support.
+
+## Tail after the last nonliteral rise
+
+[SUFFIX.md](SUFFIX.md) proves a reduction for arbitrary small-step count
+and arbitrary nonnegative deficit, given the nonnegative-prefix bound.
+At deficit zero or one the last nonliteral rise cannot be bypassed.
+After the first subsequent small step the remainder consists of forced
+binomial lifts, with an exact relation criterion for a single carry.
+The classification of the cut's possible inputs is still open here.
+
+```sh
+python3 xilon_equality/suffix.py /path/to/chain.json
+python3 xilon_equality/test_suffix.py | cmp - xilon_equality/suffix_regression.json
+```
