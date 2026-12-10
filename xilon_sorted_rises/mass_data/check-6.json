@@ -1,0 +1,19 @@
+{
+  "archive_sha256": "d36ce47fb6a6012a1fc1a2e538e8bd4c6a0394aeec31bde02b477906a9318e66",
+  "partitions_by_id": {
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,4],[8,7],[10,9]]:9": 115
+  },
+  "proof_stats": {
+    "cover": 5,
+    "phase": 21144,
+    "prefix": 36948,
+    "row": 42,
+    "split": 58006,
+    "strong-bounds": 4,
+    "strong-phase": 1,
+    "strong-transport": 2
+  },
+  "verified_ids": [
+    "[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,4],[8,7],[10,9]]:9"
+  ]
+}

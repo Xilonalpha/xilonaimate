@@ -1,5 +1,8 @@
 """Independent exact replay for the GMP producer. No GMP or solver is trusted."""
 from collections import Counter
+from functools import lru_cache
+from functools import reduce
+from operator import or_
 import gzip
 import hashlib
 import json
@@ -36,9 +39,36 @@ def compare(graph,k,coords,level):
     return (v[-1]>target)-(v[-1]<target)
 
 
+@lru_cache(maxsize=16384)
+def packed_coefficients(support,pattern):
+    fixed=sum(1<<i for i,g in enumerate(pattern) if g>=0)
+    scale=sum(g for g in pattern if g>=0)
+    memo={0:0}
+    def ex(m):
+        z=memo.get(m)
+        if z is None:
+            b=m&-m
+            z=ex(m^b)+pattern[b.bit_length()-1]
+            memo[m]=z
+        return z
+    out=Counter()
+    for m in support:
+        out[m&~fixed]+=1<<(scale-ex(m&fixed))
+    return scale,tuple(out.items()),sum(v.bit_count() for v in out.values())
+
+
+@lru_cache(maxsize=512)
+def support_union(support):
+    return reduce(or_,support,0)
+
+
+def fixed_input(support,lo,hi):
+    mask=support_union(support)
+    return tuple(g if g==hi[i] and (mask>>i)&1 else -1 for i,g in enumerate(lo))
+
+
 def atom_census(support,lo,hi):
-    fixed=sum(1<<i for i in range(len(lo)) if lo[i]==hi[i])
-    scale=sum(lo[i] for i in range(len(lo)) if fixed>>i&1)
+    scale,out,_=packed_coefficients(tuple(support),fixed_input(tuple(support),lo,hi))
     memo={0:0}
     def ex(m):
         z=memo.get(m)
@@ -47,11 +77,8 @@ def atom_census(support,lo,hi):
             z=ex(m^b)+lo[b.bit_length()-1]
             memo[m]=z
         return z
-    out=Counter()
-    for m in support:
-        out[m&~fixed]+=1<<(scale-ex(m&fixed))
     X=Counter()
-    for m,v in out.items():
+    for m,v in out:
         e=-scale-ex(m)
         while v:
             b=v&-v;v-=b
@@ -70,9 +97,9 @@ def carry(graph,j,lo,hi):
     return w
 
 
-def head_ones(atoms,lo,level=1):
+def head_ones(atoms,lo,level=1,demands=()):
     if not atoms:return 0
-    q=max(0,min(16,lo)-2,-min(atoms))
+    q=max([0,min(16,lo)-2,-min(atoms)]+[min(16,t)-h for h,t in demands])
     rows=sorted(atoms.items(),reverse=True)
     total=0; seen=0; cum=[]; data=[]
     for e,n in rows:
@@ -82,8 +109,8 @@ def head_ones(atoms,lo,level=1):
     from bisect import bisect_left
     cap=seen
     targets=[(1,1<<(q+level))]
-    if level==1:
-        targets.extend((c,(4<<q)-(1<<(q+2-c))) for c in range(2,min(16,lo)+1))
+    for h,t in demands:
+        targets.extend((c,(1<<(h+q))-(1<<(q+h-c))) for c in range(2,min(16,t)+1))
     for slots,target in targets:
         i=bisect_left(cum,target)
         if i==len(cum):return 0
@@ -124,9 +151,16 @@ def coupled_prefix(graph,j,start,lo,hi,P,strong_final=False):
         cap=w[p]+w[q];k=i+1
         if k in (j,n):cap-=max(a,b)+1
         elif hi[i]==lo[i] and a==b:cap-=1
-        if k in (n,j,n-1) or k<=start:
-            bins=atom_census(P[k],lo,hi)
-            v=(sum(bins.values()) if k<j else head_ones(bins,lo[n-1]) if k==n-1 else final_window(P[k],lo,hi) if k==n and strong_final else head_ones(bins,0,2 if k==n else 1))
+        demands=tuple((h,lo[t-1]+h-int(graph[t-1][1]>=j)-1)
+                      for t,h in ((j,1),(n,2)) if graph[t-1][0]==k)
+        if k in (n,j,n-1) or k<=start or demands:
+            if k<j and not demands:
+                S=P[k];v=packed_coefficients(tuple(S),fixed_input(tuple(S),lo,hi))[2]
+            else:
+                bins=atom_census(P[k],lo,hi)
+                v=head_ones(bins,0,2 if k==n else int(k>=j),demands)
+                if k==n and strong_final and graph[-1]==(n-1,n-1):
+                    v=min(v,final_window(P[k],lo,hi))
             cap=min(cap,v)
         w.append(cap)
     return w

@@ -152,13 +152,18 @@ struct E{
       }
       return cap+1;
     };
-    int q=required(Z(k==n?4:2)<<all);
+    int level=(k==n?2:int(k>=j));
+    int q=required(Z(1)<<(all+level));
     int upper=(q>cap)?0:cap-q+1;
-    if(k==n-1){
-      // A tiny last factor forces several leading ones in [2,4).
-      const Z four=Z(4)<<all;
-      for(int c=2;c<=std::min(16,lo[n-1]);++c){
-        q=required(four-(Z(1)<<(all+2-c)));
+    // At a rise, the shifted minor cannot supply more than its
+    // binade upper endpoint. The actual major must already contain
+    // a head of ones immediately below the next power of two.
+    for(int t:{j,n})if(a[t-1]==k){
+      int next=(t==j?1:2), minor=int(b[t-1]>=j);
+      int L=lo[t-1]+next-minor-1;
+      const Z head=Z(1)<<(all+next);
+      for(int c=2;c<=std::min(16,L);++c){
+        q=required(head-(Z(1)<<(all+next-c)));
         if(q>cap)return 0;
         upper=std::min(upper,cap-q+c);
       }
@@ -170,8 +175,8 @@ struct E{
     int v=w[a[i]]+w[b[i]];
     if(i+1==j||i+1==n)v-=1+std::max(g,t);
     else if(hi[i]==lo[i]&&t==g)--v;
-    if(i+1==n || i+1==j || i+1==n-1 || i+1<=end)
-      v=std::min(v,capped(i+1,i+1>=j));
+    if(i+1==n || i+1==j || i+1==n-1 || i+1<=end || i+1==a[j-1])
+      v=std::min(v,capped(i+1,i+1>=j||i+1==a[j-1]));
     w[i+1]=v;
     if(v<=0)return finish("\"prefix\"");
    }
