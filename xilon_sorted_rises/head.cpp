@@ -19,9 +19,10 @@ int ratio(const Z& a,const Z& b){
 }
 struct E{
  int n,j,end,ms,rs,h,q,budget,V=0,threshold,margin=0,open_leaves=0;
- bool checkpoint=false;
+ bool checkpoint=false, chronology=false;
  I a,b; std::vector<I> pol,rows;
  I rhs; std::vector<std::tuple<int,int,bool>> phases;
+ std::vector<std::vector<std::pair<int,int>>> chronological;
  J coefficients; I sums,small;
  bool read(){
   if(!(std::cin>>n>>j>>end))return false;
@@ -35,6 +36,13 @@ struct E{
   for(int t=0;t<k;t++){for(auto& x:rows[t])std::cin>>x;std::cin>>rhs[t];}
   pol.assign(n+1,{});pol[0]={0};
   for(int i=0;i<n;++i){pol[i+1]=pol[a[i]];for(auto u:pol[b[i]])pol[i+1].push_back(u|(1<<i));}
+  chronological.assign(n,{});
+  if(chronology)for(int i=0;i<n;++i)if(a[i]!=i){
+    std::map<int,int> signed_poly;
+    for(int m:pol[i+1])++signed_poly[m];
+    for(int m:pol[i])--signed_poly[m];
+    for(auto [m,c]:signed_poly)if(c)chronological[i].emplace_back(m,c);
+  }
   phases={{j-1,2,false},{j,2,true},{n-1,4,false},{n,4,true}};
   coefficients.resize(1<<n);sums.resize(1<<n);small.resize(1<<n);
   return true;
@@ -78,6 +86,23 @@ struct E{
     if(again)break;
    }
    if(again)continue;
+   if(chronology)for(int i=0;i<n;++i)if(!chronological[i].empty()){
+     I powers,coeff;
+     int scale=0;
+     for(auto [m,c]:chronological[i]){
+       const I& point=c>0?lo:hi;
+       int s=0;bool finite=true;
+       for(int x=m;x;x&=x-1){
+         auto z=point[bit(x)];if(z<0){finite=false;break;}s+=z;
+       }
+       if(!finite)continue;
+       scale=std::max(scale,s);powers.push_back(s);coeff.push_back(c);
+     }
+     if(scale>1200)continue;
+     Z upper=0;
+     for(size_t x=0;x<powers.size();++x)upper+=Z(coeff[x])<<(scale-powers[x]);
+     if(upper<=0)return finish("[\"chron\","+std::to_string(i)+"]");
+   }
    auto [dL,vL]=evaluate(lo,n);
    auto [dH,vH]=evaluate(hi,n-1);
    for(int t=0;t<int(phases.size())&&!again;++t){
@@ -211,6 +236,7 @@ int main(int argc,char**argv){
  E z;z.budget=argc>1?std::stoi(argv[1]):100000;
  z.margin=argc>2?std::stoi(argv[2]):0;
  z.checkpoint=argc>3&&std::string(argv[3])=="checkpoint";
+ z.chronology=argc>3&&std::string(argv[3])=="chronology";
  while(z.read()){
   z.V=0;z.open_leaves=0;
   try{

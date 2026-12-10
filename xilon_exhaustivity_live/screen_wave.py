@@ -14,6 +14,7 @@ def main():
     p.add_argument('--nodes',type=int,default=2000)
     p.add_argument('--limit',type=int);p.add_argument('--offset',type=int,default=0)
     p.add_argument('--ranks',type=Path,help='Optional file of original plan ranks')
+    p.add_argument('--chronology',action='store_true')
     p.add_argument('--shards',type=int,default=1);p.add_argument('--shard',type=int,default=0)
     a=p.parse_args()
     if a.nodes<1 or a.offset<0 or not 0<=a.shard<a.shards:p.error('invalid schedule')
@@ -22,7 +23,9 @@ def main():
     if sorted(set(order))!=order or any(not 0<=i<len(rows) for i in order):
         p.error('ranks must be unique, increasing and within the original plan')
     stop=None if a.limit is None else a.offset+a.limit
-    with subprocess.Popen([str(a.binary),str(a.nodes)],text=True,
+    command=[str(a.binary),str(a.nodes)]
+    if a.chronology:command+=['0','chronology']
+    with subprocess.Popen(command,text=True,
                           stdin=subprocess.PIPE,stdout=subprocess.PIPE) as proc:
         for pos,i in enumerate(order[a.offset:stop]):
             if pos%a.shards!=a.shard:continue

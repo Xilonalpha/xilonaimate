@@ -144,6 +144,22 @@ def final_window(support,lo,hi):
     return 0
 
 
+@lru_cache(maxsize=1024)
+def signed_difference(new,old):
+    a=Counter(new);a.subtract(old)
+    return tuple((m,c) for m,c in a.items() if c)
+
+
+def chronological_upper_sign(new,old,lo,hi):
+    """Sign of an exact upper bound on the consecutive normalized difference."""
+    T=[]
+    for m,c in signed_difference(tuple(new),tuple(old)):
+        box=lo if c>0 else hi
+        x=[g for i,g in enumerate(box) if m>>i&1]
+        if None not in x:T.append((-sum(x),c))
+    return sign(T)
+
+
 def coupled_prefix(graph,j,start,lo,hi,P,strong_final=False):
     n=len(graph);w=[1]
     for i,(p,q) in enumerate(graph):
@@ -225,6 +241,10 @@ def check(graph,j,start,proof,raw=None,strong_final=False,threshold=None,frontie
             x,h,req=phase[leaf[1]]
             v=compare(graph,x,lo if req else hi,h)
             good=v<0 if req else v>=0
+        elif tag=='chron':
+            i=leaf[1]
+            good=(type(i) is int and 0<=i<n and graph[i][0]!=i
+                  and chronological_upper_sign(P[i+1],P[i],lo,hi)<=0)
         elif tag=='carry':
             w=carry(graph,j,lo,hi);good=min(w)<=0 or w[-1]<=T
         elif tag=='prefix':

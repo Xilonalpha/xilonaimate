@@ -1,0 +1,13 @@
+{
+  "archived_candidate_heads": 7054,
+  "archives": 3,
+  "attempted": 16502,
+  "candidate_nodes": 781166,
+  "plan_sha256": "7b007dee958e42b9c532f69b95073b8b2bc1aa56a767cc4631455875805db83b",
+  "planned": 16502,
+  "producer_status": {
+    "closed": 7054,
+    "node_budget": 9448
+  },
+  "schema": "xilon.screen.snapshot.v1"
+}
