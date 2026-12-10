@@ -99,22 +99,23 @@ def carry(graph,j,lo,hi):
 
 def rise_penalties(graph,j,lo,hi):
     """Terminal carry-only bound, with exact lower endpoints for minimal runs."""
-    from fractions import Fraction
-    bottom=[Fraction(1)]
+    # All finite exponents occur at most once per monomial. One common
+    # dyadic denominator therefore makes all shifts below exact.
+    scale=1<<sum(g for g in hi if g is not None)
+    bottom=[scale]
     output=[0]*len(graph)
     n=len(graph)
     for i,(p,q) in enumerate(graph,1):
         gap=hi[i-1]
-        bottom.append(bottom[p]+(0 if gap is None else bottom[q]/(1<<gap)))
+        bottom.append(bottom[p]+(0 if gap is None else bottom[q]>>gap))
+        if i not in (j,n):continue
         ep,eq=int(p>=j),int(q>=j)
         previous=int(i>j)
         d=max(previous-ep,lo[i-1]+previous-eq)
-        if i in (j,n):
-            h=1 if i==j else 2
-            if bottom[i]>=(1<<h)+Fraction(1<<h,1<<(d+1)):
-                output[i-1]=1
+        h=1 if i==j else 2
+        if (bottom[i]<<(d+1))>=((scale<<(h+d+1))+(scale<<h)):
+            output[i-1]=1
     return output
-
 
 def extra_rise_carry(graph,j,lo,hi):
     extra=rise_penalties(graph,j,lo,hi)
@@ -205,30 +206,11 @@ def inferred_affine(D):
 
 
 def relative_atoms(support,lo,hi,R):
-    """Expand coefficients after a single substitution in independent exponent notation."""
     a,b,d=R
     if lo[a]==hi[a] or lo[b]==hi[b]:
         return atom_census(support,lo,hi)
-    acc={}
-    fixed={i:g for i,g in enumerate(lo) if g==hi[i]}
-    constant_scale=sum(fixed.values())+d
-    for m in support:
-        free=[];offset=0
-        mask=m
-        while mask:
-            z=mask&-mask;mask-=z;i=z.bit_length()-1
-            if i in fixed:offset+=fixed[i]
-            elif i==b:free.append(a);offset+=d
-            else:free.append(i)
-        k=tuple(sorted(free))
-        acc[k]=acc.get(k,0)+(1<<(constant_scale-offset))
-    result=Counter()
-    for k,v in acc.items():
-        shift=constant_scale+sum(lo[i] for i in k)
-        while v:
-            bit=v&-v;v-=bit
-            result[bit.bit_length()-1-shift]+=1
-    return result
+    C=tuple((a,d) if i==b else (i,0) for i in range(len(lo)))
+    return component_atoms(support,lo,hi,C)
 
 
 @lru_cache(maxsize=256)
@@ -244,27 +226,34 @@ def exponent_components(D,n):
     return tuple(out)
 
 
-def component_atoms(support,lo,hi,P):
-    """Preserve repeated variables as a tuple of indices before binary packing."""
-    fixed={i for i in range(len(P)) if lo[i]==hi[i]}
-    scale=sum(lo[i] for i in fixed)+sum(q for r,q in P)
+@lru_cache(maxsize=256)
+def component_coefficients(support,pattern,P):
+    """Combine exact dyadic coefficients without depending on free lower bounds."""
+    fixed={i for i,g in enumerate(pattern) if g>=0}
+    scale=sum(pattern[i] for i in fixed)+sum(q for r,q in P)
     coeff={}
     for m in support:
         variables=[];q=scale
         while m:
             a=m&-m;m-=a;i=a.bit_length()-1
             r,d=P[i]
-            if i in fixed:q-=lo[i]
+            if i in fixed:q-=pattern[i]
             else:q-=d;variables.append(r)
         k=tuple(sorted(variables));coeff[k]=coeff.get(k,0)+(1<<q)
-    out=Counter()
+    packed=[]
     for k,c in coeff.items():
-        level=-scale-sum(lo[i] for i in k)
         while c:
             bit=c&-c;c-=bit
-            out[level+bit.bit_length()-1]+=1
-    return out
+            packed.append((k,bit.bit_length()-1-scale))
+    return tuple(packed)
 
+
+def component_atoms(support,lo,hi,P):
+    pat=tuple(g if g==hi[i] else -1 for i,g in enumerate(lo))
+    C=component_coefficients(tuple(support),pat,P)
+    out=Counter()
+    for k,e in C:out[e-sum(lo[i] for i in k)]+=1
+    return out
 
 def coupled_prefix(graph,j,start,lo,hi,P,strong_final=False,rise=False,relation=None,components=None):
     n=len(graph);w=[1]
@@ -316,13 +305,20 @@ def difference_paths(D,n):
     return tuple(out)
 
 
-def check(graph,j,start,proof,raw=None,strong_final=False,threshold=None,frontier=None):
+def check(graph,j,start,proof,raw=None,strong_final=False,threshold=None,frontier=None,initial_box=None):
     n=len(graph); T=(1<<(n-2)) if threshold is None else threshold
     D=domain(graph,j,start) if raw is None else raw
     P=polys(graph)
     key=tuple(D); components=None; distance=None
     phase=((j-1,1,False),(j,1,True),(n-1,2,False),(n,2,True))
-    result=Counter();stack=[([0]*n,[None]*n,proof,())]
+    if initial_box is None:bounds=([0]*n,[None]*n)
+    else:
+        lo,hi=initial_box
+        if len(lo)!=n or len(hi)!=n or any(type(x) is not int or x<0 for x in lo) or any(
+                y is not None and (type(y) is not int or y<x) for x,y in zip(lo,hi)):
+            raise ValueError('invalid inherited box')
+        bounds=(list(lo),list(hi))
+    result=Counter();stack=[(*bounds,proof,())]
     while stack:
         lo,hi,p,path=stack.pop()
         trace,leaf=p

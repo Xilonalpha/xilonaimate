@@ -1,0 +1,12 @@
+{
+  "archive_sha256": "0af4aae7098649d51e253d60ba041ab609dac5be47da732dae4365dffb0bb27a",
+  "frontier_leaves": 260,
+  "note": "No additional graph credit from this work archive.",
+  "records": 25,
+  "replayed_patch_nodes": 815893,
+  "schema": "xilon.16.frontier-work.v1",
+  "tile_statuses": {
+    "closed": 2,
+    "partial": 23
+  }
+}

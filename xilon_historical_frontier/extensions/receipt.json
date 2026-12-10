@@ -1,0 +1,14 @@
+{
+  "base_archive": "24a84c53f6e74f3cb94788f0b7ea452ba33f289a3bcc79203ae7d10e3bcedd14",
+  "base_nodes": 436630,
+  "certified": 3,
+  "delta_archive": "5d63047856e5938ec107177b85eb668c24af6f93dd618f10783d095faaf1b0ff",
+  "delta_nodes": 11880,
+  "initial": 16,
+  "new_ids_sha256": "f81b0986970c94a1d775cda4bc8c0b843703c59453af656fc5cc70c8347e0b14",
+  "patched_leaves": 14,
+  "remaining": 13,
+  "remaining_ids_sha256": "1aecb89ee7e78a45f5d8b0f2aae27e02f3d570872674a6dfb20007a763218ac1",
+  "schema": "xilon.16.frontier-extension.v1",
+  "whole_tiles": 10
+}

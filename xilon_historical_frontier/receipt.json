@@ -1,0 +1,35 @@
+{
+  "archives": [
+    "9f2d5ac3d4aafd651064c4320c6791013cfefcd15b393fd9e46595bb4f4fc368",
+    "623e6d4a6f97cd3fe3576a3409f118ff859fb5fd87bc73e64ae8b4d0b6960f7c",
+    "743d01260ba879a0018c79c12a14fcd30e2913e0ff1dc1ed5fea7bf6c588fff4",
+    "3485b555909c2107313aa3a05d5962e9853b509ef81b2b1fdbc11c16cb319e36",
+    "1ee5106b4d64df05030c9b1b7f16ac2590e79c9bde97632eceda4bd6625d7243",
+    "b13c8ba828dcbd50362eb5567c57440e036acc841570e5b60821a03b06a9971e",
+    "6d4550e3362a156a87f21fc72a7b76fd7122a26b1fce73da71a3df9ff243a812",
+    "fae897fd91279e7674e8ba03fab2e911a46eb3aaaff453de1008b87a1e3e3845"
+  ],
+  "certified": 3,
+  "frontier_leaves": 305,
+  "initial": 18,
+  "new_ids_sha256": "2f7e9d0c41ae2f08ae605d39809bd09754b247f82035c21eccbe5a5a6714bcc2",
+  "node_types": {
+    "carry": 209,
+    "chron": 137826,
+    "matrix-prefix": 451354,
+    "pending": 305,
+    "phase": 158975,
+    "rel-prefix": 649851,
+    "rise-extra": 264,
+    "rise-prefix": 375813,
+    "split": 1774530
+  },
+  "nodes": 3549127,
+  "parent_cells_closed": 8,
+  "parent_cells_remaining": 26,
+  "remaining": 15,
+  "remaining_ids_sha256": "5273bffda9e047cc40b664f5cd23e6135f5a679dcb0817d100854a902477c357",
+  "schema": "xilon.18.frontier.v1",
+  "tasks": 67,
+  "tasks_complete": 20
+}
