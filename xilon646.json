@@ -1,0 +1,5891 @@
+{
+  "total": 102,
+  "with_extra_factors": 88,
+  "with_factors": 102,
+  "factor_counts": {
+    "7": 16,
+    "6": 42,
+    "8": 9,
+    "5": 12,
+    "4": 10,
+    "3": 8,
+    "2": 5
+  },
+  "mixed_final_with_factors": 19,
+  "rows": [
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 7,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 0
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 6,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 0
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 5,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        3,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 1
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 4,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        3,
+        4,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        3,
+        4,
+        5,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        3,
+        4,
+        5,
+        6,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 5
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 6
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 768,
+      "terminal_factors": 8,
+      "min_equal_multiplicity": 4,
+      "common_factor_nodes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 8,
+      "residual_weight": 3,
+      "extra_factors": 0
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 6,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 0
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 7,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 0
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 6,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 1
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 5,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 1
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 4,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        4,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        4,
+        5,
+        6,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 5
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 6
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 768,
+      "terminal_factors": 7,
+      "min_equal_multiplicity": 4,
+      "common_factor_nodes": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 8,
+      "residual_weight": 3,
+      "extra_factors": 1
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 544,
+      "terminal_factors": 5,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 5,
+      "residual_weight": 17,
+      "extra_factors": 0
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 6,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 0
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 5,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 1
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 6,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 1
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 5,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 4,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        5,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        5,
+        6,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 5
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 6
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 768,
+      "terminal_factors": 6,
+      "min_equal_multiplicity": 4,
+      "common_factor_nodes": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 8,
+      "residual_weight": 3,
+      "extra_factors": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 528,
+      "terminal_factors": 4,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 4,
+      "residual_weight": 33,
+      "extra_factors": 0
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 544,
+      "terminal_factors": 5,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 5,
+      "residual_weight": 17,
+      "extra_factors": 0
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 544,
+      "terminal_factors": 4,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 5,
+      "residual_weight": 17,
+      "extra_factors": 1
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 5,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 1
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 4,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 5,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 4,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        6,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 5
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 6
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 768,
+      "terminal_factors": 5,
+      "min_equal_multiplicity": 4,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 8,
+      "residual_weight": 3,
+      "extra_factors": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 520,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 3,
+      "residual_weight": 65,
+      "extra_factors": 0
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 528,
+      "terminal_factors": 4,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 4,
+      "residual_weight": 33,
+      "extra_factors": 0
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 528,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 4,
+      "residual_weight": 33,
+      "extra_factors": 1
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 544,
+      "terminal_factors": 4,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 5,
+      "residual_weight": 17,
+      "extra_factors": 1
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 544,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 5,
+      "residual_weight": 17,
+      "extra_factors": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 4,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 4,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 5
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 6
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 768,
+      "terminal_factors": 4,
+      "min_equal_multiplicity": 4,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 8,
+      "residual_weight": 3,
+      "extra_factors": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 516,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        9,
+        10
+      ],
+      "common_factor_count": 2,
+      "residual_weight": 129,
+      "extra_factors": 0
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 520,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 3,
+      "residual_weight": 65,
+      "extra_factors": 0
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 520,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        9,
+        10
+      ],
+      "common_factor_count": 3,
+      "residual_weight": 65,
+      "extra_factors": 1
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 528,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 4,
+      "residual_weight": 33,
+      "extra_factors": 1
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 528,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        9,
+        10
+      ],
+      "common_factor_count": 4,
+      "residual_weight": 33,
+      "extra_factors": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 544,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 5,
+      "residual_weight": 17,
+      "extra_factors": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 544,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        9,
+        10
+      ],
+      "common_factor_count": 5,
+      "residual_weight": 17,
+      "extra_factors": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 5
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 5
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 6
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 768,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 8,
+      "residual_weight": 3,
+      "extra_factors": 5
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 516,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        9,
+        10
+      ],
+      "common_factor_count": 2,
+      "residual_weight": 129,
+      "extra_factors": 0
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 516,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        10
+      ],
+      "common_factor_count": 2,
+      "residual_weight": 129,
+      "extra_factors": 1
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 520,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        9,
+        10
+      ],
+      "common_factor_count": 3,
+      "residual_weight": 65,
+      "extra_factors": 1
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 520,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        10
+      ],
+      "common_factor_count": 3,
+      "residual_weight": 65,
+      "extra_factors": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 528,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        9,
+        10
+      ],
+      "common_factor_count": 4,
+      "residual_weight": 33,
+      "extra_factors": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 528,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        10
+      ],
+      "common_factor_count": 4,
+      "residual_weight": 33,
+      "extra_factors": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 544,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        9,
+        10
+      ],
+      "common_factor_count": 5,
+      "residual_weight": 17,
+      "extra_factors": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 544,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        10
+      ],
+      "common_factor_count": 5,
+      "residual_weight": 17,
+      "extra_factors": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 5
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 5
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 6
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 6
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 768,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10
+      ],
+      "common_factor_count": 8,
+      "residual_weight": 3,
+      "extra_factors": 6
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 516,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        10
+      ],
+      "common_factor_count": 2,
+      "residual_weight": 129,
+      "extra_factors": 1
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 516,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2
+      ],
+      "common_factor_count": 2,
+      "residual_weight": 129,
+      "extra_factors": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 520,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        10
+      ],
+      "common_factor_count": 3,
+      "residual_weight": 65,
+      "extra_factors": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 520,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3
+      ],
+      "common_factor_count": 3,
+      "residual_weight": 65,
+      "extra_factors": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 528,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        10
+      ],
+      "common_factor_count": 4,
+      "residual_weight": 33,
+      "extra_factors": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 528,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "common_factor_count": 4,
+      "residual_weight": 33,
+      "extra_factors": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 544,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        10
+      ],
+      "common_factor_count": 5,
+      "residual_weight": 17,
+      "extra_factors": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 544,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "common_factor_count": 5,
+      "residual_weight": 17,
+      "extra_factors": 5
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 5
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 6
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 6
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 7
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 768,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10
+      ],
+      "common_factor_count": 8,
+      "residual_weight": 3,
+      "extra_factors": 7
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          3
+        ]
+      ],
+      "weight": 520,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3
+      ],
+      "common_factor_count": 3,
+      "residual_weight": 65,
+      "extra_factors": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          4
+        ]
+      ],
+      "weight": 528,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "common_factor_count": 4,
+      "residual_weight": 33,
+      "extra_factors": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          5
+        ]
+      ],
+      "weight": 544,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "common_factor_count": 5,
+      "residual_weight": 17,
+      "extra_factors": 5
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          6
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 6
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          7
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 7
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 768,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "common_factor_count": 8,
+      "residual_weight": 3,
+      "extra_factors": 8
+    }
+  ]
+}

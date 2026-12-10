@@ -1,0 +1,6237 @@
+{
+  "classes": [
+    {
+      "r": 2,
+      "H": 129,
+      "t": 2,
+      "loss": 1,
+      "graphs": 5
+    },
+    {
+      "r": 3,
+      "H": 65,
+      "t": 3,
+      "loss": 1,
+      "graphs": 8
+    },
+    {
+      "r": 4,
+      "H": 33,
+      "t": 4,
+      "loss": 1,
+      "graphs": 10
+    },
+    {
+      "r": 5,
+      "H": 17,
+      "t": 4,
+      "loss": 2,
+      "graphs": 12
+    },
+    {
+      "r": 6,
+      "H": 9,
+      "t": 3,
+      "loss": 8,
+      "graphs": 42
+    },
+    {
+      "r": 7,
+      "H": 5,
+      "t": 2,
+      "loss": 26,
+      "graphs": 16
+    },
+    {
+      "r": 8,
+      "H": 3,
+      "t": 1,
+      "loss": 86,
+      "graphs": 9
+    }
+  ],
+  "checks": 84006,
+  "new_exclusions": 0,
+  "rows": [
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 7,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 0,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 26,
+      "max_forbidden_relation_support": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 6,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 0,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 5,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        3,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 1,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 4,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        3,
+        4,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 2,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        3,
+        4,
+        5,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 3,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        3,
+        4,
+        5,
+        6,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 4,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 5,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 6,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 768,
+      "terminal_factors": 8,
+      "min_equal_multiplicity": 4,
+      "common_factor_nodes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 8,
+      "residual_weight": 3,
+      "extra_factors": 0,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 86,
+      "max_forbidden_relation_support": 1
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 6,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 0,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 7,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 0,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 26,
+      "max_forbidden_relation_support": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 6,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 1,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 26,
+      "max_forbidden_relation_support": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 5,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 1,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 4,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        4,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 2,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 3,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        4,
+        5,
+        6,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 4,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 5,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 6,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 768,
+      "terminal_factors": 7,
+      "min_equal_multiplicity": 4,
+      "common_factor_nodes": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 8,
+      "residual_weight": 3,
+      "extra_factors": 1,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 86,
+      "max_forbidden_relation_support": 1
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 544,
+      "terminal_factors": 5,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 5,
+      "residual_weight": 17,
+      "extra_factors": 0,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 2,
+      "max_forbidden_relation_support": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 6,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 0,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 5,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 1,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 6,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 1,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 26,
+      "max_forbidden_relation_support": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 5,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 2,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 26,
+      "max_forbidden_relation_support": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 4,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 2,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        5,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 3,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        5,
+        6,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 4,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 5,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 6,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 768,
+      "terminal_factors": 6,
+      "min_equal_multiplicity": 4,
+      "common_factor_nodes": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 8,
+      "residual_weight": 3,
+      "extra_factors": 2,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 86,
+      "max_forbidden_relation_support": 1
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 528,
+      "terminal_factors": 4,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 4,
+      "residual_weight": 33,
+      "extra_factors": 0,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 1,
+      "max_forbidden_relation_support": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 544,
+      "terminal_factors": 5,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 5,
+      "residual_weight": 17,
+      "extra_factors": 0,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 2,
+      "max_forbidden_relation_support": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 544,
+      "terminal_factors": 4,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 5,
+      "residual_weight": 17,
+      "extra_factors": 1,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 2,
+      "max_forbidden_relation_support": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 5,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 1,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 4,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 2,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 5,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 2,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 26,
+      "max_forbidden_relation_support": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 4,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 3,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 26,
+      "max_forbidden_relation_support": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 3,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        6,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 4,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 5,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 6,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 768,
+      "terminal_factors": 5,
+      "min_equal_multiplicity": 4,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 8,
+      "residual_weight": 3,
+      "extra_factors": 3,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 86,
+      "max_forbidden_relation_support": 1
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 520,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 3,
+      "residual_weight": 65,
+      "extra_factors": 0,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 1,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 528,
+      "terminal_factors": 4,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 4,
+      "residual_weight": 33,
+      "extra_factors": 0,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 1,
+      "max_forbidden_relation_support": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 528,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 4,
+      "residual_weight": 33,
+      "extra_factors": 1,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 1,
+      "max_forbidden_relation_support": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 544,
+      "terminal_factors": 4,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 5,
+      "residual_weight": 17,
+      "extra_factors": 1,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 2,
+      "max_forbidden_relation_support": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 544,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 5,
+      "residual_weight": 17,
+      "extra_factors": 2,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 2,
+      "max_forbidden_relation_support": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 4,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 2,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 3,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 4,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 3,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 26,
+      "max_forbidden_relation_support": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 4,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 26,
+      "max_forbidden_relation_support": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 4,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 5,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 6,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 768,
+      "terminal_factors": 4,
+      "min_equal_multiplicity": 4,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 8,
+      "residual_weight": 3,
+      "extra_factors": 4,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 86,
+      "max_forbidden_relation_support": 1
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 516,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        9,
+        10
+      ],
+      "common_factor_count": 2,
+      "residual_weight": 129,
+      "extra_factors": 0,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 1,
+      "max_forbidden_relation_support": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 520,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 3,
+      "residual_weight": 65,
+      "extra_factors": 0,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 1,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 520,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        9,
+        10
+      ],
+      "common_factor_count": 3,
+      "residual_weight": 65,
+      "extra_factors": 1,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 1,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 528,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 4,
+      "residual_weight": 33,
+      "extra_factors": 1,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 1,
+      "max_forbidden_relation_support": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 528,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        9,
+        10
+      ],
+      "common_factor_count": 4,
+      "residual_weight": 33,
+      "extra_factors": 2,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 1,
+      "max_forbidden_relation_support": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 544,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 5,
+      "residual_weight": 17,
+      "extra_factors": 2,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 2,
+      "max_forbidden_relation_support": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 544,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        9,
+        10
+      ],
+      "common_factor_count": 5,
+      "residual_weight": 17,
+      "extra_factors": 3,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 2,
+      "max_forbidden_relation_support": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 3,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 4,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 4,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 26,
+      "max_forbidden_relation_support": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 5,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 26,
+      "max_forbidden_relation_support": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 5,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 6,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 768,
+      "terminal_factors": 3,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10
+      ],
+      "common_factor_count": 8,
+      "residual_weight": 3,
+      "extra_factors": 5,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 86,
+      "max_forbidden_relation_support": 1
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 516,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        9,
+        10
+      ],
+      "common_factor_count": 2,
+      "residual_weight": 129,
+      "extra_factors": 0,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 1,
+      "max_forbidden_relation_support": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 516,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        10
+      ],
+      "common_factor_count": 2,
+      "residual_weight": 129,
+      "extra_factors": 1,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 1,
+      "max_forbidden_relation_support": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 520,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        9,
+        10
+      ],
+      "common_factor_count": 3,
+      "residual_weight": 65,
+      "extra_factors": 1,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 1,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 520,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        10
+      ],
+      "common_factor_count": 3,
+      "residual_weight": 65,
+      "extra_factors": 2,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 1,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 528,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        9,
+        10
+      ],
+      "common_factor_count": 4,
+      "residual_weight": 33,
+      "extra_factors": 2,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 1,
+      "max_forbidden_relation_support": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 528,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        10
+      ],
+      "common_factor_count": 4,
+      "residual_weight": 33,
+      "extra_factors": 3,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 1,
+      "max_forbidden_relation_support": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 544,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        9,
+        10
+      ],
+      "common_factor_count": 5,
+      "residual_weight": 17,
+      "extra_factors": 3,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 2,
+      "max_forbidden_relation_support": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 544,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        10
+      ],
+      "common_factor_count": 5,
+      "residual_weight": 17,
+      "extra_factors": 4,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 2,
+      "max_forbidden_relation_support": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 4,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 5,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": 2,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 5,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 26,
+      "max_forbidden_relation_support": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 6,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 26,
+      "max_forbidden_relation_support": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 6,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 768,
+      "terminal_factors": 2,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10
+      ],
+      "common_factor_count": 8,
+      "residual_weight": 3,
+      "extra_factors": 6,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 86,
+      "max_forbidden_relation_support": 1
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 516,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        10
+      ],
+      "common_factor_count": 2,
+      "residual_weight": 129,
+      "extra_factors": 1,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 1,
+      "max_forbidden_relation_support": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 516,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2
+      ],
+      "common_factor_count": 2,
+      "residual_weight": 129,
+      "extra_factors": 2,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 1,
+      "max_forbidden_relation_support": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 520,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        10
+      ],
+      "common_factor_count": 3,
+      "residual_weight": 65,
+      "extra_factors": 2,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 1,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 520,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3
+      ],
+      "common_factor_count": 3,
+      "residual_weight": 65,
+      "extra_factors": 3,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 1,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 528,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        10
+      ],
+      "common_factor_count": 4,
+      "residual_weight": 33,
+      "extra_factors": 3,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 1,
+      "max_forbidden_relation_support": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 528,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "common_factor_count": 4,
+      "residual_weight": 33,
+      "extra_factors": 4,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 1,
+      "max_forbidden_relation_support": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 544,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        10
+      ],
+      "common_factor_count": 5,
+      "residual_weight": 17,
+      "extra_factors": 4,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 2,
+      "max_forbidden_relation_support": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 544,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "common_factor_count": 5,
+      "residual_weight": 17,
+      "extra_factors": 5,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 2,
+      "max_forbidden_relation_support": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 5,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 6,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 6,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 26,
+      "max_forbidden_relation_support": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 7,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 26,
+      "max_forbidden_relation_support": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "weight": 768,
+      "terminal_factors": 1,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10
+      ],
+      "common_factor_count": 8,
+      "residual_weight": 3,
+      "extra_factors": 7,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 86,
+      "max_forbidden_relation_support": 1
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          3
+        ]
+      ],
+      "weight": 520,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3
+      ],
+      "common_factor_count": 3,
+      "residual_weight": 65,
+      "extra_factors": 3,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 1,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          4
+        ]
+      ],
+      "weight": 528,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "common_factor_count": 4,
+      "residual_weight": 33,
+      "extra_factors": 4,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 1,
+      "max_forbidden_relation_support": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          5
+        ]
+      ],
+      "weight": 544,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "common_factor_count": 5,
+      "residual_weight": 17,
+      "extra_factors": 5,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 2,
+      "max_forbidden_relation_support": 4
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          6
+        ]
+      ],
+      "weight": 576,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "common_factor_count": 6,
+      "residual_weight": 9,
+      "extra_factors": 6,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 8,
+      "max_forbidden_relation_support": 3
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          7
+        ]
+      ],
+      "weight": 640,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "common_factor_count": 7,
+      "residual_weight": 5,
+      "extra_factors": 7,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 26,
+      "max_forbidden_relation_support": 2
+    },
+    {
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "weight": 768,
+      "terminal_factors": 0,
+      "min_equal_multiplicity": null,
+      "common_factor_nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "common_factor_count": 8,
+      "residual_weight": 3,
+      "extra_factors": 8,
+      "residual_must_be_carry_free": true,
+      "product_loss_exclusion_threshold": 86,
+      "max_forbidden_relation_support": 1
+    }
+  ]
+}
