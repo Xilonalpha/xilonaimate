@@ -11,6 +11,7 @@ class NormalizedGeometry(unittest.TestCase):
         seen_order=0
         seen_floor=0
         seen_skip=0
+        seen_colored=0
         for _ in range(900):
             # blocks[i] stores its base followed by consecutive doubles.
             blocks=[[1]]
@@ -45,13 +46,23 @@ class NormalizedGeometry(unittest.TestCase):
                 self.assertLessEqual(sum(x*y for x,y in zip(row,gaps)),hi)
                 seen_order+=sum(x!=0 for x in row)==2
                 seen_floor+=hi<-1
+            levels=[u.numerator.bit_length()-u.denominator.bit_length() for u in U]
+            rises=[i for i in range(1,len(U)) if levels[i]>levels[i-1]]
+            if len(rises)>=2:
+                j,n=rises[:2]
+                for row,hi in domain(g[:n],'colored',j):
+                    self.assertLessEqual(sum(x*y for x,y in zip(row,gaps)),hi)
+                seen_colored+=1
         self.assertGreater(seen_order,10)
         self.assertGreater(seen_floor,10)
         self.assertGreater(seen_skip,10)
+        self.assertGreater(seen_colored,10)
 
     def test_only_named_profiles(self):
         with self.assertRaises(ValueError):
             domain(((0,0),),'unverified')
+        with self.assertRaises(ValueError):
+            domain(((0,0),(1,0),(2,0)),'colored')
 
 
 if __name__=='__main__':unittest.main()

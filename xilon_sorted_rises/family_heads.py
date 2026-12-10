@@ -28,7 +28,7 @@ def inventory(path):
     return members,h.hexdigest()
 
 
-def domain(g, profile='relaxed'):
+def domain(g, profile='relaxed', first=None):
     # The normalized major is always the peak of its source block. If
     # noncurrent, no later doubling can intervene (otherwise its sum
     # with a no-larger minor could not exceed the current peak).
@@ -36,10 +36,17 @@ def domain(g, profile='relaxed'):
     base=[(tuple(-int(x==i) for x in range(n)),-int(p==q==i))
           for i,(p,q) in enumerate(g)]
     if profile=='relaxed':return base
-    if profile!='ordered':raise ValueError('unknown gap profile')
+    if profile not in ('ordered','colored'):raise ValueError('unknown gap profile')
+    if profile=='colored' and (type(first) is not int or not 1<first<n):
+        raise ValueError('colored profile requires the prescribed first rise')
     pure=[int(p==q==i) for i,(p,q) in enumerate(g)]
     for i,(p,q) in enumerate(g):
         bound=sum(pure[q+1:i+1])
+        if (profile=='colored' and i+1 not in (first,n)
+                and (q>=first)==(i>=first)):
+            # At gap zero both terms have the current binary level,
+            # so their sum would force an unprescribed rise.
+            bound=max(bound,1)
         if bound>pure[i]:
             base.append((tuple(-int(x==i) for x in range(n)),-bound))
         for earlier,(a,b) in enumerate(g[:i]):
@@ -55,7 +62,7 @@ def produce(a,M):
     with subprocess.Popen([str(a.binary),str(a.nodes)],text=True,
                           stdin=subprocess.PIPE,stdout=subprocess.PIPE) as proc:
         for f,n,j,g in jobs[:a.limit][a.shard::a.shards]:
-            proc.stdin.write(head_line(g,j,n,domain(g,a.profile)));proc.stdin.flush()
+            proc.stdin.write(head_line(g,j,n,domain(g,a.profile,j)));proc.stdin.flush()
             q=json.loads(proc.stdout.readline())
             if q['status']!='closed':continue
             q.update(head=g,first=j,multiplicity=-f)
@@ -77,7 +84,7 @@ def verify(a,M,manifest_sha):
             if (q['status']!='closed' or key in seen or key not in M
                 or len(g)==11 or M[key]!=q['multiplicity']):
                 raise ValueError('wrong proof scope')
-            v=check(g,j,len(g),q['proof'],raw=domain(g,q.get('profile','relaxed')))
+            v=check(g,j,len(g),q['proof'],raw=domain(g,q.get('profile','relaxed'),j))
             if sum(v.values())!=q['nodes']:raise ValueError('wrong proof size')
             stats.update(v)
             seen.add(key)
@@ -101,7 +108,7 @@ if __name__=='__main__':
     p.add_argument('--max-length',type=int,default=10)
     p.add_argument('--shards',type=int,default=1)
     p.add_argument('--shard',type=int,default=0)
-    p.add_argument('--profile',choices=('relaxed','ordered'),default='relaxed')
+    p.add_argument('--profile',choices=('relaxed','ordered','colored'),default='relaxed')
     p.add_argument('--archive',type=Path)
     a=p.parse_args()
     if not 3<=a.min_length<=a.max_length<11 or not 0<=a.shard<a.shards:

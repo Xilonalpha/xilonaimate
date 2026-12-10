@@ -15,6 +15,7 @@ def main():
     p.add_argument('--limit',type=int);p.add_argument('--offset',type=int,default=0)
     p.add_argument('--ranks',type=Path,help='Optional file of original plan ranks')
     p.add_argument('--chronology',action='store_true')
+    p.add_argument('--profile',choices=('ordered','colored'),default='ordered')
     p.add_argument('--shards',type=int,default=1);p.add_argument('--shard',type=int,default=0)
     a=p.parse_args()
     if a.nodes<1 or a.offset<0 or not 0<=a.shard<a.shards:p.error('invalid schedule')
@@ -31,9 +32,9 @@ def main():
             if pos%a.shards!=a.shard:continue
             g,j,m=rows[i]
             g=tuple(map(tuple,g))
-            proc.stdin.write(head_line(g,j,len(g),domain(g,'ordered')));proc.stdin.flush()
+            proc.stdin.write(head_line(g,j,len(g),domain(g,a.profile,j)));proc.stdin.flush()
             q=json.loads(proc.stdout.readline())
-            q.update(head=g,first=j,multiplicity=m,profile='ordered',rank=i)
+            q.update(head=g,first=j,multiplicity=m,profile=a.profile,rank=i)
             print(json.dumps(q,separators=(',',':')),flush=True)
         proc.stdin.close()
         if proc.wait():raise ValueError('producer failed')
