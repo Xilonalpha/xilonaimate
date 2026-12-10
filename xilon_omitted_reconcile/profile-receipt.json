@@ -1,0 +1,156 @@
+{
+  "per_f": [
+    {
+      "bounded": 11,
+      "f": 12,
+      "impossible": 0,
+      "max_bounded_weight": 484,
+      "open": 66
+    },
+    {
+      "bounded": 7,
+      "f": 13,
+      "impossible": 0,
+      "max_bounded_weight": 504,
+      "open": 94
+    },
+    {
+      "bounded": 6,
+      "f": 14,
+      "impossible": 0,
+      "max_bounded_weight": 492,
+      "open": 129
+    },
+    {
+      "bounded": 4,
+      "f": 15,
+      "impossible": 0,
+      "max_bounded_weight": 416,
+      "open": 172
+    },
+    {
+      "bounded": 4,
+      "f": 16,
+      "impossible": 0,
+      "max_bounded_weight": 460,
+      "open": 227
+    },
+    {
+      "bounded": 4,
+      "f": 17,
+      "impossible": 0,
+      "max_bounded_weight": 504,
+      "open": 293
+    },
+    {
+      "bounded": 3,
+      "f": 18,
+      "impossible": 0,
+      "max_bounded_weight": 411,
+      "open": 382
+    },
+    {
+      "bounded": 3,
+      "f": 19,
+      "impossible": 0,
+      "max_bounded_weight": 444,
+      "open": 487
+    },
+    {
+      "bounded": 3,
+      "f": 20,
+      "impossible": 0,
+      "max_bounded_weight": 477,
+      "open": 624
+    },
+    {
+      "bounded": 3,
+      "f": 21,
+      "impossible": 0,
+      "max_bounded_weight": 510,
+      "open": 789
+    },
+    {
+      "bounded": 2,
+      "f": 22,
+      "impossible": 1,
+      "max_bounded_weight": 384,
+      "open": 999
+    },
+    {
+      "bounded": 2,
+      "f": 23,
+      "impossible": 10,
+      "max_bounded_weight": 406,
+      "open": 1243
+    },
+    {
+      "bounded": 2,
+      "f": 24,
+      "impossible": 48,
+      "max_bounded_weight": 428,
+      "open": 1525
+    },
+    {
+      "bounded": 2,
+      "f": 25,
+      "impossible": 171,
+      "max_bounded_weight": 412,
+      "open": 1785
+    },
+    {
+      "bounded": 2,
+      "f": 26,
+      "impossible": 523,
+      "max_bounded_weight": 432,
+      "open": 1911
+    },
+    {
+      "bounded": 2,
+      "f": 27,
+      "impossible": 1435,
+      "max_bounded_weight": 452,
+      "open": 1573
+    },
+    {
+      "bounded": 2,
+      "f": 28,
+      "impossible": 3208,
+      "max_bounded_weight": 428,
+      "open": 508
+    },
+    {
+      "bounded": 1,
+      "f": 29,
+      "impossible": 4564,
+      "max_bounded_weight": 208,
+      "open": 0
+    }
+  ],
+  "profiles_sha256": {
+    "12": "66928aa0ad7e90e451aab190b375ccc50d3713de598d6876ff30aeaf15cd2e77",
+    "13": "09f82a5bb4262b09d47f2c99612a750dcab4806cb06bee5e198db1722c34fd92",
+    "14": "6be43f8e7311e7429f413f52dc0185e425c8bb099866cffdba591879f0e06eef",
+    "15": "0aaeeea9abf8400f10d79aa647522a35d0fb783bf8feef8484f66c23cd59393b",
+    "16": "a4197ce2235551d9ee670b1276ac2940964e301adf4880ca17653d6dc307ee90",
+    "17": "8163035090c392f91c10a19a2a550d8c1ecb2fe5c9b1de78d7dedd2d150617f4",
+    "18": "e3019f84303db2d4f75b6b7745b47250c8c50f57b79b7ab0345d4839da91589d",
+    "19": "1ae916b5532b53814f281c2a4afbbc92f9abd6aeae4d90034f8a664a73842f18",
+    "20": "0592ad07bd7c5c36e9bfaf1368fd8b3cac7a74d03ddb8d9eb2ae3674708af50d",
+    "21": "b068cf8cda3092df5c2ec1198730e9dacbb91b30b8eb825ccd56fa24f409961f",
+    "22": "1fbc5afdde11f0ee10bf0ac26306fc50c2490cacc34173e09d9909b060bda869",
+    "23": "474e6ed9e025a10d8d1dd83f3d9e100cac22ad7da7336070c7e0fd4aa54f303d",
+    "24": "3730615c923cb5cd7b583f75d30beecec1bc5cfb204a5cf74e6ed829abaf00d4",
+    "25": "4be39a7778b54cf7e8e712e47f136d084ed81e516a533de12aff3b4b81f9eddd",
+    "26": "df1e351804f646f4bd0e6b87ec4eb788d542d3562bd31d8a43d7d7069c2802f4",
+    "27": "57690c7def28ec492ebffb2d2cb6ae6399ceaf73201669501d519b11588f048b",
+    "28": "68a7bf6e79cf04b4e917324b5f23d513c001110647088ba44232e64daf5d942d",
+    "29": "8614cc22bb767a5fca7d5f4409b2be61f30f2ca8847d5881a6f33bb3ff8b20f4"
+  },
+  "schema": "xilon.retained-run-profiles.exact.v1",
+  "totals": {
+    "bounded": 63,
+    "impossible": 9960,
+    "open": 12807
+  }
+}

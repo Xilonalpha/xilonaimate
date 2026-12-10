@@ -1,0 +1,16 @@
+{
+  "consecutive_runs_tested": [
+    12,
+    29
+  ],
+  "f29_first_deviation_max": 3963782,
+  "f29_multiple_runs_numerator_max": 4160200,
+  "general_reduction_to_11": false,
+  "max_greedy_run_weight": 24,
+  "max_one_run_weight": 297,
+  "max_two_runs_one_singleton_weight": 452,
+  "nonshortest_f29_endpoint": 2178309,
+  "schema": "xilon.retained-runs.exact.v1",
+  "shortest_with_nine_f_upper": 28,
+  "unrestricted_f_upper": 29
+}
