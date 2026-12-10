@@ -16,7 +16,7 @@ def exponent(form,g):
 def setup(graph,j):
     P=polys(graph)
     items=[[(m,0,1) for m in P[k]]+[(0,t,-1)]
-           for k,t in ((j-1,1),(j,1),(10,2),(11,2))]
+           for k,t in ((j-1,1),(j,1),(len(graph)-1,2),(len(graph),2))]
     items.append([(m,0,1) for m in P[-1]])
     forms=tuple(sorted({(m,c) for seq in items for m,c,_ in seq}))
     cut=max(sum(abs(w) for _,_,w in seq) for seq in items).bit_length()

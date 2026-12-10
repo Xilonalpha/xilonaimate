@@ -1,0 +1,27 @@
+{
+  "early_check_sha256": "dd32c71a96107308bb3d8c9473fa97224460ccb4034d50c22b46d1c069a8dec6",
+  "newly_proved_ids": [
+    "[[0,0],[1,0],[1,1],[3,2],[4,3],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10]]:3"
+  ],
+  "remaining": 86,
+  "scope": "eleven retained operations, prescribed registered first and second rises",
+  "source_independent_open": 87,
+  "terminal_check_sha256": "fe37928702794bdad5413a0849704528ceb5d7df378e60fa7ac0eb29280c81c1",
+  "verified_details": {
+    "[[0,0],[1,0],[1,1],[3,2],[4,3],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10]]:3": {
+      "checked_second_rises": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "commuting_tail_size": 6,
+      "first_rise": 4,
+      "terminal_reopened_slices": 268,
+      "upper_weight": 512,
+      "verified_example_weight": 320
+    }
+  }
+}

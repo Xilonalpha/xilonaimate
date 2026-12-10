@@ -1,0 +1,191 @@
+#include <gmpxx.h>
+#include <vector>
+#include <algorithm>
+#include <iostream>
+#include <map>
+#include <tuple>
+#include <sstream>
+#include <string>
+#include <stdexcept>
+using Z=mpz_class;
+using I=std::vector<int>;
+using J=std::vector<Z>;
+int bits(const Z& z){return z==0?0:mpz_sizeinbase(z.get_mpz_t(),2);}
+int weight(const Z& z){return mpz_popcount(z.get_mpz_t());}
+int bit(int x){return __builtin_ctz(unsigned(x));}
+int ratio(const Z& a,const Z& b){
+ int t=bits(a)-bits(b);if(t>=0?a<(b<<t):(a<<(-t))<b)--t;return t;
+}
+struct E{
+ int n,j,end,ms,rs,h,q,budget,V=0,threshold;
+ I a,b; std::vector<I> pol,rows;
+ I rhs; std::vector<std::tuple<int,int,bool>> phases;
+ J coefficients; I sums,small;
+ bool read(){
+  if(!(std::cin>>n>>j>>end))return false;
+  threshold=1<<(n-2);
+  a.resize(n);b.resize(n);
+  for(auto& u:a)std::cin>>u;
+  for(auto& u:b)std::cin>>u;
+  int k;std::cin>>k;
+  rows.assign(k,I(n));rhs.resize(k);
+  for(int t=0;t<k;t++){for(auto& x:rows[t])std::cin>>x;std::cin>>rhs[t];}
+  pol.assign(n+1,{});pol[0]={0};
+  for(int i=0;i<n;++i){pol[i+1]=pol[a[i]];for(auto u:pol[b[i]])pol[i+1].push_back(u|(1<<i));}
+  phases={{j-1,2,false},{j,2,true},{n-1,4,false},{n,4,true}};
+  coefficients.resize(1<<n);sums.resize(1<<n);small.resize(1<<n);
+  return true;
+ }
+ std::pair<Z,J> evaluate(const I& ss,int k){
+  int scale=0;for(int u:ss)if(u>=0)scale+=u;
+  if(scale>1200)throw std::runtime_error("bit_resource");
+  Z d=Z(1)<<scale;J v(k+1);v[0]=d;
+  for(int i=0;i<k;++i)v[i+1]=v[a[i]]+(ss[i]<0?Z(0):Z(v[b[i]]>>ss[i]));
+  return {d,v};
+ }
+ std::string solve(I lo,I hi){
+  if(++V>budget)throw std::runtime_error("node_budget");
+  std::ostringstream log;
+  log<<"[";bool sep=false;
+  auto finish=[&](const std::string& p){return "["+log.str()+"],"+p+"]";};
+  auto set=[&](int i,int z,bool upper,int type,int index){
+   if(upper?(hi[i]!=-1&&hi[i]<=z):lo[i]>=z)return false;
+   if(sep)log<<",";
+   sep=true;log<<"["<<int(upper)<<","<<i<<","<<z<<","<<type<<","<<index<<"]";
+   if(upper)hi[i]=z<0?-2:z;else lo[i]=z;
+   return true;
+  };
+  while(true){
+   for(int i=0;i<n;i++)if(hi[i]!=-1&&hi[i]<lo[i])return finish("\"empty\"");
+   bool again=false;
+   for(int k=0;k<int(rows.size());++k){
+    auto& r=rows[k];int low=0,gone=0;
+    for(int i=0;i<n;++i)if(r[i]>0)low+=r[i]*lo[i];else if(r[i]<0){if(hi[i]<0)++gone;else low+=r[i]*hi[i];}
+    if(!gone&&low>rhs[k])return finish("[\"row\","+std::to_string(k)+"]");
+    if(gone>1)continue;
+    for(int i=0;i<n;++i)if(r[i]&&(!gone||(r[i]<0&&hi[i]<0))){
+     int v=rhs[k]-low+(r[i]<0&&hi[i]<0?0:r[i]*(r[i]>0?lo[i]:hi[i]));
+     // Initial exact geometry, sorting and branching rows are unit.
+     if(r[i]>0)again=set(i,v,true,0,k);
+     else again=set(i,-v,false,0,k);
+     if(again)break;
+    }
+    if(again)break;
+   }
+   if(again)continue;
+   auto [dL,vL]=evaluate(lo,n);
+   auto [dH,vH]=evaluate(hi,n-1);
+   for(int t=0;t<int(phases.size())&&!again;++t){
+    auto [k,B,want]=phases[t];auto& v=want?vL:vH;const I& box=want?lo:hi;
+    Z target=(want?dL:dH)*B;
+    if(want?v[k]<target:v[k]>=target)return finish("[\"phase\","+std::to_string(t)+"]");
+    for(int i=0;i<k;++i)if(hi[i]!=lo[i]){
+     J tmp(k+1);tmp[i+1]=v[b[i]];
+     for(int s=i+1;s<k;++s)tmp[s+1]=tmp[a[s]]+(box[s]<0?Z(0):Z(tmp[b[s]]>>box[s]));
+     Z c=tmp[k];if(c==0)continue;
+     Z base=v[k]-(box[i]<0?Z(0):Z(c>>box[i]));
+     if(base>=target)continue;
+     int x=ratio(c,target-base)+(want?0:1);
+     if(set(i,x,want,1,t)){again=true;break;}
+    }
+   }
+   if(again)continue;
+   I w(n+1);w[0]=1;
+   for(int i=0;i<n;++i){
+    int g=int(i>=j)-int(a[i]>=j),t=lo[i]+int(i>=j)-int(b[i]>=j);
+    w[i+1]=w[a[i]]+w[b[i]];
+    if(i+1==j||i+1==n)w[i+1]-=1+std::max(g,t);
+    else if(hi[i]==lo[i]&&t==g)--w[i+1];
+    if(w[i+1]<=0)return finish("\"carry\"");
+   }
+   if(w[n]<=threshold)return finish("\"carry\"");
+   if(set(n-1,w[a[n-1]]+w[b[n-1]]-threshold-2-int(b[n-1]<j),true,2,0))continue;
+   int fixed=0,fc=0,all=0;
+   for(int u=0;u<n;++u){all+=lo[u];if(lo[u]==hi[u]){fixed|=1<<u;fc+=lo[u];}}
+   if(all>1200)throw std::runtime_error("bit_resource");
+   for(int m=1;m<(1<<n);++m){
+    int i=bit(m),u=m&(m-1);small[m]=small[u]+(fixed>>i&1?lo[i]:0);sums[m]=sums[u]+lo[i];
+   }
+   I ids;
+   auto capped=[&](int k,bool deep){
+    std::fill(coefficients.begin(),coefficients.end(),Z(0));ids.clear();
+    for(int m:pol[k]){
+      int x=m&~fixed;
+      if(!coefficients[x])ids.push_back(x);
+      coefficients[x]+=Z(1)<<(fc-small[m]);
+    }
+    int cap=0;for(int x:ids)cap+=weight(coefficients[x]);
+    if(!deep)return cap;
+    I mass(all+16);
+    for(int x:ids){
+     const Z& v=coefficients[x];int e=all-fc-sums[x];
+     for(auto u=mpz_scan1(v.get_mpz_t(),0);u!=~0UL;u=mpz_scan1(v.get_mpz_t(),u+1))
+       ++mass.at(e+int(u));
+    }
+    auto required=[&](Z target){
+      Z accum=0; int seen=0;
+      for(int i=int(mass.size())-1;i>=0;--i)if(mass[i]){
+        int m=mass[i];Z extra=Z(m)<<i;
+        if(accum+extra>=target){
+          Z missing=target-accum;
+          Z q=(missing+(Z(1)<<i)-1)>>i;
+          return seen+int(q.get_ui());
+        }
+        accum+=extra;seen+=m;
+      }
+      return cap+1;
+    };
+    int q=required(Z(k==n?4:2)<<all);
+    int upper=(q>cap)?0:cap-q+1;
+    if(k==n-1){
+      // A tiny last factor forces several leading ones in [2,4).
+      const Z four=Z(4)<<all;
+      for(int c=2;c<=std::min(16,lo[n-1]);++c){
+        q=required(four-(Z(1)<<(all+2-c)));
+        if(q>cap)return 0;
+        upper=std::min(upper,cap-q+c);
+      }
+    }
+    return upper;
+   };
+   for(int i=0;i<n;++i){
+    int g=int(i>=j)-int(a[i]>=j),t=lo[i]+int(i>=j)-int(b[i]>=j);
+    int v=w[a[i]]+w[b[i]];
+    if(i+1==j||i+1==n)v-=1+std::max(g,t);
+    else if(hi[i]==lo[i]&&t==g)--v;
+    if(i+1==n || i+1==j || i+1==n-1 || (i+1==end&&end>j))
+      v=std::min(v,capped(i+1,i+1>=j));
+    w[i+1]=v;
+    if(v<=0)return finish("\"prefix\"");
+   }
+   if(w[n]<=threshold)return finish("\"prefix\"");
+   if(set(n-1,w[a[n-1]]+w[b[n-1]]-threshold-2-int(b[n-1]<j),true,3,0))continue;
+   int best=-1; std::tuple<int,int,int,int> score;
+   for(int i=0;i<n;++i)if(hi[i]!=lo[i]){
+    int skips=0,bits_i=1<<i;
+    for(int m:ids)if((m&bits_i)&&coefficients[m^bits_i]){
+     Z l=coefficients[m^bits_i],r=coefficients[m];
+     skips+=weight(l)+weight(r)-weight((l<<lo[i])+r);
+    }
+    auto s=std::tuple(-skips,hi[i]<0?10000:hi[i]-lo[i],lo[i],i);
+    if(best==-1||s<score){best=i;score=s;}
+   }
+   if(best<0)throw std::runtime_error("unknown_point");
+   int delim=lo[best];
+   I hl=hi,lr=lo;hl[best]=delim;lr[best]=delim+1;
+   std::string left=solve(lo,hl),right=solve(lr,hi);
+   return finish("[\"split\","+std::to_string(best)+","+std::to_string(delim)+","+left+","+right+"]");
+  }
+ }
+};
+int main(int argc,char**argv){
+ E z;z.budget=argc>1?std::stoi(argv[1]):100000;
+ while(z.read()){
+  z.V=0;
+  try{
+   I lo(z.n,0),hi(z.n,-1);
+   auto p=z.solve(lo,hi);
+   std::cout<<"{\"status\":\"closed\",\"nodes\":"<<z.V<<",\"proof\":"<<p<<"}"<<std::endl;
+  }catch(const std::exception& e){std::cout<<"{\"status\":\""<<e.what()<<"\",\"nodes\":"<<z.V<<"}"<<std::endl;}
+ }
+}

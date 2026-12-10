@@ -1,0 +1,233 @@
+"""Independent exact replay for the GMP producer. No GMP or solver is trusted."""
+from collections import Counter
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import sys
+from sorted_rises import jobs,domain
+from layer import inputs,unpack
+from bands import polys,sign
+from strength import tokens,mass_cap
+from windows import full_atoms
+from packets import Packets
+
+
+def dot_except(row,lo,hi,omit=None):
+    v=0
+    for i,c in enumerate(row):
+        if not c or i==omit:continue
+        x=lo[i] if c>0 else hi[i]
+        if x is None:return None
+        v+=c*x
+    return v
+
+
+def compare(graph,k,coords,level):
+    scale=sum(max(z,0) for z in coords if z is not None)
+    if scale>20000:raise ValueError('replay integer width budget exceeded')
+    d=1<<scale
+    v=[d]
+    for i,(p,q) in enumerate(graph[:k]):
+        g=coords[i]
+        u=0 if g is None else v[q]>>g if g>=0 else v[q]<<(-g)
+        v.append(v[p]+u)
+    target=d<<level
+    return (v[-1]>target)-(v[-1]<target)
+
+
+def atom_census(support,lo,hi):
+    fixed=sum(1<<i for i in range(len(lo)) if lo[i]==hi[i])
+    scale=sum(lo[i] for i in range(len(lo)) if fixed>>i&1)
+    memo={0:0}
+    def ex(m):
+        z=memo.get(m)
+        if z is None:
+            b=m&-m
+            z=ex(m^b)+lo[b.bit_length()-1]
+            memo[m]=z
+        return z
+    out=Counter()
+    for m in support:
+        out[m&~fixed]+=1<<(scale-ex(m&fixed))
+    X=Counter()
+    for m,v in out.items():
+        e=-scale-ex(m)
+        while v:
+            b=v&-v;v-=b
+            X[e+b.bit_length()-1]+=1
+    return X
+
+
+def carry(graph,j,lo,hi):
+    w=[1];n=len(graph)
+    for i,(p,q) in enumerate(graph):
+        a=int(i>=j)-int(p>=j);b=lo[i]+int(i>=j)-int(q>=j)
+        cap=w[p]+w[q]
+        if i+1 in (j,n):cap-=max(a,b)+1
+        elif hi[i]==lo[i] and a==b:cap-=1
+        w.append(cap)
+    return w
+
+
+def head_ones(atoms,lo,level=1):
+    if not atoms:return 0
+    q=max(0,min(16,lo)-2,-min(atoms))
+    rows=sorted(atoms.items(),reverse=True)
+    total=0; seen=0; cum=[]; data=[]
+    for e,n in rows:
+        bit=1<<(e+q)
+        data.append((total,seen,bit))
+        total+=bit*n;seen+=n;cum.append(total)
+    from bisect import bisect_left
+    cap=seen
+    targets=[(1,1<<(q+level))]
+    if level==1:
+        targets.extend((c,(4<<q)-(1<<(q+2-c))) for c in range(2,min(16,lo)+1))
+    for slots,target in targets:
+        i=bisect_left(cum,target)
+        if i==len(cum):return 0
+        covered,bits,step=data[i]
+        mintokens=bits+(target-covered+step-1)//step
+        cap=min(cap,seen-mintokens+slots)
+    return cap
+
+
+def final_window(support,lo,hi):
+    P=Packets([],lo,hi)
+    X=full_atoms(P,support)
+    A=Counter(u for u,l in X)
+    cap=mass_cap(A,2)
+    high=[]; rest=Counter()
+    for u,l in X:
+        if l is not None and l>=2-lo[-1]:high.append((u,1))
+        else:rest[u]+=1
+    used=len(high); row=high+[(2,-1)]
+    if not used:return cap
+    if sign(row)>=0:return min(cap,len(X)-used+1)
+    for u,c in sorted(rest.items(),reverse=True):
+        if sign(row+[(u,c)])>=0:
+            a,b=1,c
+            while a<b:
+                m=(a+b)//2
+                if sign(row+[(u,m)])>=0:b=m
+                else:a=m+1
+            return min(cap,len(X)-used-a+1)
+        used+=c;row.append((u,c))
+    return 0
+
+
+def coupled_prefix(graph,j,start,lo,hi,P,strong_final=False):
+    n=len(graph);w=[1]
+    for i,(p,q) in enumerate(graph):
+        a=int(i>=j)-int(p>=j);b=lo[i]+int(i>=j)-int(q>=j)
+        cap=w[p]+w[q];k=i+1
+        if k in (j,n):cap-=max(a,b)+1
+        elif hi[i]==lo[i] and a==b:cap-=1
+        if k in (n,j,n-1) or k==start>j:
+            bins=atom_census(P[k],lo,hi)
+            v=(head_ones(bins,lo[n-1]) if k==n-1 else final_window(P[k],lo,hi) if k==n and strong_final else head_ones(bins,0,2 if k==n else 1))
+            cap=min(cap,v)
+        w.append(cap)
+    return w
+
+
+def check(graph,j,start,proof,raw=None,strong_final=False):
+    n=len(graph); T=1<<(n-2)
+    D=domain(graph,j,start) if raw is None else raw
+    P=polys(graph)
+    phase=((j-1,1,False),(j,1,True),(n-1,2,False),(n,2,True))
+    result=Counter();stack=[([0]*n,[None]*n,proof)]
+    while stack:
+        lo,hi,p=stack.pop()
+        trace,leaf=p
+        for high,i,z,typ,k in trace:
+            if type(high) is not int or high not in (0,1) or not 0<=i<n or type(z) is not int:
+                raise ValueError('bad cut')
+            if typ==0:
+                row,b=D[k]; other=dot_except(row,lo,hi,i)
+                if other is None or row[i]!=(1 if high else -1) or (z<b-other if high else z>other-b):
+                    raise ValueError('row does not imply cutoff')
+            elif typ==1:
+                a,h,req=phase[k]
+                if bool(high)!=req:raise ValueError('bad phase polarity')
+                point=(lo if req else hi)[:]
+                point[i]=z+1 if high else z-1
+                s=compare(graph,a,point,h)
+                if (s>=0 if req else s<0):raise ValueError('phase does not imply cutoff')
+            elif typ in (2,3):
+                p0,q=graph[-1]
+                w=carry(graph,j,lo,hi) if typ==2 else coupled_prefix(graph,j,start,lo,hi,P,strong_final)
+                B=w[p0]+w[q]-T-2-int(q<j)
+                if not high or i!=n-1 or z<B:raise ValueError('last-gap cutoff too strong')
+            else:raise ValueError('unknown cutoff')
+            if high:
+                if hi[i] is not None and hi[i]<=z:raise ValueError('redundant upper cut')
+                hi[i]=z
+            else:
+                if lo[i]>=z:raise ValueError('redundant lower cut')
+                lo[i]=z
+        tag=leaf if isinstance(leaf,str) else leaf[0]
+        if tag=='empty':
+            good=any(v is not None and lo[i]>v for i,v in enumerate(hi))
+        elif tag=='row':
+            r,b=D[leaf[1]];x=dot_except(r,lo,hi)
+            good=x is not None and x>b
+        elif tag=='phase':
+            x,h,req=phase[leaf[1]]
+            v=compare(graph,x,lo if req else hi,h)
+            good=v<0 if req else v>=0
+        elif tag=='carry':
+            w=carry(graph,j,lo,hi);good=min(w)<=0 or w[-1]<=T
+        elif tag=='prefix':
+            w=coupled_prefix(graph,j,start,lo,hi,P,strong_final);good=min(w)<=0 or w[-1]<=T
+        elif tag in ('packed','mass'):
+            M=atom_census(P[-1],lo,hi); W=sum(M.values())
+            if tag=='packed':good=W<=T
+            else:
+                L=[];k=W-T
+                for e,c in sorted(M.items(),reverse=True):
+                    u=min(k,c);k-=u
+                    if u:L.append((e,u))
+                    if k<=0:break
+                good=W>T and sign(L+[(2,-1)])<0
+        elif tag=='split':
+            _,a,t,L,R=leaf
+            good=0<=a<n and t>=lo[a] and (hi[a] is None or t<hi[a])
+            upper=hi[:];upper[a]=t
+            lower=lo[:];lower[a]=t+1
+            stack.extend(((lo,upper,L),(lower,hi,R)))
+        else:raise ValueError('unknown proof leaf')
+        if not good:raise ValueError(f'bad arithmetic at {tag}')
+        result[tag]+=1
+    return result
+
+
+def audit(a):
+    rows={}
+    for x in unpack(a.archive):
+        key=x['id'],x['prefix']
+        if key in rows:raise ValueError('duplicate proof')
+        rows[key]=x
+    by=Counter(); need=Counter(); stats=Counter(); counts=Counter()
+    for i,g,j,end,k,s in jobs(a):
+        if not a.length:need[i]+=1
+        q=rows.pop((i,k),None)
+        if q is None:continue
+        counts[q['status']]+=1
+        if q['status']!='closed':continue
+        v=check(g[:k],j,end,q['proof'])
+        if sum(v.values())!=q['nodes']:raise ValueError('node count mismatch')
+        stats.update(v);by[i]+=1
+    if rows:raise ValueError('unknown cells')
+    return dict(counts=dict(counts),proof_nodes=dict(stats),closed_prefixes=sum(by.values()),
+        closed_cases=sorted(i for i,v in need.items() if by[i]==v),
+        closed_prefixes_per_case=dict(by),
+        archive_sha256=hashlib.sha256(a.archive.read_bytes()).hexdigest())
+
+
+if __name__=='__main__':
+    a=inputs()
+    a.add_argument('--length',type=int)
+    p=a.parse_args()
+    print(json.dumps(audit(p),indent=2,sort_keys=True))
