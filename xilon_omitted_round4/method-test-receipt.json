@@ -1,0 +1,14 @@
+{
+  "tests": {
+    "chains": 12000,
+    "two_rise_heads": 417
+  },
+  "tests-grid": {
+    "chains": 12000,
+    "two_rise_heads": 409
+  },
+  "tests-strict": {
+    "chains": 12000,
+    "two_rise_heads": 417
+  }
+}

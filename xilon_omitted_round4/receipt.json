@@ -1,0 +1,50 @@
+{
+  "archive_sha256": "c0bcb4944175b2fa04f1d3aa19c97080a53dca30f8d33b03353d946247597c01",
+  "credited_configurations_by_profile": {
+    "copy-dynamic": 606,
+    "copy-grid": 7438,
+    "copy-strict": 37
+  },
+  "frame_lengths": [
+    374300,
+    79268,
+    232156,
+    358160,
+    236400,
+    41496
+  ],
+  "manifest_sha256": "9abb69f7469e95b8af6363f90acb8421a8de45cf8027c462b78fbe4f941c5931",
+  "prior_open": 35031,
+  "prior_receipt_sha256": "72065f804f860fa5bcc9a70ab194e3510163aa768c444a8a7e1fa3b943043a97",
+  "remaining": 26950,
+  "remaining_cases_by_head_length": {
+    "8": 1594,
+    "9": 8373,
+    "10": 13627,
+    "11": 3356
+  },
+  "remaining_heads": 14354,
+  "remaining_scope_sha256": "4473f953629c51ffd778b616db31f7f7aea33204cecf19f9bc63e9a584c84f02",
+  "schema": "xilon.omitted.round4.cumulative.v1",
+  "source_archives": [
+    "1379d13ecc22152b41bc99cd97975da59a9b04734e3f1ad104084c02016d00db",
+    "b7c70c9c2d745fb8c483b9e494768787dbf6f70e9f0be798eb71f33abaf7abb4",
+    "02249c644161cd80e637292381814e3450e1be906ab77bb7661735d8eee341d1",
+    "536255eb6bc1b6b5ba4e6e44261e12137b363016dadf68f791888b32beff4de6",
+    "722ea0b792a4214aef7d08f4c3a7ce2c5bf9fcba3158d5c6f33355949ba178c1",
+    "d4aa6a3c3aa90d173ef4046701d65155fe85f84733a1eaf9a6d9e4608470c5ee",
+    "6c3a4763e4c9af634d6b3f2ee92e64afbd9f89ec01a3851d81af6cb5637325e5"
+  ],
+  "verified_cases_by_head_length": {
+    "9": 735,
+    "10": 5703,
+    "11": 1643
+  },
+  "verified_grid_features": {
+    "mantissa-empty": 15944,
+    "mantissa_cuts": 450547
+  },
+  "verified_new_configurations": 8081,
+  "verified_new_heads": 7144,
+  "verified_outer_nodes": 820784
+}

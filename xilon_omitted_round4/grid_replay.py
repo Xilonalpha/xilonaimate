@@ -1,0 +1,16 @@
+import inspect
+import replay_ten
+from copy_live import physical_cut,physical_cycle
+from mantissa_grid import empty,inferred
+
+def activate_grid():
+    ns=dict(vars(replay_ten),physical_cycle=physical_cycle,physical_cut=physical_cut,grid_empty=empty,grid_inferred=inferred)
+    s=inspect.getsource(replay_ten.activate)
+    hook="    exec(compile(text,"
+    if s.count(hook)!=1:raise ValueError('wrong checker extension source')
+    insert="""    text=text.replace("            elif typ==1:", "            elif typ==10:\\n                if not physical_cut(graph,lo,hi,high,i,z,k):raise ValueError('invalid physical copy cut')\\n            elif typ==11:\\n                if not grid_inferred(graph,j,lo,hi,high,i,z,k):raise ValueError('invalid mantissa cutoff')\\n            elif typ==1:")
+    text=text.replace("        elif tag=='diff-cycle':", "        elif tag=='physical-cycle':\\n            good=physical_cycle(graph,lo,hi)\\n        elif tag=='mantissa-empty':\\n            good=grid_empty(graph,j,lo,hi)\\n        elif tag=='diff-cycle':")
+    ns.update(physical_cut=physical_cut,physical_cycle=physical_cycle,grid_empty=grid_empty,grid_inferred=grid_inferred)
+"""
+    exec(compile(s.replace(hook,insert+hook),'mantissa and copy geometry replay','exec'),ns)
+    ns['activate']()
