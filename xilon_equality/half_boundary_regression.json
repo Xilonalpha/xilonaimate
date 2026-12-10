@@ -1,0 +1,94 @@
+{
+  "distinct_direct_sums": 2110,
+  "examples": [
+    {
+      "A": 458759,
+      "gaps": [
+        16
+      ],
+      "kind": "stale",
+      "t": 3,
+      "ternary": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "A": 1970354902204423,
+      "gaps": [
+        16,
+        32
+      ],
+      "kind": "stale",
+      "t": 4,
+      "ternary": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "A": 36346632615344003116557904204201991,
+      "gaps": [
+        16,
+        32,
+        64
+      ],
+      "kind": "stale",
+      "t": 5,
+      "ternary": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "A": 1638425,
+      "gaps": [
+        16
+      ],
+      "kind": "repeated_gap",
+      "t": 3,
+      "ternary": [
+        0,
+        3,
+        4
+      ]
+    },
+    {
+      "A": 7036981793587225,
+      "gaps": [
+        16,
+        32
+      ],
+      "kind": "repeated_gap",
+      "t": 4,
+      "ternary": [
+        0,
+        3,
+        4
+      ]
+    },
+    {
+      "A": 129809402197657153987706800729292825,
+      "gaps": [
+        16,
+        32,
+        64
+      ],
+      "kind": "repeated_gap",
+      "t": 5,
+      "ternary": [
+        0,
+        3,
+        4
+      ]
+    }
+  ],
+  "long_run_cases": 11,
+  "prefix_counts": {
+    "repeated_gap": 1,
+    "stale": 76
+  }
+}

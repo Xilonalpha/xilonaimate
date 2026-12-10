@@ -78,7 +78,7 @@ construct 2^M-1 with t-1 small steps, then append gap h>=M,
 which is a legal small lift with disjoint raw supports. The
 final gap M realizes the prescribed rise.
 
-## The remaining boundary at deficit one
+## The boundary at deficit one
 
 At g=M and d=1, the strict rigidity threshold may fail only
 at e=N/4. If e were smaller, the distinct-factor lemma gives
@@ -87,8 +87,8 @@ count is exactly M+1, so there are no carries below the smaller
 operand's leading column. The carry out of that column must start
 there from an overlap, requiring at least M+1 leading ones in A:
 the top M are already forced, and the lower shifted copy's matching
-bit comes from the position just below those M. This necessary
-condition is not asserted sufficient, or impossible, here.
+bit comes from the position just below those M. [HALF_BOUNDARY.md](HALF_BOUNDARY.md) uses these necessary
+conditions to exclude deficit one completely.
 
 For comparison, see [Brauer's ordinary Mersenne constructions](https://wwwhomes.uni-bielefeld.de/achim/Brauer_on_addition_chains_1939.pdf),
 [Thurber's carry identity](https://msp.org/pjm/1973/49-1/pjm-v49-n1-p25-p.pdf)

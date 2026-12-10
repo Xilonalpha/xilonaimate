@@ -66,3 +66,8 @@ Run `python3 xilon_equality/same_phase.py --test | cmp - xilon_equality/same_pha
 by all separations above half the weight bound, and gives the exact
 equality family at the boundary. Run
 `python3 xilon_equality/half_shift.py --test | cmp - xilon_equality/half_shift_regression.json`.
+
+[Half-shift boundary](HALF_BOUNDARY.md) excludes deficit one exactly
+at the boundary by classifying the exact three-quarter prefix into
+distinct binomial factors or a carry-free trinomial expansion.
+Run `python3 xilon_equality/half_boundary.py --test | cmp - xilon_equality/half_boundary_regression.json`.
