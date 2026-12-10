@@ -1,0 +1,1471 @@
+{
+  "arithmetic_grid": [
+    [
+      4,
+      9
+    ],
+    [
+      5,
+      35
+    ],
+    [
+      6,
+      135
+    ],
+    [
+      7,
+      527
+    ],
+    [
+      8,
+      2079
+    ],
+    [
+      9,
+      8255
+    ]
+  ],
+  "explicit_certificates": [
+    {
+      "certificate": {
+        "age_bound": 9,
+        "carries": 9,
+        "deficit": 1,
+        "operand_phases": [
+          4,
+          3
+        ],
+        "t": 4,
+        "vertex": 32
+      },
+      "parameters": {
+        "d": 1,
+        "g": 0,
+        "k": 13,
+        "mode": "even_grid",
+        "t": 4
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 9,
+        "carries": 9,
+        "deficit": 1,
+        "operand_phases": [
+          4,
+          3
+        ],
+        "t": 4,
+        "vertex": 23
+      },
+      "parameters": {
+        "d": 1,
+        "g": 1,
+        "h": 5,
+        "k": 10,
+        "mode": "four_blocks",
+        "t": 4
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 9,
+        "carries": 9,
+        "deficit": 1,
+        "operand_phases": [
+          4,
+          3
+        ],
+        "t": 4,
+        "vertex": 24
+      },
+      "parameters": {
+        "d": 1,
+        "g": 2,
+        "h": 5,
+        "k": 11,
+        "mode": "four_blocks",
+        "t": 4
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 9,
+        "carries": 9,
+        "deficit": 1,
+        "operand_phases": [
+          4,
+          3
+        ],
+        "t": 4,
+        "vertex": 25
+      },
+      "parameters": {
+        "d": 1,
+        "g": 3,
+        "h": 5,
+        "k": 12,
+        "mode": "four_blocks",
+        "t": 4
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 8,
+        "carries": 8,
+        "deficit": 0,
+        "operand_phases": [
+          4,
+          3
+        ],
+        "t": 4,
+        "vertex": 31
+      },
+      "parameters": {
+        "d": 0,
+        "g": 3,
+        "h": 8,
+        "k": 15,
+        "mode": "four_blocks",
+        "t": 4
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 11,
+        "carries": 11,
+        "deficit": 3,
+        "operand_phases": [
+          4,
+          3
+        ],
+        "t": 4,
+        "vertex": 29
+      },
+      "parameters": {
+        "d": 3,
+        "g": 3,
+        "h": 7,
+        "k": 14,
+        "mode": "four_blocks",
+        "t": 4
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 17,
+        "carries": 17,
+        "deficit": 1,
+        "operand_phases": [
+          5,
+          4
+        ],
+        "t": 5,
+        "vertex": 65
+      },
+      "parameters": {
+        "d": 1,
+        "g": 0,
+        "k": 29,
+        "mode": "even_grid",
+        "t": 5
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 17,
+        "carries": 17,
+        "deficit": 1,
+        "operand_phases": [
+          5,
+          4
+        ],
+        "t": 5,
+        "vertex": 40
+      },
+      "parameters": {
+        "d": 1,
+        "g": 1,
+        "h": 9,
+        "k": 18,
+        "mode": "four_blocks",
+        "t": 5
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 17,
+        "carries": 17,
+        "deficit": 1,
+        "operand_phases": [
+          5,
+          4
+        ],
+        "t": 5,
+        "vertex": 41
+      },
+      "parameters": {
+        "d": 1,
+        "g": 2,
+        "h": 9,
+        "k": 19,
+        "mode": "four_blocks",
+        "t": 5
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 17,
+        "carries": 17,
+        "deficit": 1,
+        "operand_phases": [
+          5,
+          4
+        ],
+        "t": 5,
+        "vertex": 42
+      },
+      "parameters": {
+        "d": 1,
+        "g": 3,
+        "h": 9,
+        "k": 20,
+        "mode": "four_blocks",
+        "t": 5
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 17,
+        "carries": 17,
+        "deficit": 1,
+        "operand_phases": [
+          5,
+          4
+        ],
+        "t": 5,
+        "vertex": 43
+      },
+      "parameters": {
+        "d": 1,
+        "g": 4,
+        "h": 9,
+        "k": 21,
+        "mode": "four_blocks",
+        "t": 5
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 17,
+        "carries": 17,
+        "deficit": 1,
+        "operand_phases": [
+          5,
+          4
+        ],
+        "t": 5,
+        "vertex": 44
+      },
+      "parameters": {
+        "d": 1,
+        "g": 5,
+        "h": 9,
+        "k": 22,
+        "mode": "four_blocks",
+        "t": 5
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 17,
+        "carries": 17,
+        "deficit": 1,
+        "operand_phases": [
+          5,
+          4
+        ],
+        "t": 5,
+        "vertex": 45
+      },
+      "parameters": {
+        "d": 1,
+        "g": 6,
+        "h": 9,
+        "k": 23,
+        "mode": "four_blocks",
+        "t": 5
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 17,
+        "carries": 17,
+        "deficit": 1,
+        "operand_phases": [
+          5,
+          4
+        ],
+        "t": 5,
+        "vertex": 46
+      },
+      "parameters": {
+        "d": 1,
+        "g": 7,
+        "h": 9,
+        "k": 24,
+        "mode": "four_blocks",
+        "t": 5
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 16,
+        "carries": 16,
+        "deficit": 0,
+        "operand_phases": [
+          5,
+          4
+        ],
+        "t": 5,
+        "vertex": 60
+      },
+      "parameters": {
+        "d": 0,
+        "g": 7,
+        "h": 16,
+        "k": 31,
+        "mode": "four_blocks",
+        "t": 5
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 23,
+        "carries": 23,
+        "deficit": 7,
+        "operand_phases": [
+          5,
+          4
+        ],
+        "t": 5,
+        "vertex": 58
+      },
+      "parameters": {
+        "d": 7,
+        "g": 7,
+        "h": 15,
+        "k": 30,
+        "mode": "four_blocks",
+        "t": 5
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 33,
+        "carries": 33,
+        "deficit": 1,
+        "operand_phases": [
+          6,
+          5
+        ],
+        "t": 6,
+        "vertex": 130
+      },
+      "parameters": {
+        "d": 1,
+        "g": 0,
+        "k": 61,
+        "mode": "even_grid",
+        "t": 6
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 33,
+        "carries": 33,
+        "deficit": 1,
+        "operand_phases": [
+          6,
+          5
+        ],
+        "t": 6,
+        "vertex": 73
+      },
+      "parameters": {
+        "d": 1,
+        "g": 1,
+        "h": 17,
+        "k": 34,
+        "mode": "four_blocks",
+        "t": 6
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 33,
+        "carries": 33,
+        "deficit": 1,
+        "operand_phases": [
+          6,
+          5
+        ],
+        "t": 6,
+        "vertex": 74
+      },
+      "parameters": {
+        "d": 1,
+        "g": 2,
+        "h": 17,
+        "k": 35,
+        "mode": "four_blocks",
+        "t": 6
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 33,
+        "carries": 33,
+        "deficit": 1,
+        "operand_phases": [
+          6,
+          5
+        ],
+        "t": 6,
+        "vertex": 75
+      },
+      "parameters": {
+        "d": 1,
+        "g": 3,
+        "h": 17,
+        "k": 36,
+        "mode": "four_blocks",
+        "t": 6
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 33,
+        "carries": 33,
+        "deficit": 1,
+        "operand_phases": [
+          6,
+          5
+        ],
+        "t": 6,
+        "vertex": 76
+      },
+      "parameters": {
+        "d": 1,
+        "g": 4,
+        "h": 17,
+        "k": 37,
+        "mode": "four_blocks",
+        "t": 6
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 33,
+        "carries": 33,
+        "deficit": 1,
+        "operand_phases": [
+          6,
+          5
+        ],
+        "t": 6,
+        "vertex": 77
+      },
+      "parameters": {
+        "d": 1,
+        "g": 5,
+        "h": 17,
+        "k": 38,
+        "mode": "four_blocks",
+        "t": 6
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 33,
+        "carries": 33,
+        "deficit": 1,
+        "operand_phases": [
+          6,
+          5
+        ],
+        "t": 6,
+        "vertex": 78
+      },
+      "parameters": {
+        "d": 1,
+        "g": 6,
+        "h": 17,
+        "k": 39,
+        "mode": "four_blocks",
+        "t": 6
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 33,
+        "carries": 33,
+        "deficit": 1,
+        "operand_phases": [
+          6,
+          5
+        ],
+        "t": 6,
+        "vertex": 79
+      },
+      "parameters": {
+        "d": 1,
+        "g": 7,
+        "h": 17,
+        "k": 40,
+        "mode": "four_blocks",
+        "t": 6
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 33,
+        "carries": 33,
+        "deficit": 1,
+        "operand_phases": [
+          6,
+          5
+        ],
+        "t": 6,
+        "vertex": 80
+      },
+      "parameters": {
+        "d": 1,
+        "g": 8,
+        "h": 17,
+        "k": 41,
+        "mode": "four_blocks",
+        "t": 6
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 33,
+        "carries": 33,
+        "deficit": 1,
+        "operand_phases": [
+          6,
+          5
+        ],
+        "t": 6,
+        "vertex": 81
+      },
+      "parameters": {
+        "d": 1,
+        "g": 9,
+        "h": 17,
+        "k": 42,
+        "mode": "four_blocks",
+        "t": 6
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 33,
+        "carries": 33,
+        "deficit": 1,
+        "operand_phases": [
+          6,
+          5
+        ],
+        "t": 6,
+        "vertex": 82
+      },
+      "parameters": {
+        "d": 1,
+        "g": 10,
+        "h": 17,
+        "k": 43,
+        "mode": "four_blocks",
+        "t": 6
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 33,
+        "carries": 33,
+        "deficit": 1,
+        "operand_phases": [
+          6,
+          5
+        ],
+        "t": 6,
+        "vertex": 83
+      },
+      "parameters": {
+        "d": 1,
+        "g": 11,
+        "h": 17,
+        "k": 44,
+        "mode": "four_blocks",
+        "t": 6
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 33,
+        "carries": 33,
+        "deficit": 1,
+        "operand_phases": [
+          6,
+          5
+        ],
+        "t": 6,
+        "vertex": 84
+      },
+      "parameters": {
+        "d": 1,
+        "g": 12,
+        "h": 17,
+        "k": 45,
+        "mode": "four_blocks",
+        "t": 6
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 33,
+        "carries": 33,
+        "deficit": 1,
+        "operand_phases": [
+          6,
+          5
+        ],
+        "t": 6,
+        "vertex": 85
+      },
+      "parameters": {
+        "d": 1,
+        "g": 13,
+        "h": 17,
+        "k": 46,
+        "mode": "four_blocks",
+        "t": 6
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 33,
+        "carries": 33,
+        "deficit": 1,
+        "operand_phases": [
+          6,
+          5
+        ],
+        "t": 6,
+        "vertex": 86
+      },
+      "parameters": {
+        "d": 1,
+        "g": 14,
+        "h": 17,
+        "k": 47,
+        "mode": "four_blocks",
+        "t": 6
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 33,
+        "carries": 33,
+        "deficit": 1,
+        "operand_phases": [
+          6,
+          5
+        ],
+        "t": 6,
+        "vertex": 87
+      },
+      "parameters": {
+        "d": 1,
+        "g": 15,
+        "h": 17,
+        "k": 48,
+        "mode": "four_blocks",
+        "t": 6
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 32,
+        "carries": 32,
+        "deficit": 0,
+        "operand_phases": [
+          6,
+          5
+        ],
+        "t": 6,
+        "vertex": 117
+      },
+      "parameters": {
+        "d": 0,
+        "g": 15,
+        "h": 32,
+        "k": 63,
+        "mode": "four_blocks",
+        "t": 6
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 47,
+        "carries": 47,
+        "deficit": 15,
+        "operand_phases": [
+          6,
+          5
+        ],
+        "t": 6,
+        "vertex": 115
+      },
+      "parameters": {
+        "d": 15,
+        "g": 15,
+        "h": 31,
+        "k": 62,
+        "mode": "four_blocks",
+        "t": 6
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 259
+      },
+      "parameters": {
+        "d": 1,
+        "g": 0,
+        "k": 125,
+        "mode": "even_grid",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 138
+      },
+      "parameters": {
+        "d": 1,
+        "g": 1,
+        "h": 33,
+        "k": 66,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 139
+      },
+      "parameters": {
+        "d": 1,
+        "g": 2,
+        "h": 33,
+        "k": 67,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 140
+      },
+      "parameters": {
+        "d": 1,
+        "g": 3,
+        "h": 33,
+        "k": 68,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 141
+      },
+      "parameters": {
+        "d": 1,
+        "g": 4,
+        "h": 33,
+        "k": 69,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 142
+      },
+      "parameters": {
+        "d": 1,
+        "g": 5,
+        "h": 33,
+        "k": 70,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 143
+      },
+      "parameters": {
+        "d": 1,
+        "g": 6,
+        "h": 33,
+        "k": 71,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 144
+      },
+      "parameters": {
+        "d": 1,
+        "g": 7,
+        "h": 33,
+        "k": 72,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 145
+      },
+      "parameters": {
+        "d": 1,
+        "g": 8,
+        "h": 33,
+        "k": 73,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 146
+      },
+      "parameters": {
+        "d": 1,
+        "g": 9,
+        "h": 33,
+        "k": 74,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 147
+      },
+      "parameters": {
+        "d": 1,
+        "g": 10,
+        "h": 33,
+        "k": 75,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 148
+      },
+      "parameters": {
+        "d": 1,
+        "g": 11,
+        "h": 33,
+        "k": 76,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 149
+      },
+      "parameters": {
+        "d": 1,
+        "g": 12,
+        "h": 33,
+        "k": 77,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 150
+      },
+      "parameters": {
+        "d": 1,
+        "g": 13,
+        "h": 33,
+        "k": 78,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 151
+      },
+      "parameters": {
+        "d": 1,
+        "g": 14,
+        "h": 33,
+        "k": 79,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 152
+      },
+      "parameters": {
+        "d": 1,
+        "g": 15,
+        "h": 33,
+        "k": 80,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 153
+      },
+      "parameters": {
+        "d": 1,
+        "g": 16,
+        "h": 33,
+        "k": 81,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 154
+      },
+      "parameters": {
+        "d": 1,
+        "g": 17,
+        "h": 33,
+        "k": 82,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 155
+      },
+      "parameters": {
+        "d": 1,
+        "g": 18,
+        "h": 33,
+        "k": 83,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 156
+      },
+      "parameters": {
+        "d": 1,
+        "g": 19,
+        "h": 33,
+        "k": 84,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 157
+      },
+      "parameters": {
+        "d": 1,
+        "g": 20,
+        "h": 33,
+        "k": 85,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 158
+      },
+      "parameters": {
+        "d": 1,
+        "g": 21,
+        "h": 33,
+        "k": 86,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 159
+      },
+      "parameters": {
+        "d": 1,
+        "g": 22,
+        "h": 33,
+        "k": 87,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 160
+      },
+      "parameters": {
+        "d": 1,
+        "g": 23,
+        "h": 33,
+        "k": 88,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 161
+      },
+      "parameters": {
+        "d": 1,
+        "g": 24,
+        "h": 33,
+        "k": 89,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 162
+      },
+      "parameters": {
+        "d": 1,
+        "g": 25,
+        "h": 33,
+        "k": 90,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 163
+      },
+      "parameters": {
+        "d": 1,
+        "g": 26,
+        "h": 33,
+        "k": 91,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 164
+      },
+      "parameters": {
+        "d": 1,
+        "g": 27,
+        "h": 33,
+        "k": 92,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 165
+      },
+      "parameters": {
+        "d": 1,
+        "g": 28,
+        "h": 33,
+        "k": 93,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 166
+      },
+      "parameters": {
+        "d": 1,
+        "g": 29,
+        "h": 33,
+        "k": 94,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 167
+      },
+      "parameters": {
+        "d": 1,
+        "g": 30,
+        "h": 33,
+        "k": 95,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 65,
+        "carries": 65,
+        "deficit": 1,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 168
+      },
+      "parameters": {
+        "d": 1,
+        "g": 31,
+        "h": 33,
+        "k": 96,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 64,
+        "carries": 64,
+        "deficit": 0,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 230
+      },
+      "parameters": {
+        "d": 0,
+        "g": 31,
+        "h": 64,
+        "k": 127,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    },
+    {
+      "certificate": {
+        "age_bound": 95,
+        "carries": 95,
+        "deficit": 31,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 228
+      },
+      "parameters": {
+        "d": 31,
+        "g": 31,
+        "h": 63,
+        "k": 126,
+        "mode": "four_blocks",
+        "t": 7
+      }
+    }
+  ],
+  "symbolic_t100": [
+    {
+      "d": 1,
+      "g": 0,
+      "k": 1267650600228229401496703205373,
+      "mode": "even_grid",
+      "t": 100
+    },
+    {
+      "d": 1,
+      "g": 316912650057057350374175801343,
+      "h": 316912650057057350374175801345,
+      "k": 950737950171172051122527404032,
+      "mode": "four_blocks",
+      "t": 100
+    }
+  ]
+}

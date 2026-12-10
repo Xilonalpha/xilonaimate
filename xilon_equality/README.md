@@ -99,3 +99,8 @@ family with four blocks. Run
 completes the quarter-boundary classification for both deficits
 zero and one, for t>=4.
 Run `python3 xilon_equality/mixed_quarter_edge.py --test | cmp - xilon_equality/mixed_quarter_edge_regression.json`.
+
+[Exact attainable gap range](MIXED_GAP_RANGE.md) matches the
+consecutive-phase structural deficit-one bound with witnesses
+for every gap from zero through one below the quarter.
+Run `python3 xilon_equality/mixed_gap_range.py --test | cmp - xilon_equality/mixed_gap_range_regression.json`.
