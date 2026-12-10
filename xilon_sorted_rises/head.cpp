@@ -1,6 +1,7 @@
 #include <gmpxx.h>
 #include <cstdint>
 #include <unordered_map>
+#include <functional>
 #include <vector>
 #include <algorithm>
 #include <iostream>
@@ -21,14 +22,14 @@ int ratio(const Z& a,const Z& b){
 }
 struct E{
  int n,j,end,ms,rs,h,q,budget,V=0,threshold,margin=0,open_leaves=0;
- bool checkpoint=false, chronology=false, rise_extra=false, rise_coupled=false, ordered_phase=false, affine_mode=false, offset_mode=false, cycle=false, matrix_mode=false, use_components=false, long_mode=false;
+ bool checkpoint=false, chronology=false, rise_extra=false, rise_coupled=false, ordered_phase=false, affine_mode=false, offset_mode=false, cycle=false, matrix_mode=false, use_components=false, long_mode=false, core_mode=false, signed_core=false;
  I rep,ofs;
  static constexpr int INF=1000000;
  std::vector<I> dist;
  int rel_a=-1,rel_b=-1,rel_d=0;
  I a,b; std::vector<I> pol,rows;
  I rhs,serial; std::vector<std::tuple<int,int,bool>> phases;
- std::vector<std::vector<std::pair<int,int>>> chronological;
+ std::vector<std::vector<std::pair<int,int>>> chronological,core_chron;
  J coefficients; I sums,small;
  bool read(){
   if(!(std::cin>>n>>j>>end))return false;
@@ -94,6 +95,27 @@ struct E{
     for(int m:pol[i])--signed_poly[m];
     for(auto [m,c]:signed_poly)if(c)chronological[i].emplace_back(m,c);
   }
+  core_chron.assign(n,{});
+  if(core_mode){
+   I dom(n+1);dom[0]=1;
+   for(int i=0;i<n;++i)dom[i+1]=(1<<(i+1))|(dom[a[i]]&dom[b[i]]);
+   for(int i=0;i<n;++i)if(a[i]!=i){
+    const int mask=dom[i]&dom[i+1], r=31-__builtin_clz(unsigned(mask));
+    if(r==0)continue;
+    std::vector<I> Q(n+1);Q[r]={0};
+    std::function<const I&(int)> at=[&](int v)->const I& {
+      if(!Q[v].empty())return Q[v];
+      if(v<r)throw std::runtime_error("bad dominator");
+      Q[v]=at(a[v-1]);
+      for(int q:at(b[v-1]))Q[v].push_back(q|(1<<(v-1)));
+      return Q[v];
+    };
+    std::map<int,int> signed_poly;
+    for(int q:at(i+1))++signed_poly[q];
+    for(int q:at(i))--signed_poly[q];
+    for(auto [m,c]:signed_poly)if(c)core_chron[i].emplace_back(m,c);
+   }
+  }
   phases={{j-1,2,false},{j,2,true},{n-1,4,false},{n,4,true}};
   coefficients.resize(1<<n);sums.resize(1<<n);small.resize(1<<n);
   return true;
@@ -104,6 +126,83 @@ struct E{
   Z d=Z(1)<<scale;J v(k+1);v[0]=d;
   for(int i=0;i<k;++i)v[i+1]=v[a[i]]+(ss[i]<0?Z(0):Z(v[b[i]]>>ss[i]));
   return {d,v};
+ }
+ bool affine_chron(const std::vector<std::pair<int,int>>& Q,const I& lo,const I& hi){
+   int scale=std::accumulate(ofs.begin(),ofs.end(),0);
+   bool changed=use_components||scale>0;
+   for(int i=0;i<n;++i)if(lo[i]==hi[i]){scale+=lo[i];changed=true;}
+   if(!changed||scale>1200)return false;
+   std::unordered_map<uint64_t,Z> bins;
+   for(auto [mask,c]:Q){
+     int q=scale;uint64_t key=0;
+     for(int m=mask;m;m&=m-1){
+       int v=bit(m);
+       if(lo[v]==hi[v])q-=lo[v];
+       else {q-=ofs[v];key+=uint64_t(1)<<(4*rep[v]);}
+     }
+     bins[key]+=Z(c)<<q;
+   }
+   std::vector<std::pair<int,Z>> terms;
+   int endscale=0;
+   for(auto& row:bins)if(row.second!=0){
+     int e=0;bool finite=true;uint64_t key=row.first;
+     const I& pt=row.second>0?lo:hi;
+     for(int v=0;key;++v,key>>=4)if(key&15){
+       if(pt[v]<0){finite=false;break;}
+       e+=int(key&15)*pt[v];
+     }
+     if(finite){endscale=std::max(endscale,e);terms.emplace_back(e,row.second);}
+   }
+   if(endscale>1600)return false;
+   Z upper=0;
+   for(auto& row:terms)upper+=row.second<<(endscale-row.first);
+   return upper<=0;
+ }
+ bool polarity_match(const std::vector<std::pair<int,int>>& Q,const I& lo,const I& hi){
+   I A,B;
+   for(auto [m,c]:Q){
+     if(c>0)A.insert(A.end(),c,m);
+     else B.insert(B.end(),-c,m);
+   }
+   if(A.size()>B.size()||B.size()>64)return false;
+   auto dominates=[&](int a,int b){
+     I u,v;
+     for(int x=a&~b;x;x&=x-1)u.push_back(bit(x));
+     for(int x=b&~a;x;x&=x-1)v.push_back(bit(x));
+     // Prefer to pair negative coordinates without a finite upper bound.
+     std::stable_sort(v.begin(),v.end(),[&](int x,int y){return (hi[x]<0)>(hi[y]<0);});
+     int bound=0;
+     for(int y:v){
+       int best=-INF,sel=-1;
+       for(int t=0;t<int(u.size());++t)if(u[t]>=0&&dist[y][u[t]]!=INF){
+         int gain=-dist[y][u[t]]-lo[u[t]];
+         if(gain>best){best=gain;sel=t;}
+       }
+       if(hi[y]>=0&&(sel<0||best<=-hi[y]))bound-=hi[y];
+       else if(sel>=0){bound-=dist[y][u[sel]];u[sel]=-1;}
+       else return false;
+     }
+     for(int x:u)if(x>=0)bound+=lo[x];
+     return bound>=0;
+   };
+   std::vector<I> E(A.size());
+   for(int i=0;i<int(A.size());++i){
+     for(int j=0;j<int(B.size());++j)if(dominates(A[i],B[j]))E[i].push_back(j);
+     if(E[i].empty())return false;
+   }
+   I match(B.size(),-1);
+   for(int i=0;i<int(A.size());++i){
+     I seen(B.size());
+     std::function<bool(int)> search=[&](int a){
+       for(int b:E[a])if(!seen[b]){
+         seen[b]=1;
+         if(match[b]<0||search(match[b])){match[b]=a;return true;}
+       }
+       return false;
+     };
+     if(!search(i))return false;
+   }
+   return true;
  }
  std::string solve(I lo,I hi){
   if(checkpoint && V>=budget){++V;++open_leaves;return "[[],\"pending\"]";}
@@ -154,6 +253,22 @@ struct E{
      Z upper=0;
      for(size_t x=0;x<powers.size();++x)upper+=Z(coeff[x])<<(scale-powers[x]);
      if(upper<=0)return finish("[\"chron\","+std::to_string(i)+"]");
+   }
+   if(core_mode)for(int i=0;i<n;++i)if(!core_chron[i].empty()){
+     I powers,coeff;int scale=0;
+     for(auto [m,c]:core_chron[i]){
+       const I& point=c>0?lo:hi;
+       int s=0;bool finite=true;
+       for(int x=m;x;x&=x-1){int z=point[bit(x)];if(z<0){finite=false;break;}s+=z;}
+       if(finite){scale=std::max(scale,s);powers.push_back(s);coeff.push_back(c);}
+     }
+     if(scale<=1200){
+       Z upper=0;
+       for(size_t x=0;x<powers.size();++x)upper+=Z(coeff[x])<<(scale-powers[x]);
+       if(upper<=0)return finish("[\"chron-core\","+std::to_string(i)+"]");
+     }
+     if(signed_core&&affine_chron(core_chron[i],lo,hi))return finish("[\"chron-affine\","+std::to_string(i)+"]");
+     if(polarity_match(core_chron[i],lo,hi))return finish("[\"chron-match\","+std::to_string(i)+"]");
    }
    auto [dL,vL]=evaluate(lo,n);
    auto [dH,vH]=evaluate(hi,n-1);
@@ -390,7 +505,9 @@ int main(int argc,char**argv){
  E z;z.budget=argc>1?std::stoi(argv[1]):100000;
  z.margin=argc>2?std::stoi(argv[2]):0;
  z.checkpoint=argc>3&&std::string(argv[3])=="checkpoint";
- z.long_mode=argc>3&&std::string(argv[3])=="rise-frontier-long";
+ z.signed_core=argc>3&&std::string(argv[3])=="rise-core-affine";
+ z.core_mode=z.signed_core||(argc>3&&std::string(argv[3])=="rise-core");
+ z.long_mode=z.core_mode||(argc>3&&std::string(argv[3])=="rise-frontier-long");
  z.matrix_mode=z.long_mode||(argc>3&&std::string(argv[3])=="rise-frontier");
  z.offset_mode=z.matrix_mode||(argc>3&&std::string(argv[3])=="rise-offset");
  z.affine_mode=z.offset_mode||(argc>3&&std::string(argv[3])=="rise-affine");

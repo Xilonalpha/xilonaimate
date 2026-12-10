@@ -305,6 +305,74 @@ def difference_paths(D,n):
     return tuple(out)
 
 
+@lru_cache(maxsize=256)
+def core_polynomials(G,i):
+    dom=[{0}]
+    for v,(a,b) in enumerate(G,1):dom.append({v}|(dom[a]&dom[b]))
+    r=max(dom[i]&dom[i+1])
+    if r==0:return None
+    memo={r:(0,)}
+    def at(v):
+        if v not in memo:
+            if v<r:raise ValueError('invalid common dominator')
+            a,b=G[v-1];memo[v]=at(a)+tuple(t|(1<<(v-1)) for t in at(b))
+        return memo[v]
+    return at(i+1),at(i)
+
+
+def match_monotone(new,old,D,lo,hi):
+    A=difference_paths(tuple(D),len(lo))
+    if A is None:return True
+    branches=signed_difference(tuple(new),tuple(old))
+    P=[m for m,c in branches if c>0 for _ in range(c)]
+    Q=[m for m,c in branches if c<0 for _ in range(-c)]
+    if len(P)>len(Q) or len(Q)>64:return False
+    def ge(a,b):
+        u={i for i in range(len(lo)) if (a&~b)>>i&1}
+        v=[i for i in range(len(lo)) if (b&~a)>>i&1]
+        lower=0
+        for y in sorted(v,key=lambda i:(hi[i] is not None,i)):
+            scores=[(-A[y][x]-lo[x],-x) for x in u if A[y][x] is not None]
+            best=max(scores) if scores else None
+            if hi[y] is not None and (best is None or best[0]<=-hi[y]):lower-=hi[y]
+            elif best is not None:
+                x=-best[1];lower-=A[y][x];u.remove(x)
+            else:return False
+        return lower+sum(lo[x] for x in u)>=0
+    E=[[j for j,b in enumerate(Q) if ge(a,b)] for a in P]
+    match={}
+    def augment(i,seen):
+        for j in E[i]:
+            if j in seen:continue
+            seen.add(j)
+            if j not in match or augment(match[j],seen):match[j]=i;return True
+        return False
+    return all(augment(i,set()) for i in range(len(P)))
+
+
+def affine_chron_sign(new,old,D,lo,hi):
+    P=exponent_components(tuple(D),len(lo))
+    scales=[x if x==hi[i] else None for i,x in enumerate(lo)]
+    common=sum(v for _,v in P)+sum(x for x in scales if x is not None)
+    if common>1200:raise ValueError('signed scale too large')
+    groups=Counter()
+    for m,c in signed_difference(tuple(new),tuple(old)):
+        e=common;key=[]
+        while m:
+            a=m&-m;m-=a;i=a.bit_length()-1
+            r,d=P[i]
+            if scales[i] is not None:e-=scales[i]
+            else:key.append(r);e-=d
+        groups[tuple(sorted(key))]+=c<<e
+    terms=[]
+    for k,c in groups.items():
+        if not c:continue
+        point=lo if c>0 else hi
+        values=[point[i] for i in k]
+        if None not in values:terms.append((-sum(values),c))
+    return sign(terms)
+
+
 def check(graph,j,start,proof,raw=None,strong_final=False,threshold=None,frontier=None,initial_box=None):
     n=len(graph); T=(1<<(n-2)) if threshold is None else threshold
     D=domain(graph,j,start) if raw is None else raw
@@ -416,6 +484,15 @@ def check(graph,j,start,proof,raw=None,strong_final=False,threshold=None,frontie
             x,h,req=phase[leaf[1]]
             v=compare(graph,x,lo if req else hi,h)
             good=v<0 if req else v>=0
+        elif tag in ('chron-core','chron-match','chron-affine'):
+            i=leaf[1]
+            good=False
+            if type(i) is int and 0<=i<n and graph[i][0]!=i:
+                pq=core_polynomials(tuple(graph),i)
+                if pq is not None:
+                    good=(chronological_upper_sign(*pq,lo,hi)<=0 if tag=='chron-core'
+                          else affine_chron_sign(*pq,D,lo,hi)<=0 if tag=='chron-affine'
+                          else match_monotone(*pq,D,lo,hi))
         elif tag=='chron':
             i=leaf[1]
             good=(type(i) is int and 0<=i<n and graph[i][0]!=i
