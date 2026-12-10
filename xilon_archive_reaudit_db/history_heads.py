@@ -12,7 +12,7 @@ from family_heads import domain
 from check_head import check
 
 
-def replay(db,source,archive):
+def root_scope(db,source):
     path=Path(__file__).with_name('history-mixed-receipt.json')
     mixed=readjson(path)
     need(mixed==json.loads(json.dumps(exact_mixed(db,source))),
@@ -32,6 +32,12 @@ def replay(db,source,archive):
          'wrong historical remainder')
     need(id_digest(set(scope)|set(mixed['certified_upper_bounds']))==mixed['incoming_ids_sha256'],
          'history head scope checksum mismatch')
+    return scope,mixed
+
+
+def replay(db,source,archive):
+    scope,mixed=root_scope(db,source)
+    path=Path(__file__).with_name('history-mixed-receipt.json')
     solved=set();stats=Counter()
     with lzma.open(archive,'rt') as f:
         for l in f:

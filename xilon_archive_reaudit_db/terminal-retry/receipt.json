@@ -1,0 +1,26 @@
+{
+  "archives": [
+    "ac7008c32ca7bc62a0f81843bf61cacd692fe31664ed4718cbadbdf727f81b03",
+    "44f9452dbdad369a94d484beacbf772f90e66b79947e5c123b5b1ef7f21a1c61",
+    "e4994cf80beff023e9642c91fcdfeafc210eb0a73d038d80623af3edbed6b603",
+    "83405655dbc362b3af648cafbd91732d0e7fc2cdb7a4c7370c508fbcf69fd3e9",
+    "e48dd59a450476822b3f7bc2b0f27b64f5457d1cd802301bdf918522421c7de4",
+    "b71a7cc2a4dab6f153ca0d6de9e41abf5cf1734a42a29b44c6ca771528942f26",
+    "13f2178427bcd719108dd888228a9881cf100bb071e1957dcad0599f6c5a701f",
+    "323c01bb5ac898a861cddd388bd6de5e4e19f1a6abbeff5000a508628e3df145"
+  ],
+  "new_ids_sha256": "aaf88422907c06cdbac5f2d9c39c90a76575b33efb3259ce9f600c571c8bfab5",
+  "new_independent_recertifications": 304,
+  "node_types": {
+    "carry": 15155,
+    "phase": 476447,
+    "prefix": 961791,
+    "split": 1453089
+  },
+  "post_retry_ids_sha256": "8bb9662b80b041eb55ddf709eb36323182b7d28e7aa0cda438367d597925d4d8",
+  "previous_receipt_sha256": "ecadc83daae183c2e9f11ba99df387d212b98caa2e387572db7f4c4dffb025ac",
+  "previously_unverified": 583,
+  "remaining_historical_removals_to_recertify": 279,
+  "replayed_nodes": 2906482,
+  "schema": "xilon.historical-removal.terminal-retry.v1"
+}
