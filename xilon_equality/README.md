@@ -61,3 +61,8 @@ population-bound theorem. Run its independent arithmetic checks with
 separations at the first nonliteral rise near equality, using
 reflection of the raw binary columns and an exact carry budget.
 Run `python3 xilon_equality/same_phase.py --test | cmp - xilon_equality/same_phase_regression.json`.
+
+[Half-shift rigidity](HALF_SHIFT.md) replaces the finite top band
+by all separations above half the weight bound, and gives the exact
+equality family at the boundary. Run
+`python3 xilon_equality/half_shift.py --test | cmp - xilon_equality/half_shift_regression.json`.
