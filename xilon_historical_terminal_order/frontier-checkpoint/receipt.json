@@ -1,0 +1,12 @@
+{
+  "archive_sha256": "49c52a40d7c7fbb1d1361a57affe241d67ea5f2ee6e050672473840f63856356",
+  "frontier_leaves": 139,
+  "note": "Verified inherited-box patches preserved; no graph credit from this archive.",
+  "records": 22,
+  "replayed_patch_nodes": 611148,
+  "schema": "xilon.13.terminal-order.continuation-checkpoint.v1",
+  "tile_statuses": {
+    "closed": 11,
+    "partial": 11
+  }
+}

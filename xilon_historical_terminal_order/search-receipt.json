@@ -1,0 +1,10 @@
+{
+  "candidates_unique": 13,
+  "searched": 13,
+  "statuses": {
+    "closed": 14,
+    "node_budget": 7,
+    "partial": 7
+  },
+  "tested_profiles": 28
+}

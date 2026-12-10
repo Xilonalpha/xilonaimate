@@ -1,0 +1,33 @@
+{
+  "archives": [
+    "35d2eae19ae7f7a8a2b8cfa3362b8e605affab97307e8741980ef585957a09c0",
+    "26e4b3bca70b6d3f92c5139c1a5a452ca7e7a4f96ebd6040965bc2f7ec0bb704",
+    "be90fa1fdb6103c181e1e12973794761e231240f4fd1ef4c3ae610bf67f6e89b",
+    "e79b205e345237dfa6d5d7d667f1cf38e8c0ed05c3e6f4634eb67a3f29a6e350",
+    "3e9261f49e0751fee13fe5b569f630848adf63f8fceb796ccbf2f9830371605e",
+    "5d6f1e87eae89498b0bf913b6137c7d8d461c0213a30fa1a918fab4ed45af227",
+    "768df7bd7b5f5366273ee41c05aac3fb9cbd39ccb1583e0a8c0d7b65bb5d5a16",
+    "3531712f70cf2d3039409fad6177660b7dcd8ae0ddf619e75c59e7130d00ebd6"
+  ],
+  "certified": 13,
+  "eligible": 12,
+  "initial": 13,
+  "new_ids_sha256": "1aecb89ee7e78a45f5d8b0f2aae27e02f3d570872674a6dfb20007a763218ac1",
+  "node_types": {
+    "carry": 2,
+    "chron": 18203,
+    "phase": 7799,
+    "rise-extra": 1,
+    "rise-prefix": 340584,
+    "split": 366576
+  },
+  "nodes": 733165,
+  "profiles": {
+    "diamond": 2,
+    "modules": 6,
+    "pure": 5
+  },
+  "remaining": 0,
+  "remaining_ids_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+  "schema": "xilon.13.terminal-order.v1"
+}
