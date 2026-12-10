@@ -1,0 +1,17 @@
+{
+  "cells": 249,
+  "statuses": {
+    "0": {
+      "closed": 80,
+      "node_budget": 3
+    },
+    "1": {
+      "closed": 57,
+      "node_budget": 26
+    },
+    "2": {
+      "closed": 57,
+      "node_budget": 26
+    }
+  }
+}

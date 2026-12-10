@@ -1,0 +1,35 @@
+{
+  "archives": [
+    "63301868d4d268e28c612e546981a55673be44d96e084a7302d65aae44939aa6",
+    "108a8a52cdf4cbff1472e3b5075926d313a0c189b65e2e05048cd8a5f3a10dd4",
+    "dc2e193625454a849d261540d73ef625fc729ebacd0faeb6387163e91ab5fa54",
+    "13e6ea1bbeb55734673c38830234b5619ae6c3c6249eb8b81d64e2e7c7d837ca",
+    "f1cd924ef2573e2c71f231963bc65465529456b109fb71fdffc74b970e566995",
+    "f66fea465e8e64462ef96671562c63d7608906cec15edb40b8042973f8a3dfb1",
+    "abef3f793f566281a0fbe9e826bd527a13adc2e6061fc1f57b9536a94f1cfd1b",
+    "5481584d4694192640d020ca132dc234c5c09b2e312ff488634f388404068ac8"
+  ],
+  "cell_histogram": {
+    "0": 80,
+    "1": 57,
+    "2": 57
+  },
+  "cells_certified": 194,
+  "cells_total": 249,
+  "certified": 53,
+  "initial": 83,
+  "new_ids_sha256": "4e817174c40122205a4b6a6647b5a189729ef1e2b4de34c72159e19a01674fa9",
+  "node_types": {
+    "carry": 1277,
+    "chron": 7757,
+    "phase": 345924,
+    "rel-prefix": 136924,
+    "rise-extra": 355,
+    "rise-prefix": 247584,
+    "split": 739627
+  },
+  "nodes": 1479448,
+  "remaining": 30,
+  "remaining_ids_sha256": "c95f3b39497ed890b6c9ef0d84e42939e074a2a2fa4bbaa480bf12464fa80d1d",
+  "schema": "xilon.83.affine.v1"
+}

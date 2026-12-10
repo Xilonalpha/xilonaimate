@@ -191,7 +191,45 @@ def chronological_upper_sign(new,old,lo,hi):
     return sign(T)
 
 
-def coupled_prefix(graph,j,start,lo,hi,P,strong_final=False,rise=False):
+def inferred_affine(D):
+    if len(D)<2:raise ValueError('missing affine premise')
+    (c,d),(v,e)=D[-2:]
+    if d not in (0,1) or e!=-d or len(c)!=len(v) or any(a!=-b for a,b in zip(c,v)):
+        raise ValueError('missing affine equality')
+    nz=[(i,x) for i,x in enumerate(c) if x]
+    if len(nz)!=2 or nz[0][1]!=-1 or nz[1][1]!=1:
+        raise ValueError('invalid affine equality')
+    return nz[0][0],nz[1][0],d
+
+
+def relative_atoms(support,lo,hi,R):
+    """Expand coefficients after a single substitution in independent exponent notation."""
+    a,b,d=R
+    if lo[a]==hi[a] or lo[b]==hi[b]:
+        return atom_census(support,lo,hi)
+    acc={}
+    fixed={i:g for i,g in enumerate(lo) if g==hi[i]}
+    constant_scale=sum(fixed.values())+d
+    for m in support:
+        free=[];offset=0
+        mask=m
+        while mask:
+            z=mask&-mask;mask-=z;i=z.bit_length()-1
+            if i in fixed:offset+=fixed[i]
+            elif i==b:free.append(a);offset+=d
+            else:free.append(i)
+        k=tuple(sorted(free))
+        acc[k]=acc.get(k,0)+(1<<(constant_scale-offset))
+    result=Counter()
+    for k,v in acc.items():
+        shift=constant_scale+sum(lo[i] for i in k)
+        while v:
+            bit=v&-v;v-=bit
+            result[bit.bit_length()-1-shift]+=1
+    return result
+
+
+def coupled_prefix(graph,j,start,lo,hi,P,strong_final=False,rise=False,relation=None):
     n=len(graph);w=[1]
     extra=rise_penalties(graph,j,lo,hi) if rise else (0,)*n
     for i,(p,q) in enumerate(graph):
@@ -203,9 +241,10 @@ def coupled_prefix(graph,j,start,lo,hi,P,strong_final=False,rise=False):
                       for t,h in ((j,1),(n,2)) if graph[t-1][0]==k)
         if k in (n,j,n-1) or k<=start or demands:
             if k<j and not demands:
-                S=P[k];v=packed_coefficients(tuple(S),fixed_input(tuple(S),lo,hi))[2]
+                S=P[k];v=(sum(relative_atoms(S,lo,hi,relation).values()) if relation
+                          else packed_coefficients(tuple(S),fixed_input(tuple(S),lo,hi))[2])
             else:
-                bins=atom_census(P[k],lo,hi)
+                bins=relative_atoms(P[k],lo,hi,relation) if relation else atom_census(P[k],lo,hi)
                 v=head_ones(bins,0,2 if k==n else int(k>=j),demands)
                 if k==n and strong_final and graph[-1]==(n-1,n-1):
                     v=min(v,final_window(P[k],lo,hi))
@@ -271,9 +310,9 @@ def check(graph,j,start,proof,raw=None,strong_final=False,threshold=None,frontie
                         v-=1
                 s=compare(graph,node,pt,h)
                 if (s>=0 if req else s<0):raise ValueError('invalid ordered phase cutoff')
-            elif typ in (2,3,5):
+            elif typ in (2,3,5,7):
                 p0,q=graph[-1]
-                w=carry(graph,j,lo,hi) if typ==2 else coupled_prefix(graph,j,start,lo,hi,P,strong_final,rise=(typ==5))
+                w=carry(graph,j,lo,hi) if typ==2 else coupled_prefix(graph,j,start,lo,hi,P,strong_final,rise=(typ in (5,7)),relation=inferred_affine(D) if typ==7 else None)
                 B=w[p0]+w[q]-T-2-int(q<j)
                 if not high or i!=n-1 or z<B:raise ValueError('last-gap cutoff too strong')
             else:raise ValueError('unknown cutoff')
@@ -301,8 +340,8 @@ def check(graph,j,start,proof,raw=None,strong_final=False,threshold=None,frontie
             w=carry(graph,j,lo,hi);good=min(w)<=0 or w[-1]<=T
         elif tag=='rise-extra':
             w=extra_rise_carry(graph,j,lo,hi);good=min(w)<=0 or w[-1]<=T
-        elif tag in ('prefix','rise-prefix'):
-            w=coupled_prefix(graph,j,start,lo,hi,P,strong_final,rise=(tag=='rise-prefix'));good=min(w)<=0 or w[-1]<=T
+        elif tag in ('prefix','rise-prefix','rel-prefix'):
+            w=coupled_prefix(graph,j,start,lo,hi,P,strong_final,rise=(tag!='prefix'),relation=inferred_affine(D) if tag=='rel-prefix' else None);good=min(w)<=0 or w[-1]<=T
         elif tag in ('packed','mass'):
             M=atom_census(P[-1],lo,hi); W=sum(M.values())
             if tag=='packed':good=W<=T

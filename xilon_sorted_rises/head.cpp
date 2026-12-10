@@ -19,7 +19,8 @@ int ratio(const Z& a,const Z& b){
 }
 struct E{
  int n,j,end,ms,rs,h,q,budget,V=0,threshold,margin=0,open_leaves=0;
- bool checkpoint=false, chronology=false, rise_extra=false, rise_coupled=false, ordered_phase=false;
+ bool checkpoint=false, chronology=false, rise_extra=false, rise_coupled=false, ordered_phase=false, affine_mode=false;
+ int rel_a=-1,rel_b=-1,rel_d=0;
  I a,b; std::vector<I> pol,rows;
  I rhs,serial; std::vector<std::tuple<int,int,bool>> phases;
  std::vector<std::vector<std::pair<int,int>>> chronological;
@@ -34,6 +35,16 @@ struct E{
   int k;std::cin>>k;
   rows.assign(k,I(n));rhs.resize(k);
   for(int t=0;t<k;t++){for(auto& x:rows[t])std::cin>>x;std::cin>>rhs[t];}
+  rel_a=rel_b=-1;rel_d=0;
+  if(affine_mode&&k>=2&&rhs[k-2]>=0&&rhs[k-2]<=1&&rhs[k-1]==-rhs[k-2]){
+   int aa=-1,bb=-1;bool good=true;
+   for(int t=0;t<n;++t){
+    int v=rows[k-2][t];
+    if(rows[k-1][t]!=-v){good=false;break;}
+    if(v==-1&&aa<0)aa=t;else if(v==1&&bb<0)bb=t;else if(v)good=false;
+   }
+   if(good&&aa>=0&&bb>aa){rel_a=aa;rel_b=bb;rel_d=rhs[k-2];}
+  }
   serial.assign(n,0);
   if(ordered_phase)for(int i=0;i+1<n;++i)for(int r=0;r<k;++r){
    if(rhs[r]!=0)continue;
@@ -189,18 +200,26 @@ struct E{
     int i=bit(m),u=m&(m-1);small[m]=small[u]+(fixed>>i&1?lo[i]:0);sums[m]=sums[u]+lo[i];
    }
    I ids;
+   bool pack_rel=rel_a>=0&&!(fixed>>rel_a&1)&&!(fixed>>rel_b&1);
+   const int A=pack_rel?1<<rel_a:0,B=pack_rel?1<<rel_b:0,D=pack_rel?rel_d:0;
+   const std::string prefix=rel_a>=0?"\"rel-prefix\"":rise_coupled?"\"rise-prefix\"":"\"prefix\"";
    auto capped=[&](int k,bool deep){
     std::fill(coefficients.begin(),coefficients.end(),Z(0));ids.clear();
     for(int m:pol[k]){
       int x=m&~fixed;
+      int constant=fc-small[m]+D;
+      if(pack_rel&&(x&B)){
+       constant-=D;
+       if(!(x&A))x=(x^B)|A;
+      }
       if(!coefficients[x])ids.push_back(x);
-      coefficients[x]+=Z(1)<<(fc-small[m]);
+      coefficients[x]+=Z(1)<<constant;
     }
     int cap=0;for(int x:ids)cap+=weight(coefficients[x]);
     if(!deep)return cap;
     I mass(all+16);
     for(int x:ids){
-     const Z& v=coefficients[x];int e=all-fc-sums[x];
+     const Z& v=coefficients[x];int e=all-fc-D-sums[x]+((x&B)?lo[rel_b]-lo[rel_a]:0);
      for(auto u=mpz_scan1(v.get_mpz_t(),0);u!=~0UL;u=mpz_scan1(v.get_mpz_t(),u+1))
        ++mass.at(e+int(u));
     }
@@ -243,10 +262,10 @@ struct E{
     if(i+1==n || i+1==j || i+1==n-1 || i+1<=end || i+1==a[j-1])
       v=std::min(v,capped(i+1,i+1>=j||i+1==a[j-1]));
     w[i+1]=v;
-    if(v<=0)return finish(rise_coupled?"\"rise-prefix\"":"\"prefix\"");
+    if(v<=0)return finish(prefix);
    }
-   if(w[n]<=threshold)return finish(rise_coupled?"\"rise-prefix\"":"\"prefix\"");
-   if(set(n-1,w[a[n-1]]+w[b[n-1]]-threshold-2-int(b[n-1]<j),true,rise_coupled?5:3,0))continue;
+   if(w[n]<=threshold)return finish(prefix);
+   if(set(n-1,w[a[n-1]]+w[b[n-1]]-threshold-2-int(b[n-1]<j),true,rel_a>=0?7:rise_coupled?5:3,0))continue;
    int best=-1; std::tuple<int,int,int,int> score;
    for(int i=0;i<n;++i)if(hi[i]!=lo[i]){
     int skips=0,bits_i=1<<i;
@@ -274,7 +293,8 @@ int main(int argc,char**argv){
  E z;z.budget=argc>1?std::stoi(argv[1]):100000;
  z.margin=argc>2?std::stoi(argv[2]):0;
  z.checkpoint=argc>3&&std::string(argv[3])=="checkpoint";
- z.ordered_phase=argc>3&&std::string(argv[3])=="rise-sym";
+ z.affine_mode=argc>3&&std::string(argv[3])=="rise-affine";
+ z.ordered_phase=z.affine_mode||(argc>3&&std::string(argv[3])=="rise-sym");
  z.rise_coupled=z.ordered_phase||(argc>3&&(std::string(argv[3])=="rise-coupled"||std::string(argv[3])=="rise-checkpoint"));
  z.checkpoint=z.checkpoint||(argc>3&&std::string(argv[3])=="rise-checkpoint");
  z.rise_extra=z.rise_coupled||(argc>3&&std::string(argv[3])=="rise-extra");
