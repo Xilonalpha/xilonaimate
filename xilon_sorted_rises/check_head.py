@@ -39,7 +39,7 @@ def compare(graph,k,coords,level):
     return (v[-1]>target)-(v[-1]<target)
 
 
-@lru_cache(maxsize=16384)
+@lru_cache(maxsize=2048)
 def packed_coefficients(support,pattern):
     fixed=sum(1<<i for i,g in enumerate(pattern) if g>=0)
     scale=sum(g for g in pattern if g>=0)
@@ -128,9 +128,11 @@ def extra_rise_carry(graph,j,lo,hi):
     return w
 
 
+HEAD_PREFIX_LIMIT=16
+
 def head_ones(atoms,lo,level=1,demands=()):
     if not atoms:return 0
-    q=max([0,min(16,lo)-2,-min(atoms)]+[min(16,t)-h for h,t in demands])
+    q=max([0,min(16,lo)-2,-min(atoms)]+[min(HEAD_PREFIX_LIMIT,t)-h for h,t in demands])
     rows=sorted(atoms.items(),reverse=True)
     total=0; seen=0; cum=[]; data=[]
     for e,n in rows:
@@ -141,7 +143,7 @@ def head_ones(atoms,lo,level=1,demands=()):
     cap=seen
     targets=[(1,1<<(q+level))]
     for h,t in demands:
-        targets.extend((c,(1<<(h+q))-(1<<(q+h-c))) for c in range(2,min(16,t)+1))
+        targets.extend((c,(1<<(h+q))-(1<<(q+h-c))) for c in range(2,min(HEAD_PREFIX_LIMIT,t)+1))
     for slots,target in targets:
         i=bisect_left(cum,target)
         if i==len(cum):return 0
@@ -229,7 +231,42 @@ def relative_atoms(support,lo,hi,R):
     return result
 
 
-def coupled_prefix(graph,j,start,lo,hi,P,strong_final=False,rise=False,relation=None):
+@lru_cache(maxsize=256)
+def exponent_components(D,n):
+    A=difference_paths(D,n)
+    if A is None:raise ValueError('inconsistent component relation')
+    out=[]
+    for i in range(n):
+        X=[(-A[i][j],j) for j in range(n)
+           if A[i][j] is not None and A[j][i] is not None and A[i][j]+A[j][i]==0]
+        d,r=min(X)
+        out.append((r,-d))
+    return tuple(out)
+
+
+def component_atoms(support,lo,hi,P):
+    """Preserve repeated variables as a tuple of indices before binary packing."""
+    fixed={i for i in range(len(P)) if lo[i]==hi[i]}
+    scale=sum(lo[i] for i in fixed)+sum(q for r,q in P)
+    coeff={}
+    for m in support:
+        variables=[];q=scale
+        while m:
+            a=m&-m;m-=a;i=a.bit_length()-1
+            r,d=P[i]
+            if i in fixed:q-=lo[i]
+            else:q-=d;variables.append(r)
+        k=tuple(sorted(variables));coeff[k]=coeff.get(k,0)+(1<<q)
+    out=Counter()
+    for k,c in coeff.items():
+        level=-scale-sum(lo[i] for i in k)
+        while c:
+            bit=c&-c;c-=bit
+            out[level+bit.bit_length()-1]+=1
+    return out
+
+
+def coupled_prefix(graph,j,start,lo,hi,P,strong_final=False,rise=False,relation=None,components=None):
     n=len(graph);w=[1]
     extra=rise_penalties(graph,j,lo,hi) if rise else (0,)*n
     for i,(p,q) in enumerate(graph):
@@ -240,7 +277,10 @@ def coupled_prefix(graph,j,start,lo,hi,P,strong_final=False,rise=False,relation=
         demands=tuple((h,lo[t-1]+h-int(graph[t-1][1]>=j)-1)
                       for t,h in ((j,1),(n,2)) if graph[t-1][0]==k)
         if k in (n,j,n-1) or k<=start or demands:
-            if k<j and not demands:
+            if components:
+                bins=component_atoms(P[k],lo,hi,components)
+                v=sum(bins.values()) if k<j and not demands else head_ones(bins,0,2 if k==n else int(k>=j),demands)
+            elif k<j and not demands:
                 S=P[k];v=(sum(relative_atoms(S,lo,hi,relation).values()) if relation
                           else packed_coefficients(tuple(S),fixed_input(tuple(S),lo,hi))[2])
             else:
@@ -280,6 +320,7 @@ def check(graph,j,start,proof,raw=None,strong_final=False,threshold=None,frontie
     n=len(graph); T=(1<<(n-2)) if threshold is None else threshold
     D=domain(graph,j,start) if raw is None else raw
     P=polys(graph)
+    key=tuple(D); components=None; distance=None
     phase=((j-1,1,False),(j,1,True),(n-1,2,False),(n,2,True))
     result=Counter();stack=[([0]*n,[None]*n,proof,())]
     while stack:
@@ -316,7 +357,8 @@ def check(graph,j,start,proof,raw=None,strong_final=False,threshold=None,frontie
             elif typ==8:
                 node,h,req=phase[k]
                 if bool(high)!=req:raise ValueError('bad offset phase polarity')
-                A=difference_paths(tuple(D),n)
+                if distance is None:distance=difference_paths(key,n)
+                A=distance
                 if A is not None:
                     pt=(lo if req else hi)[:]
                     bad=False
@@ -353,9 +395,10 @@ def check(graph,j,start,proof,raw=None,strong_final=False,threshold=None,frontie
                         v-=1
                 s=compare(graph,node,pt,h)
                 if (s>=0 if req else s<0):raise ValueError('invalid ordered phase cutoff')
-            elif typ in (2,3,5,7):
+            elif typ in (2,3,5,7,9):
+                if typ==9 and components is None:components=exponent_components(key,n)
                 p0,q=graph[-1]
-                w=carry(graph,j,lo,hi) if typ==2 else coupled_prefix(graph,j,start,lo,hi,P,strong_final,rise=(typ in (5,7)),relation=inferred_affine(D) if typ==7 else None)
+                w=carry(graph,j,lo,hi) if typ==2 else coupled_prefix(graph,j,start,lo,hi,P,strong_final,rise=(typ in (5,7,9)),relation=inferred_affine(D) if typ==7 else None,components=components if typ==9 else None)
                 B=w[p0]+w[q]-T-2-int(q<j)
                 if not high or i!=n-1 or z<B:raise ValueError('last-gap cutoff too strong')
             else:raise ValueError('unknown cutoff')
@@ -385,8 +428,9 @@ def check(graph,j,start,proof,raw=None,strong_final=False,threshold=None,frontie
             w=carry(graph,j,lo,hi);good=min(w)<=0 or w[-1]<=T
         elif tag=='rise-extra':
             w=extra_rise_carry(graph,j,lo,hi);good=min(w)<=0 or w[-1]<=T
-        elif tag in ('prefix','rise-prefix','rel-prefix'):
-            w=coupled_prefix(graph,j,start,lo,hi,P,strong_final,rise=(tag!='prefix'),relation=inferred_affine(D) if tag=='rel-prefix' else None);good=min(w)<=0 or w[-1]<=T
+        elif tag in ('prefix','rise-prefix','rel-prefix','matrix-prefix'):
+            if tag=='matrix-prefix' and components is None:components=exponent_components(key,n)
+            w=coupled_prefix(graph,j,start,lo,hi,P,strong_final,rise=(tag!='prefix'),relation=inferred_affine(D) if tag=='rel-prefix' else None,components=components if tag=='matrix-prefix' else None);good=min(w)<=0 or w[-1]<=T
         elif tag in ('packed','mass'):
             M=atom_census(P[-1],lo,hi); W=sum(M.values())
             if tag=='packed':good=W<=T

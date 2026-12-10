@@ -1,4 +1,6 @@
 #include <gmpxx.h>
+#include <cstdint>
+#include <unordered_map>
 #include <vector>
 #include <algorithm>
 #include <iostream>
@@ -19,7 +21,8 @@ int ratio(const Z& a,const Z& b){
 }
 struct E{
  int n,j,end,ms,rs,h,q,budget,V=0,threshold,margin=0,open_leaves=0;
- bool checkpoint=false, chronology=false, rise_extra=false, rise_coupled=false, ordered_phase=false, affine_mode=false, offset_mode=false, cycle=false;
+ bool checkpoint=false, chronology=false, rise_extra=false, rise_coupled=false, ordered_phase=false, affine_mode=false, offset_mode=false, cycle=false, matrix_mode=false, use_components=false, long_mode=false;
+ I rep,ofs;
  static constexpr int INF=1000000;
  std::vector<I> dist;
  int rel_a=-1,rel_b=-1,rel_d=0;
@@ -63,6 +66,17 @@ struct E{
     for(int j=0;j<n;++j)if(dist[k][j]!=INF)
      dist[i][j]=std::min(dist[i][j],dist[i][k]+dist[k][j]);
    for(int i=0;i<n;++i)if(dist[i][i]<0)cycle=true;
+  }
+  use_components=false;rep.resize(n);ofs.assign(n,0);
+  if(matrix_mode&&!cycle){
+   int merged=0;
+   for(int i=0;i<n;++i){
+    int r=i;
+    for(int q=0;q<n;++q)if(dist[i][q]!=INF&&dist[q][i]!=INF&&dist[i][q]+dist[q][i]==0
+       &&std::pair<int,int>(-dist[i][q],q)<std::pair<int,int>(-dist[i][r],r))r=q;
+    rep[i]=r;ofs[i]=dist[i][r];merged+=i!=r;
+   }
+   use_components=merged>=2||(merged>=1&&rel_a<0);
   }
   serial.assign(n,0);
   if(ordered_phase)for(int i=0;i+1<n;++i)for(int r=0;r<k;++r){
@@ -253,7 +267,39 @@ struct E{
    I ids;
    bool pack_rel=rel_a>=0&&!(fixed>>rel_a&1)&&!(fixed>>rel_b&1);
    const int A=pack_rel?1<<rel_a:0,B=pack_rel?1<<rel_b:0,D=pack_rel?rel_d:0;
-   const std::string prefix=rel_a>=0?"\"rel-prefix\"":rise_coupled?"\"rise-prefix\"":"\"prefix\"";
+   const std::string prefix=use_components?"\"matrix-prefix\"":rel_a>=0?"\"rel-prefix\"":rise_coupled?"\"rise-prefix\"":"\"prefix\"";
+   auto cap_mass=[&](int k,int cap,const I& mass,int pivot){
+    auto required=[&](Z target){
+      Z accum=0; int seen=0;
+      for(int i=int(mass.size())-1;i>=0;--i)if(mass[i]){
+        int m=mass[i];Z extra=Z(m)<<i;
+        if(accum+extra>=target){
+          Z missing=target-accum;
+          Z q=(missing+(Z(1)<<i)-1)>>i;
+          return seen+int(q.get_ui());
+        }
+        accum+=extra;seen+=m;
+      }
+      return cap+1;
+    };
+    int level=(k==n?2:int(k>=j));
+    int q=required(Z(1)<<(pivot+level));
+    int upper=(q>cap)?0:cap-q+1;
+    // At a rise, the shifted minor cannot supply more than its
+    // binade upper endpoint. The actual major must already contain
+    // a head of ones immediately below the next power of two.
+    for(int t:{j,n})if(a[t-1]==k){
+      int next=(t==j?1:2), minor=int(b[t-1]>=j);
+      int L=lo[t-1]+next-minor-1;
+      const Z head=Z(1)<<(pivot+next);
+      for(int c=2;c<=std::min(long_mode?80:16,L);++c){
+        q=required(head-(Z(1)<<(pivot+next-c)));
+        if(q>cap)return 0;
+        upper=std::min(upper,cap-q+c);
+      }
+    }
+    return upper;
+   };
    auto capped=[&](int k,bool deep){
     std::fill(coefficients.begin(),coefficients.end(),Z(0));ids.clear();
     for(int m:pol[k]){
@@ -274,36 +320,33 @@ struct E{
      for(auto u=mpz_scan1(v.get_mpz_t(),0);u!=~0UL;u=mpz_scan1(v.get_mpz_t(),u+1))
        ++mass.at(e+int(u));
     }
-    auto required=[&](Z target){
-      Z accum=0; int seen=0;
-      for(int i=int(mass.size())-1;i>=0;--i)if(mass[i]){
-        int m=mass[i];Z extra=Z(m)<<i;
-        if(accum+extra>=target){
-          Z missing=target-accum;
-          Z q=(missing+(Z(1)<<i)-1)>>i;
-          return seen+int(q.get_ui());
-        }
-        accum+=extra;seen+=m;
+    return cap_mass(k,cap,mass,all);
+   };
+   auto component_cap=[&](int k,bool deep){
+    int shift=std::accumulate(ofs.begin(),ofs.end(),fc);
+    int pivot=all+shift-fc;
+    if(pivot>2000)throw std::runtime_error("bit_resource");
+    std::unordered_map<uint64_t,Z> bins;
+    for(int m:pol[k]){
+      uint64_t key=0;int q=shift;
+      for(int b=m;b;b&=b-1){
+       int i=bit(b);
+       if(fixed>>i&1)q-=lo[i];
+       else {q-=ofs[i];key+=uint64_t(1)<<(4*rep[i]);}
       }
-      return cap+1;
-    };
-    int level=(k==n?2:int(k>=j));
-    int q=required(Z(1)<<(all+level));
-    int upper=(q>cap)?0:cap-q+1;
-    // At a rise, the shifted minor cannot supply more than its
-    // binade upper endpoint. The actual major must already contain
-    // a head of ones immediately below the next power of two.
-    for(int t:{j,n})if(a[t-1]==k){
-      int next=(t==j?1:2), minor=int(b[t-1]>=j);
-      int L=lo[t-1]+next-minor-1;
-      const Z head=Z(1)<<(all+next);
-      for(int c=2;c<=std::min(16,L);++c){
-        q=required(head-(Z(1)<<(all+next-c)));
-        if(q>cap)return 0;
-        upper=std::min(upper,cap-q+c);
-      }
+      bins[key]+=Z(1)<<q;
     }
-    return upper;
+    int cap=0;for(auto& x:bins)cap+=weight(x.second);
+    if(!deep)return cap;
+    I mass(pivot+16);
+    for(auto& x:bins){
+     int e=pivot-shift;uint64_t key=x.first;
+     for(int i=0;key;++i,key>>=4)e-=int(key&15)*lo[i];
+     const Z& v=x.second;
+     for(auto u=mpz_scan1(v.get_mpz_t(),0);u!=~0UL;u=mpz_scan1(v.get_mpz_t(),u+1))
+       ++mass.at(e+int(u));
+    }
+    return cap_mass(k,cap,mass,pivot);
    };
    for(int i=0;i<n;++i){
     int g=int(i>=j)-int(a[i]>=j),t=lo[i]+int(i>=j)-int(b[i]>=j);
@@ -311,12 +354,13 @@ struct E{
     if(i+1==j||i+1==n)v-=1+std::max(g,t)+(rise_coupled?extra[i]:0);
     else if(hi[i]==lo[i]&&t==g)--v;
     if(i+1==n || i+1==j || i+1==n-1 || i+1<=end || i+1==a[j-1])
-      v=std::min(v,capped(i+1,i+1>=j||i+1==a[j-1]));
+      v=std::min(v,use_components?component_cap(i+1,i+1>=j||i+1==a[j-1]):capped(i+1,i+1>=j||i+1==a[j-1]));
     w[i+1]=v;
     if(v<=0)return finish(prefix);
    }
    if(w[n]<=threshold)return finish(prefix);
-   if(set(n-1,w[a[n-1]]+w[b[n-1]]-threshold-2-int(b[n-1]<j),true,rel_a>=0?7:rise_coupled?5:3,0))continue;
+   if(set(n-1,w[a[n-1]]+w[b[n-1]]-threshold-2-int(b[n-1]<j),true,use_components?9:rel_a>=0?7:rise_coupled?5:3,0))continue;
+   if(use_components)capped(n,false);
    int best=-1; std::tuple<int,int,int,int> score;
    for(int i=0;i<n;++i)if(hi[i]!=lo[i]){
     int skips=0,bits_i=1<<i;
@@ -329,6 +373,8 @@ struct E{
    }
    if(best<0)throw std::runtime_error("unknown_point");
    int delim=lo[best];
+   if(matrix_mode&&hi[best]>=0&&hi[best]-lo[best]>=6&&std::get<0>(score)==0)
+     delim=lo[best]+(hi[best]-lo[best])/2;
    I hl=hi,lr=lo;hl[best]=delim;lr[best]=delim+1;
    std::string left=solve(lo,hl),right=solve(lr,hi);
    return finish("[\"split\","+std::to_string(best)+","+std::to_string(delim)+","+left+","+right+"]");
@@ -344,11 +390,13 @@ int main(int argc,char**argv){
  E z;z.budget=argc>1?std::stoi(argv[1]):100000;
  z.margin=argc>2?std::stoi(argv[2]):0;
  z.checkpoint=argc>3&&std::string(argv[3])=="checkpoint";
- z.offset_mode=argc>3&&std::string(argv[3])=="rise-offset";
+ z.long_mode=argc>3&&std::string(argv[3])=="rise-frontier-long";
+ z.matrix_mode=z.long_mode||(argc>3&&std::string(argv[3])=="rise-frontier");
+ z.offset_mode=z.matrix_mode||(argc>3&&std::string(argv[3])=="rise-offset");
  z.affine_mode=z.offset_mode||(argc>3&&std::string(argv[3])=="rise-affine");
  z.ordered_phase=z.affine_mode||(argc>3&&std::string(argv[3])=="rise-sym");
  z.rise_coupled=z.ordered_phase||(argc>3&&(std::string(argv[3])=="rise-coupled"||std::string(argv[3])=="rise-checkpoint"));
- z.checkpoint=z.checkpoint||(argc>3&&std::string(argv[3])=="rise-checkpoint");
+ z.checkpoint=z.matrix_mode||z.checkpoint||(argc>3&&std::string(argv[3])=="rise-checkpoint");
  z.rise_extra=z.rise_coupled||(argc>3&&std::string(argv[3])=="rise-extra");
  z.chronology=z.rise_extra||(argc>3&&std::string(argv[3])=="chronology");
  while(z.read()){
