@@ -38,10 +38,11 @@ def domain(g):
 
 
 def produce(a,M):
-    jobs=sorted((-f,len(g),j,g) for (g,j),f in M.items() if len(g)<11)
+    jobs=sorted((-f,len(g),j,g) for (g,j),f in M.items()
+                if a.min_length<=len(g)<=a.max_length)
     with subprocess.Popen([str(a.binary),str(a.nodes)],text=True,
                           stdin=subprocess.PIPE,stdout=subprocess.PIPE) as proc:
-        for f,n,j,g in jobs[:a.limit]:
+        for f,n,j,g in jobs[:a.limit][a.shard::a.shards]:
             proc.stdin.write(head_line(g,j,n,domain(g)));proc.stdin.flush()
             q=json.loads(proc.stdout.readline())
             if q['status']!='closed':continue
@@ -83,8 +84,14 @@ if __name__=='__main__':
     p.add_argument('--binary',type=Path)
     p.add_argument('--nodes',type=int,default=4000)
     p.add_argument('--limit',type=int,default=600)
+    p.add_argument('--min-length',type=int,default=3)
+    p.add_argument('--max-length',type=int,default=10)
+    p.add_argument('--shards',type=int,default=1)
+    p.add_argument('--shard',type=int,default=0)
     p.add_argument('--archive',type=Path)
     a=p.parse_args()
+    if not 3<=a.min_length<=a.max_length<11 or not 0<=a.shard<a.shards:
+        p.error('invalid head interval or shard')
     M,h=inventory(a.manifest)
     if a.archive: print(json.dumps(verify(a,M,h),indent=2,sort_keys=True))
     elif a.binary:produce(a,M)

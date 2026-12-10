@@ -1,0 +1,63 @@
+{
+  "all_proved_cases": 15951,
+  "all_proved_heads": 3708,
+  "extra_archives": [
+    {
+      "archive_sha256": "4e21a305b3ae155551c1618ef0fa7a1389b2e272eef111da1633afe97a552e15",
+      "closed_families_by_head_length": {
+        "7": 2578
+      },
+      "families_closed": 2578,
+      "manifest_sha256": "9abb69f7469e95b8af6363f90acb8421a8de45cf8027c462b78fbe4f941c5931",
+      "nodes": {
+        "carry": 8605,
+        "phase": 119066,
+        "prefix": 486267,
+        "split": 611360
+      },
+      "omitted_configurations_closed": 5891,
+      "omitted_still_unresolved": 129468,
+      "schema": "xilon.second-rise.exact.v1"
+    }
+  ],
+  "new_archive": {
+    "archive_sha256": "45922f2926764b43e58508683299512f086377c9e8d475a9002edc919b919d01",
+    "closed_families_by_head_length": {
+      "3": 2,
+      "4": 29,
+      "5": 157,
+      "6": 765,
+      "7": 34,
+      "8": 25
+    },
+    "families_closed": 1012,
+    "manifest_sha256": "9abb69f7469e95b8af6363f90acb8421a8de45cf8027c462b78fbe4f941c5931",
+    "nodes": {
+      "carry": 887,
+      "phase": 33927,
+      "prefix": 54012,
+      "split": 87814
+    },
+    "omitted_configurations_closed": 4972,
+    "omitted_still_unresolved": 130387,
+    "schema": "xilon.second-rise.exact.v1"
+  },
+  "new_heads_by_length": {
+    "3": 2,
+    "4": 29,
+    "5": 157,
+    "6": 765,
+    "7": 2612,
+    "8": 25
+  },
+  "newly_proved_cases": 10863,
+  "newly_proved_heads": 3590,
+  "overlap_heads": 0,
+  "previous_open": 130271,
+  "prior_union_sha256": [
+    "061af1af3f78765fce8530572a3a0a6cc9b0a94b4539593a9779b5df74474f05",
+    "b6d6fc672b034b45005c91479f9b1e1f80cfd549c894599ea8348cfaf180a84d"
+  ],
+  "remaining": 119408,
+  "schema": "xilon.second-rise.increment.v1"
+}
