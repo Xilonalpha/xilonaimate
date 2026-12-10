@@ -71,3 +71,7 @@ equality family at the boundary. Run
 at the boundary by classifying the exact three-quarter prefix into
 distinct binomial factors or a carry-free trinomial expansion.
 Run `python3 xilon_equality/half_boundary.py --test | cmp - xilon_equality/half_boundary_regression.json`.
+
+[Consecutive-phase operands](MIXED_PHASE.md) classifies large
+leading gaps for a mixed-phase first rise and gives exact witnesses.
+Run `python3 xilon_equality/mixed_phase.py --test | cmp - xilon_equality/mixed_phase_regression.json`.

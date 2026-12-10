@@ -1,0 +1,350 @@
+{
+  "checked_products": [
+    [
+      3,
+      39,
+      7
+    ],
+    [
+      4,
+      105,
+      9
+    ],
+    [
+      5,
+      604,
+      39
+    ],
+    [
+      6,
+      3007,
+      147
+    ]
+  ],
+  "explicit_certificates": [
+    {
+      "classified": {
+        "M": 4,
+        "g": 3,
+        "h": 7
+      },
+      "cut": {
+        "age_bound": 4,
+        "carries": 4,
+        "deficit": 0,
+        "operand_phases": [
+          3,
+          2
+        ],
+        "t": 3,
+        "vertex": 14
+      }
+    },
+    {
+      "classified": {
+        "M": 4,
+        "g": 3,
+        "h": 12
+      },
+      "cut": {
+        "age_bound": 4,
+        "carries": 4,
+        "deficit": 0,
+        "operand_phases": [
+          3,
+          2
+        ],
+        "t": 3,
+        "vertex": 19
+      }
+    },
+    {
+      "classified": {
+        "M": 8,
+        "g": 6,
+        "h": 14
+      },
+      "cut": {
+        "age_bound": 8,
+        "carries": 8,
+        "deficit": 0,
+        "operand_phases": [
+          4,
+          3
+        ],
+        "t": 4,
+        "vertex": 26
+      }
+    },
+    {
+      "classified": {
+        "M": 8,
+        "g": 6,
+        "h": 19
+      },
+      "cut": {
+        "age_bound": 8,
+        "carries": 8,
+        "deficit": 0,
+        "operand_phases": [
+          4,
+          3
+        ],
+        "t": 4,
+        "vertex": 31
+      }
+    },
+    {
+      "classified": {
+        "M": 8,
+        "g": 7,
+        "h": 15
+      },
+      "cut": {
+        "age_bound": 8,
+        "carries": 8,
+        "deficit": 0,
+        "operand_phases": [
+          4,
+          3
+        ],
+        "t": 4,
+        "vertex": 27
+      }
+    },
+    {
+      "classified": {
+        "M": 8,
+        "g": 7,
+        "h": 20
+      },
+      "cut": {
+        "age_bound": 8,
+        "carries": 8,
+        "deficit": 0,
+        "operand_phases": [
+          4,
+          3
+        ],
+        "t": 4,
+        "vertex": 32
+      }
+    },
+    {
+      "classified": {
+        "M": 16,
+        "g": 10,
+        "h": 26
+      },
+      "cut": {
+        "age_bound": 16,
+        "carries": 16,
+        "deficit": 0,
+        "operand_phases": [
+          5,
+          4
+        ],
+        "t": 5,
+        "vertex": 47
+      }
+    },
+    {
+      "classified": {
+        "M": 16,
+        "g": 10,
+        "h": 31
+      },
+      "cut": {
+        "age_bound": 16,
+        "carries": 16,
+        "deficit": 0,
+        "operand_phases": [
+          5,
+          4
+        ],
+        "t": 5,
+        "vertex": 52
+      }
+    },
+    {
+      "classified": {
+        "M": 16,
+        "g": 15,
+        "h": 31
+      },
+      "cut": {
+        "age_bound": 16,
+        "carries": 16,
+        "deficit": 0,
+        "operand_phases": [
+          5,
+          4
+        ],
+        "t": 5,
+        "vertex": 52
+      }
+    },
+    {
+      "classified": {
+        "M": 16,
+        "g": 15,
+        "h": 36
+      },
+      "cut": {
+        "age_bound": 16,
+        "carries": 16,
+        "deficit": 0,
+        "operand_phases": [
+          5,
+          4
+        ],
+        "t": 5,
+        "vertex": 57
+      }
+    },
+    {
+      "classified": {
+        "M": 32,
+        "g": 18,
+        "h": 50
+      },
+      "cut": {
+        "age_bound": 32,
+        "carries": 32,
+        "deficit": 0,
+        "operand_phases": [
+          6,
+          5
+        ],
+        "t": 6,
+        "vertex": 88
+      }
+    },
+    {
+      "classified": {
+        "M": 32,
+        "g": 18,
+        "h": 55
+      },
+      "cut": {
+        "age_bound": 32,
+        "carries": 32,
+        "deficit": 0,
+        "operand_phases": [
+          6,
+          5
+        ],
+        "t": 6,
+        "vertex": 93
+      }
+    },
+    {
+      "classified": {
+        "M": 32,
+        "g": 31,
+        "h": 63
+      },
+      "cut": {
+        "age_bound": 32,
+        "carries": 32,
+        "deficit": 0,
+        "operand_phases": [
+          6,
+          5
+        ],
+        "t": 6,
+        "vertex": 101
+      }
+    },
+    {
+      "classified": {
+        "M": 32,
+        "g": 31,
+        "h": 68
+      },
+      "cut": {
+        "age_bound": 32,
+        "carries": 32,
+        "deficit": 0,
+        "operand_phases": [
+          6,
+          5
+        ],
+        "t": 6,
+        "vertex": 106
+      }
+    },
+    {
+      "classified": {
+        "M": 64,
+        "g": 34,
+        "h": 98
+      },
+      "cut": {
+        "age_bound": 64,
+        "carries": 64,
+        "deficit": 0,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 169
+      }
+    },
+    {
+      "classified": {
+        "M": 64,
+        "g": 34,
+        "h": 103
+      },
+      "cut": {
+        "age_bound": 64,
+        "carries": 64,
+        "deficit": 0,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 174
+      }
+    },
+    {
+      "classified": {
+        "M": 64,
+        "g": 63,
+        "h": 127
+      },
+      "cut": {
+        "age_bound": 64,
+        "carries": 64,
+        "deficit": 0,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 198
+      }
+    },
+    {
+      "classified": {
+        "M": 64,
+        "g": 63,
+        "h": 132
+      },
+      "cut": {
+        "age_bound": 64,
+        "carries": 64,
+        "deficit": 0,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 203
+      }
+    }
+  ]
+}
