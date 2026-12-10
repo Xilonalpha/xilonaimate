@@ -13,7 +13,7 @@ def identify(t,a,r,d):
     m=1<<(t-2)
     g=a.bit_length()-r.bit_length()
     if not (t>=4 and g==m+1 and d in (0,1) or
-            t>=5 and g==m and d in (0,1) and 4*m-a.bit_count()<m):
+            t>=4 and g==m and d in (0,1) and 4*m-a.bit_count()<m):
         return None
     require(d==0,"deficit one in classified quarter range")
     A=odd(a); R=odd(r)
@@ -88,7 +88,7 @@ def test():
     for t in range(4,8):
         m=1<<(t-2)
         rows.append(witness(t,m+1,3*m+1))
-        if t>=5:
+        if t>=4:
             rows.append(witness(t,m,3*m))
             for h in (m+1,2*m-1):
                 rows.append(witness(t,m,h,k=h+2*m))

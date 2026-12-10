@@ -21,6 +21,62 @@
     {
       "classification": {
         "family": "two_blocks",
+        "g": 4,
+        "h": 12
+      },
+      "cut": {
+        "age_bound": 8,
+        "carries": 8,
+        "deficit": 0,
+        "operand_phases": [
+          4,
+          3
+        ],
+        "t": 4,
+        "vertex": 24
+      }
+    },
+    {
+      "classification": {
+        "family": "four_blocks",
+        "g": 4,
+        "h": 5,
+        "k": 13
+      },
+      "cut": {
+        "age_bound": 8,
+        "carries": 8,
+        "deficit": 0,
+        "operand_phases": [
+          4,
+          3
+        ],
+        "t": 4,
+        "vertex": 26
+      }
+    },
+    {
+      "classification": {
+        "family": "four_blocks",
+        "g": 4,
+        "h": 7,
+        "k": 15
+      },
+      "cut": {
+        "age_bound": 8,
+        "carries": 8,
+        "deficit": 0,
+        "operand_phases": [
+          4,
+          3
+        ],
+        "t": 4,
+        "vertex": 30
+      }
+    },
+    {
+      "classification": {
+        "family": "two_blocks",
         "g": 9,
         "h": 25
       },
@@ -245,7 +301,7 @@
     [
       4,
       198,
-      5
+      26
     ],
     [
       5,

@@ -1,0 +1,196 @@
+{
+  "explicit_certificates": [
+    {
+      "classification": {
+        "family": "two_blocks",
+        "g": 4,
+        "h": 12
+      },
+      "cut": {
+        "age_bound": 8,
+        "carries": 8,
+        "deficit": 0,
+        "operand_phases": [
+          4,
+          3
+        ],
+        "t": 4,
+        "vertex": 24
+      }
+    },
+    {
+      "classification": {
+        "family": "four_blocks",
+        "g": 4,
+        "h": 5,
+        "k": 13
+      },
+      "cut": {
+        "age_bound": 8,
+        "carries": 8,
+        "deficit": 0,
+        "operand_phases": [
+          4,
+          3
+        ],
+        "t": 4,
+        "vertex": 26
+      }
+    },
+    {
+      "classification": {
+        "family": "two_blocks",
+        "g": 8,
+        "h": 24
+      },
+      "cut": {
+        "age_bound": 16,
+        "carries": 16,
+        "deficit": 0,
+        "operand_phases": [
+          5,
+          4
+        ],
+        "t": 5,
+        "vertex": 45
+      }
+    },
+    {
+      "classification": {
+        "family": "four_blocks",
+        "g": 8,
+        "h": 9,
+        "k": 25
+      },
+      "cut": {
+        "age_bound": 16,
+        "carries": 16,
+        "deficit": 0,
+        "operand_phases": [
+          5,
+          4
+        ],
+        "t": 5,
+        "vertex": 47
+      }
+    },
+    {
+      "classification": {
+        "family": "two_blocks",
+        "g": 16,
+        "h": 48
+      },
+      "cut": {
+        "age_bound": 32,
+        "carries": 32,
+        "deficit": 0,
+        "operand_phases": [
+          6,
+          5
+        ],
+        "t": 6,
+        "vertex": 86
+      }
+    },
+    {
+      "classification": {
+        "family": "four_blocks",
+        "g": 16,
+        "h": 17,
+        "k": 49
+      },
+      "cut": {
+        "age_bound": 32,
+        "carries": 32,
+        "deficit": 0,
+        "operand_phases": [
+          6,
+          5
+        ],
+        "t": 6,
+        "vertex": 88
+      }
+    },
+    {
+      "classification": {
+        "family": "two_blocks",
+        "g": 32,
+        "h": 96
+      },
+      "cut": {
+        "age_bound": 64,
+        "carries": 64,
+        "deficit": 0,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 167
+      }
+    },
+    {
+      "classification": {
+        "family": "four_blocks",
+        "g": 32,
+        "h": 33,
+        "k": 97
+      },
+      "cut": {
+        "age_bound": 64,
+        "carries": 64,
+        "deficit": 0,
+        "operand_phases": [
+          7,
+          6
+        ],
+        "t": 7,
+        "vertex": 169
+      }
+    }
+  ],
+  "pure_product_checks": [
+    [
+      4,
+      159,
+      8
+    ],
+    [
+      5,
+      141,
+      6
+    ],
+    [
+      6,
+      151,
+      6
+    ],
+    [
+      7,
+      282,
+      6
+    ]
+  ],
+  "shared_core_checks": [
+    [
+      4,
+      174,
+      0
+    ],
+    [
+      5,
+      75,
+      0
+    ],
+    [
+      6,
+      75,
+      0
+    ],
+    [
+      7,
+      75,
+      0
+    ]
+  ]
+}

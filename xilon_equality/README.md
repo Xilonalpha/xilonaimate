@@ -94,3 +94,8 @@ Run `python3 xilon_equality/block_interaction.py --test | cmp - xilon_equality/b
 the large-gap classification and identifies a second equality
 family with four blocks. Run
 `python3 xilon_equality/mixed_quarter.py --test | cmp - xilon_equality/mixed_quarter_regression.json`.
+
+[Mixed quarter deficit-one exclusion](MIXED_QUARTER_EDGE.md)
+completes the quarter-boundary classification for both deficits
+zero and one, for t>=4.
+Run `python3 xilon_equality/mixed_quarter_edge.py --test | cmp - xilon_equality/mixed_quarter_edge_regression.json`.

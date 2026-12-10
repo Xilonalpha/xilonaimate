@@ -122,3 +122,7 @@ bound. Compare [Clift's small-step catalogs](https://additionchains.com/SmallSte
 No priority claim is made.
 
     python3 xilon_equality/mixed_quarter.py --test | cmp - xilon_equality/mixed_quarter_regression.json
+
+**Follow-up.** [MIXED_QUARTER_EDGE.md](MIXED_QUARTER_EDGE.md)
+closes the previously open deficit-one case at g=m and extends
+the exact-quarter classification to t=4.
