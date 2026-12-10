@@ -1,0 +1,63 @@
+{
+  "max_operand": 2047,
+  "all_pairs": 2096128,
+  "overflow_pairs": 1398101,
+  "violations": 0,
+  "by_gap": {
+    "0": {
+      "pairs": 700074,
+      "equality": 44292,
+      "minimum_carries": 1
+    },
+    "1": {
+      "pairs": 523776,
+      "equality": 29524,
+      "minimum_carries": 2
+    },
+    "2": {
+      "pairs": 130816,
+      "equality": 9841,
+      "minimum_carries": 3
+    },
+    "3": {
+      "pairs": 32640,
+      "equality": 3280,
+      "minimum_carries": 4
+    },
+    "4": {
+      "pairs": 8128,
+      "equality": 1093,
+      "minimum_carries": 5
+    },
+    "5": {
+      "pairs": 2016,
+      "equality": 364,
+      "minimum_carries": 6
+    },
+    "6": {
+      "pairs": 496,
+      "equality": 121,
+      "minimum_carries": 7
+    },
+    "7": {
+      "pairs": 120,
+      "equality": 40,
+      "minimum_carries": 8
+    },
+    "8": {
+      "pairs": 28,
+      "equality": 13,
+      "minimum_carries": 9
+    },
+    "9": {
+      "pairs": 6,
+      "equality": 4,
+      "minimum_carries": 10
+    },
+    "10": {
+      "pairs": 1,
+      "equality": 1,
+      "minimum_carries": 11
+    }
+  }
+}

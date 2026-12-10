@@ -1,0 +1,16 @@
+{
+  "graphs": 16055,
+  "patterns": 160550,
+  "excluded_patterns": 94402,
+  "surviving_patterns": 66148,
+  "surviving_b_5": 6464,
+  "surviving_b_6": 9215,
+  "surviving_b_7": 12206,
+  "surviving_b_8": 14609,
+  "surviving_b_9": 15560,
+  "surviving_b_1": 556,
+  "surviving_b_3": 2193,
+  "surviving_b_4": 3968,
+  "surviving_b_2": 1105,
+  "surviving_b_0": 272
+}

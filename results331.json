@@ -1,0 +1,188 @@
+{
+  "witnesses": 26,
+  "global_min": 2,
+  "mantissa_bounds": [
+    {
+      "upper_a": 9,
+      "upper_b": 9,
+      "loss": null
+    },
+    {
+      "upper_a": 9,
+      "upper_b": 10,
+      "loss": null
+    },
+    {
+      "upper_a": 9,
+      "upper_b": 11,
+      "loss": null
+    },
+    {
+      "upper_a": 9,
+      "upper_b": 12,
+      "loss": null
+    },
+    {
+      "upper_a": 9,
+      "upper_b": 13,
+      "loss": null
+    },
+    {
+      "upper_a": 9,
+      "upper_b": 14,
+      "loss": null
+    },
+    {
+      "upper_a": 9,
+      "upper_b": 15,
+      "loss": 12
+    },
+    {
+      "upper_a": 9,
+      "upper_b": 16,
+      "loss": 5
+    },
+    {
+      "upper_a": 10,
+      "upper_b": 10,
+      "loss": null
+    },
+    {
+      "upper_a": 10,
+      "upper_b": 11,
+      "loss": null
+    },
+    {
+      "upper_a": 10,
+      "upper_b": 12,
+      "loss": null
+    },
+    {
+      "upper_a": 10,
+      "upper_b": 13,
+      "loss": 29
+    },
+    {
+      "upper_a": 10,
+      "upper_b": 14,
+      "loss": 10
+    },
+    {
+      "upper_a": 10,
+      "upper_b": 15,
+      "loss": 5
+    },
+    {
+      "upper_a": 10,
+      "upper_b": 16,
+      "loss": 4
+    },
+    {
+      "upper_a": 11,
+      "upper_b": 11,
+      "loss": null
+    },
+    {
+      "upper_a": 11,
+      "upper_b": 12,
+      "loss": 24
+    },
+    {
+      "upper_a": 11,
+      "upper_b": 13,
+      "loss": 5
+    },
+    {
+      "upper_a": 11,
+      "upper_b": 14,
+      "loss": 4
+    },
+    {
+      "upper_a": 11,
+      "upper_b": 15,
+      "loss": 3
+    },
+    {
+      "upper_a": 11,
+      "upper_b": 16,
+      "loss": 3
+    },
+    {
+      "upper_a": 12,
+      "upper_b": 12,
+      "loss": 12
+    },
+    {
+      "upper_a": 12,
+      "upper_b": 13,
+      "loss": 4
+    },
+    {
+      "upper_a": 12,
+      "upper_b": 14,
+      "loss": 4
+    },
+    {
+      "upper_a": 12,
+      "upper_b": 15,
+      "loss": 3
+    },
+    {
+      "upper_a": 12,
+      "upper_b": 16,
+      "loss": 3
+    },
+    {
+      "upper_a": 13,
+      "upper_b": 13,
+      "loss": 2
+    },
+    {
+      "upper_a": 13,
+      "upper_b": 14,
+      "loss": 2
+    },
+    {
+      "upper_a": 13,
+      "upper_b": 15,
+      "loss": 2
+    },
+    {
+      "upper_a": 13,
+      "upper_b": 16,
+      "loss": 2
+    },
+    {
+      "upper_a": 14,
+      "upper_b": 14,
+      "loss": 2
+    },
+    {
+      "upper_a": 14,
+      "upper_b": 15,
+      "loss": 2
+    },
+    {
+      "upper_a": 14,
+      "upper_b": 16,
+      "loss": 2
+    },
+    {
+      "upper_a": 15,
+      "upper_b": 15,
+      "loss": 2
+    },
+    {
+      "upper_a": 15,
+      "upper_b": 16,
+      "loss": 2
+    },
+    {
+      "upper_a": 16,
+      "upper_b": 16,
+      "loss": 2
+    }
+  ],
+  "impossible": 10,
+  "stronger": 16
+}

@@ -1,0 +1,81 @@
+{
+  "prefix_certificates": [
+    {
+      "depth": 2,
+      "unordered_admissible": 1,
+      "lower_bound": 6,
+      "witness": [
+        5,
+        5,
+        2
+      ]
+    },
+    {
+      "depth": 3,
+      "unordered_admissible": 2,
+      "lower_bound": 8,
+      "witness": [
+        11,
+        11,
+        2
+      ]
+    },
+    {
+      "depth": 4,
+      "unordered_admissible": 4,
+      "lower_bound": 9,
+      "witness": [
+        23,
+        23,
+        1
+      ]
+    },
+    {
+      "depth": 5,
+      "unordered_admissible": 12,
+      "lower_bound": 9,
+      "witness": [
+        46,
+        46,
+        0
+      ]
+    },
+    {
+      "depth": 6,
+      "unordered_admissible": 36,
+      "lower_bound": 10,
+      "witness": [
+        92,
+        92,
+        0
+      ]
+    },
+    {
+      "depth": 7,
+      "unordered_admissible": 132,
+      "lower_bound": 12,
+      "witness": [
+        176,
+        188,
+        0
+      ]
+    },
+    {
+      "depth": 8,
+      "unordered_admissible": 502,
+      "lower_bound": 12,
+      "witness": [
+        352,
+        376,
+        0
+      ]
+    }
+  ],
+  "equality": {
+    "a": 11,
+    "b": 47,
+    "product": 517,
+    "loss": 12
+  },
+  "numeric_pairs_with_overflow": 13712
+}

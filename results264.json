@@ -1,0 +1,17 @@
+{
+  "graphs": 16055,
+  "baseline_survivors": 536,
+  "same_source": 432,
+  "remaining_same_source": 432,
+  "excluded_same_source": 0,
+  "feasible_distance_count_histogram": {
+    "126": 70,
+    "62": 162,
+    "254": 36,
+    "30": 52,
+    "14": 44,
+    "6": 36,
+    "2": 28,
+    "510": 4
+  }
+}

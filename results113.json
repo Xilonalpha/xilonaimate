@@ -1,0 +1,6 @@
+{
+  "checks": 203493,
+  "violations": 0,
+  "max_formal_terms_tested": 544,
+  "gap_threshold_544": 10
+}
